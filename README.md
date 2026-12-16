@@ -77,7 +77,7 @@ You can also [download a debug APK from GitHub Actions](docs/building.md#downloa
 - [Spurenleser system documentation](https://github.com/Spurenleser-Tracker/spurenleser)
 - [Backend](https://github.com/Spurenleser-Tracker/backend)
 - [Tracker firmware](https://github.com/Spurenleser-Tracker/firmware)
-- [Project board](https://github.com/orgs/Spurenleser-Tracker/projects/1)
+- [Issues](https://github.com/Spurenleser-Tracker/android/issues)
 
 ## Development checks
 
