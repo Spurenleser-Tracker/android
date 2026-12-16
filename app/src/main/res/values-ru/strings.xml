@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fingerprint_sign_in" formatted="false">"Вход по отпечатку"</string>
+    <string name="spurenleser_is_locked" formatted="false">"Spurenleser заблокирован"</string>
+    <string name="confirm_your_identity_with_your_fingerprint_or_phone_screen" formatted="false">"Подтвердите личность отпечатком или кодом блокировки телефона."</string>
+    <string name="enable" formatted="false">"Включить"</string>
+    <string name="disable" formatted="false">"Выключить"</string>
+    <string name="unlock" formatted="false">"Разблокировать"</string>
+    <string name="cancel" formatted="false">"Отмена"</string>
+    <string name="fingerprint_not_recognized_try_again" formatted="false">"Отпечаток не распознан. Попробуйте ещё раз."</string>
+    <string name="biometrics_unavailable_add_a_fingerprint_and_screen_lock_in" formatted="false">"Биометрия недоступна. Добавьте отпечаток и код блокировки в настройках телефона, затем повторите попытку."</string>
+    <string name="set_up_biometrics" formatted="false">"Настройте биометрию"</string>
+    <string name="first_add_a_fingerprint_in_your_phone_security_settings" formatted="false">"Сначала добавьте отпечаток в настройках безопасности телефона."</string>
+    <string name="phone_settings" formatted="false">"Настройки телефона"</string>
+    <string name="enable_fingerprint_sign_in" formatted="false">"Включить вход по отпечатку"</string>
+    <string name="disable_fingerprint_sign_in" formatted="false">"Выключить вход по отпечатку"</string>
+    <string name="sign_in_to_spurenleser" formatted="false">"Вход в Spurenleser"</string>
+    <string name="fingerprint_or_phone_screen_lock" formatted="false">"Отпечаток или код блокировки телефона"</string>
+    <string name="no_device_connected" formatted="false">"Нет подключённого устройства"</string>
+    <string name="could_not_save_the_phone_key" formatted="false">"Не удалось сохранить ключ телефона"</string>
+    <string name="use_an_https_server_address_without_credentials_query_parameters" formatted="false">"Нужен HTTPS-адрес сервера без логина, параметров и #, до 127 символов."</string>
+    <string name="choose_operator_enter_manually" formatted="false">"Выбрать оператора / вручную"</string>
+    <string name="saved_catalog_checking_for_updates" formatted="false">"Сохранённый каталог. Проверяю обновления…"</string>
+    <string name="loading_catalog_manual_entry_is_available" formatted="false">"Загружаю каталог. Доступен ручной ввод."</string>
+    <string name="settings_filled_in_they_will_apply_after_saving" formatted="false">" Настройки заполнены; применятся после сохранения."</string>
+    <string name="server_catalog" formatted="false">"Каталог с сервера · "</string>
+    <string name="you_can_edit_the_settings_manually" formatted="false">". Настройки можно изменить вручную."</string>
+    <string name="server_unavailable_using_the_saved_catalog" formatted="false">"Сервер недоступен. Используется сохранённый каталог."</string>
+    <string name="catalog_unavailable_enter_your_operator_settings_manually" formatted="false">"Каталог недоступен. Введите настройки оператора вручную."</string>
+    <string name="invalid_device_response" formatted="false">"Некорректный ответ устройства"</string>
+    <string name="response_not_authenticated" formatted="false">"Ответ не подтверждён: "</string>
+    <string name="invalid_format" formatted="false">"неверный формат"</string>
+    <string name="response_signature_does_not_match" formatted="false">"Подпись ответа не совпала"</string>
+    <string name="invalid_settings_command" formatted="false">"Некорректная команда настроек"</string>
+    <string name="these_characters_cannot_be_sent_in_an_sms_command" formatted="false">"Эти символы нельзя передать командой SMS"</string>
+    <string name="the_changes_do_not_fit_in_one_sms_save" formatted="false">"Изменения не помещаются в одно SMS. Сохраните меньше параметров за один раз."</string>
+    <string name="enter_a_number_with_a_country_code_for_example" formatted="false">"Введите номер с кодом страны, например +48…"</string>
+    <string name="route_start" formatted="false">"Начало маршрута"</string>
+    <string name="route_end" formatted="false">"Конец маршрута"</string>
+    <string name="route_point" formatted="false">"Точка маршрута"</string>
+    <string name="profile" formatted="false">"Профиль"</string>
+    <string name="welcome" formatted="false">"Добро пожаловать"</string>
+    <string name="manage_your_spurenleser_account" formatted="false">"Управление аккаунтом Spurenleser"</string>
+    <string name="sign_in_to_see_your_trackers_and_routes" formatted="false">"Войдите, чтобы видеть свои трекеры и маршруты"</string>
+    <string name="not_signed_in" formatted="false">"Вход не выполнен"</string>
+    <string name="sign_in_with_google" formatted="false">"Войти через Google"</string>
+    <string name="current_password" formatted="false">"Текущий пароль"</string>
+    <string name="password" formatted="false">"Пароль"</string>
+    <string name="sign_in" formatted="false">"Войти"</string>
+    <string name="create_account" formatted="false">"Создать аккаунт"</string>
+    <string name="create_account_and_sign_in" formatted="false">"Создать аккаунт и войти"</string>
+    <string name="password_12_72_bytes_google_sign_in_needs_no" formatted="false">"Пароль: 12–72 байта. Для Google регистрация не нужна."</string>
+    <string name="already_have_an_account_sign_in" formatted="false">"Уже есть аккаунт? Войти"</string>
+    <string name="new_password_at_least_12_characters" formatted="false">"Новый пароль (от 12 символов)"</string>
+    <string name="change_password" formatted="false">"Изменить пароль"</string>
+    <string name="within_10_minutes_of_google_sign_in_you_can" formatted="false">"В течение 10 минут после входа через Google пароль можно изменить без старого. Смена завершит остальные сеансы."</string>
+    <string name="sign_out" formatted="false">"Выйти из аккаунта"</string>
+    <string name="signed_out_on_this_device_the_server_did_not" formatted="false">"Вы вышли на этом устройстве. Сервер не подтвердил завершение сеанса."</string>
+    <string name="signed_in" formatted="false">"Вход выполнен"</string>
+    <string name="could_not_read_the_google_response" formatted="false">"Не удалось прочитать ответ Google"</string>
+    <string name="google_sign_in_was_not_completed_try_again" formatted="false">"Вход Google не завершён. Попробуйте ещё раз."</string>
+    <string name="google_sign_in_is_not_configured_on_the_server" formatted="false">"Google-вход ещё не настроен на сервере. Нужен OAuth Client ID."</string>
+    <string name="this_email_is_already_registered_sign_in_to_your" formatted="false">"Этот email уже зарегистрирован. Войдите в аккаунт."</string>
+    <string name="incorrect_email_or_password" formatted="false">"Неверный email или пароль"</string>
+    <string name="check_your_email_the_password_must_be_at_least" formatted="false">"Проверьте email: пароль должен быть от 12 символов и не слишком длинным"</string>
+    <string name="enter_your_current_password_or_sign_in_with_google" formatted="false">"Введите текущий пароль или заново войдите через Google"</string>
+    <string name="too_many_attempts_wait_a_few_minutes" formatted="false">"Слишком много попыток. Подождите несколько минут."</string>
+    <string name="linking_this_email_requires_separate_ownership_verification" formatted="false">"Для объединения этого email нужно отдельное подтверждение владения"</string>
+    <string name="session_expired_sign_in_again" formatted="false">"Сеанс истёк. Войдите снова."</string>
+    <string name="server_temporarily_unavailable_try_again_later" formatted="false">"Сервер временно недоступен. Попробуйте позже."</string>
+    <string name="could_not_connect_or_save_your_session_check_your" formatted="false">"Не удалось подключиться или сохранить вход. Проверьте интернет и повторите."</string>
+    <string name="could_not_establish_a_ble_connection_check_pairing_in" formatted="false">"Не удалось установить BLE-соединение. Проверьте сопряжение в настройках Android."</string>
+    <string name="turn_on_bluetooth_on_your_phone" formatted="false">"Включите Bluetooth на телефоне"</string>
+    <string name="searching_for_trackers" formatted="false">"Поиск трекеров…"</string>
+    <string name="ble_scan_error" formatted="false">"Ошибка поиска BLE: "</string>
+    <string name="connecting_and_pairing_securely" formatted="false">"Подключение и защищённое сопряжение…"</string>
+    <string name="pairing_cancelled_connect_again" formatted="false">"Сопряжение отменено. Подключитесь повторно."</string>
+    <string name="ble_disconnected" formatted="false">"BLE отключён ("</string>
+    <string name="tracker_service_not_found" formatted="false">"Сервис трекера не найден"</string>
+    <string name="back_to_tracker_map" formatted="false">"‹ К карте трекеров"</string>
+    <string name="tracker_settings" formatted="false">"Настройки трекера"</string>
+    <string name="not_connected" formatted="false">"Нет подключения"</string>
+    <string name="map" formatted="false">"Карта"</string>
+    <string name="settings" formatted="false">"Настройки"</string>
+    <string name="connection" formatted="false">"Подключение"</string>
+    <string name="connect_to_tracker" formatted="false">"Подключение к трекеру"</string>
+    <string name="for_bluetooth_connection_keep_the_tracker_nearby_and_powered" formatted="false">"Для подключения по Bluetooth трекер должен быть рядом и включён."</string>
+    <string name="find_via_bluetooth" formatted="false">"Найти по Bluetooth"</string>
+    <string name="disconnect" formatted="false">"Отключиться"</string>
+    <string name="where_is_my_tracker" formatted="false">"Где мой трекер"</string>
+    <string name="location_is_unknown_connect_the_tracker_to_get_coordinates" formatted="false">"Положение пока неизвестно. Подключите трекер, чтобы получить координаты."</string>
+    <string name="connect_tracker" formatted="false">"Подключить трекер"</string>
+    <string name="refresh_location" formatted="false">"Обновить положение"</string>
+    <string name="map_openstreetmap_loading_the_map_requires_internet_coordinates_are" formatted="false">"Карта © OpenStreetMap. Для загрузки карты нужен интернет; координаты передаются сервису карты."</string>
+    <string name="connect_the_tracker_to_load_its_settings" formatted="false">"Подключите трекер, чтобы загрузить его настройки."</string>
+    <string name="refresh_from_tracker" formatted="false">"Обновить с трекера"</string>
+    <string name="access" formatted="false">"Доступ"</string>
+    <string name="owner_pin_and_trusted_numbers" formatted="false">"Владелец, PIN и доверенные номера"</string>
+    <string name="owner_phone_number" formatted="false">"Телефон владельца"</string>
+    <string name="new_pin_6_8_digits" formatted="false">"Новый PIN (6–8 цифр)"</string>
+    <string name="pin_status_has_not_been_read_yet" formatted="false">"Состояние PIN ещё не прочитано"</string>
+    <string name="trusted_numbers_can_read_status_an_empty_field_removes" formatted="false">"Доверенные номера могут читать состояние. Пустое поле удаляет номер из списка."</string>
+    <string name="trusted_number" formatted="false">"Доверенный номер "</string>
+    <string name="renew_app_key_when_saving" formatted="false">"Обновить ключ приложения при сохранении"</string>
+    <string name="save" formatted="false">"Сохранить"</string>
+    <string name="access_key_from_sms" formatted="false">"Ключ доступа из SMS"</string>
+    <string name="confirm_access" formatted="false">"Подтвердить доступ"</string>
+    <string name="this_tracker_requires_an_access_key_send_get_blekey" formatted="false">"Для этого трекера нужен ключ доступа. Отправьте GET BLEKEY с телефона владельца на номер трекера и вставьте ключ из ответа."</string>
+    <string name="network_and_internet" formatted="false">"Связь и интернет"</string>
+    <string name="bluetooth_sim_and_roaming" formatted="false">"Bluetooth, SIM-карта и роуминг"</string>
+    <string name="bluetooth_enabled" formatted="false">"Bluetooth включён"</string>
+    <string name="mobile_data_roaming" formatted="false">"Мобильные данные в роуминге"</string>
+    <string name="sim_operator" formatted="false">"Оператор SIM"</string>
+    <string name="choose_an_operator_to_fill_in_internet_settings_automatically" formatted="false">"Выберите оператора — настройки интернета заполнятся автоматически."</string>
+    <string name="show_manual_settings" formatted="false">"Показать ручные настройки"</string>
+    <string name="access_point_apn" formatted="false">"Точка доступа (APN)"</string>
+    <string name="username" formatted="false">"Имя пользователя"</string>
+    <string name="new_internet_password" formatted="false">"Новый пароль интернета"</string>
+    <string name="apn_password_status_has_not_been_read_yet" formatted="false">"Состояние пароля APN ещё не прочитано"</string>
+    <string name="operator_settings_source" formatted="false">"Источник настроек оператора"</string>
+    <string name="tracker_server_address" formatted="false">"Адрес сервера трекера"</string>
+    <string name="https_address_used_by_the_board_to_upload_data" formatted="false">"HTTPS-адрес, на который плата отправляет данные и заходит за командами. Адрес сервера приложения меняется отдельно. После смены сервера может потребоваться подготовка устройства на нём."</string>
+    <string name="read_device_settings_first" formatted="false">"Сначала прочитайте настройки устройства"</string>
+    <string name="via_server" formatted="false">"Через сервер · "</string>
+    <string name="tracker_connected" formatted="false">"Трекер подключён"</string>
+    <string name="tracker_connected_initial_setup_required" formatted="false">"Трекер подключён · нужна первая настройка"</string>
+    <string name="confirming_access" formatted="false">"Подтверждение доступа…"</string>
+    <string name="no_settings_changed" formatted="false">"Нет изменённых параметров"</string>
+    <string name="connect_via_bluetooth_to_renew_the_key" formatted="false">"Для обновления ключа подключитесь по Bluetooth"</string>
+    <string name="could_not_save_the_key" formatted="false">"Не удалось сохранить ключ: "</string>
+    <string name="change_access" formatted="false">"Изменить доступ?"</string>
+    <string name="changing_the_owner_removes_owner_rights_from_the_previous" formatted="false">"При смене владельца прежний номер потеряет права владельца. При обновлении ключа другие приложения потребуется подключить заново."</string>
+    <string name="an_https_address_is_required" formatted="false">"Нужен HTTPS-адрес"</string>
+    <string name="save_and_turn_off_bluetooth" formatted="false">"Сохранить и выключить Bluetooth?"</string>
+    <string name="the_connection_will_close_turn_bluetooth_back_on_through" formatted="false">"Соединение прервётся. Включить Bluetooth обратно можно через сервер или по SMS: SET BT ON."</string>
+    <string name="check_the_field_ascii_characters_without_spaces_up_to" formatted="false">"Проверьте поле: только латиница без пробелов, до "</string>
+    <string name="characters" formatted="false">" символов"</string>
+    <string name="pin_must_contain_6_8_digits" formatted="false">"PIN должен содержать 6–8 цифр"</string>
+    <string name="bluetooth_requires_nearby_devices_permission_older_android_versions_require" formatted="false">"Для Bluetooth нужен доступ к ближайшим устройствам; на старом Android — к геопозиции."</string>
+    <string name="settings_read" formatted="false">"Настройки прочитаны"</string>
+    <string name="the_tracker_did_not_complete_the_request_check_the" formatted="false">"Трекер не выполнил запрос. Проверьте подключение и повторите."</string>
+    <string name="ble_disconnected_detail" formatted="false">"BLE отключён"</string>
+    <string name="connection_to_tracker_lost" formatted="false">"Связь с трекером прервана"</string>
+    <string name="getting_tracker_location" formatted="false">"Получаем положение трекера…"</string>
+    <string name="connected_via_bluetooth" formatted="false">"Подключено по Bluetooth"</string>
+    <string name="loading_settings" formatted="false">"Загрузка настроек…"</string>
+    <string name="saved_settings_waiting_for_a_board_update" formatted="false">"Сохранённые настройки · ожидают обновления с платы"</string>
+    <string name="not_connected_showing_last_settings_changes_can_be_sent" formatted="false">"Нет подключения. Показаны последние настройки. Изменения можно отправить по SMS."</string>
+    <string name="connection_lost_the_map_shows_the_last_received_position" formatted="false">"\nСвязь прервана. На карте последняя полученная позиция."</string>
+    <string name="wait_for_the_command_to_finish" formatted="false">"Дождитесь завершения команды"</string>
+    <string name="invalid_handshake" formatted="false">"Некорректное приветствие"</string>
+    <string name="this_tracker_has_not_been_provisioned_use_add_tracker" formatted="false">"Это неподготовленный трекер. Используйте добавление устройства."</string>
+    <string name="initial_setup_is_open_set_an_owner_and_pin" formatted="false">"Первичная настройка открыта. Задайте владельца и PIN."</string>
+    <string name="paste_the_entire_key_from_the_tracker_reply_64" formatted="false">"Вставьте ключ из ответа трекера целиком (64 символа)"</string>
+    <string name="access_confirmed_but_the_key_was_not_saved" formatted="false">"Доступ подтверждён, но ключ не сохранён: "</string>
+    <string name="this_is_a_different_tracker_choose_the_device_shown" formatted="false">"Это другой трекер. Выберите устройство, открытое на карте."</string>
+    <string name="enter_the_access_key_from_sms" formatted="false">"Введите ключ доступа из SMS"</string>
+    <string name="open_connection_and_connect_the_tracker" formatted="false">"Откройте «Подключение» и подключите трекер"</string>
+    <string name="device_saved_the_change" formatted="false">"Устройство сохранило изменение"</string>
+    <string name="reading_settings_from_device" formatted="false">"Читаю настройки с устройства…"</string>
+    <string name="settings_received_from_tracker" formatted="false">"Настройки получены с трекера"</string>
+    <string name="password_saved_leave_blank_to_keep_it" formatted="false">"Пароль сохранён. Оставьте поле пустым, чтобы не менять."</string>
+    <string name="no_password_set" formatted="false">"Пароль не задан"</string>
+    <string name="pin_is_set_enter_a_new_one_to_change" formatted="false">"PIN установлен. Чтобы изменить его, введите новый."</string>
+    <string name="set_a_pin_during_initial_setup_otherwise_leave_blank" formatted="false">"При первой настройке задайте PIN. В остальных случаях оставьте поле пустым, чтобы сохранить прежний."</string>
+    <string name="too_many_changes_at_once_save_settings_in_smaller" formatted="false">"Слишком много изменений за один раз. Сохраните параметры меньшими группами."</string>
+    <string name="showing_saved_values_waiting_for_board_response" formatted="false">"Показаны сохранённые значения · ожидаем ответ платы"</string>
+    <string name="requesting_settings_through_server" formatted="false">"Запрашиваем настройки через сервер…"</string>
+    <string name="session_expired_return_to_the_map_and_sign_in" formatted="false">"Сеанс истёк. Вернитесь на карту и войдите снова."</string>
+    <string name="check_the_setting_values_the_server_rejected_the_command" formatted="false">"Проверьте значения настроек: сервер отклонил команду."</string>
+    <string name="no_server_confirmation_settings_are_not_marked_as_saved" formatted="false">"Нет подтверждения от сервера. Настройки не отмечены как сохранённые; проверка повторится автоматически."</string>
+    <string name="board_response_is_incomplete_refresh_settings" formatted="false">"Ответ платы неполный. Обновите настройки."</string>
+    <string name="changes_awaiting_board_confirmation" formatted="false">"Изменения ожидают подтверждения платы"</string>
+    <string name="refreshing_from_board_you_can_edit_saved_values" formatted="false">"Обновляем с платы · можно редактировать сохранённые значения"</string>
+    <string name="waiting_for_the_first_settings_upload_from_the_board" formatted="false">"Ждём первую загрузку настроек с платы"</string>
+    <string name="confirmed_by_board" formatted="false">"Подтверждено платой: "</string>
+    <string name="settings_not_received_yet_tap_refresh_from_tracker" formatted="false">"Настройки ещё не получены. Нажмите «Обновить с трекера»."</string>
+    <string name="power_was_interrupted_during_the_command_result_unknown_read" formatted="false">"Питание прервалось во время команды. Результат неизвестен — перечитайте настройки."</string>
+    <string name="board_rejected_the_change" formatted="false">"Плата отклонила изменение: "</string>
+    <string name="tracker_sim_number_48" formatted="false">"Номер SIM трекера · +48…"</string>
+    <string name="send_changes_by_sms" formatted="false">"Отправить изменения по SMS?"</string>
+    <string name="no_connection_to_tracker_you_can_send_changes_by" formatted="false">"Нет соединения с трекером. Можно отправить изменения по SMS с телефона владельца. Отправку подтвердите в SMS-приложении, затем дождитесь ответа трекера."</string>
+    <string name="prepare_sms" formatted="false">"Подготовить SMS"</string>
+    <string name="sms_prepared_changes_not_confirmed_check_the_tracker_reply" formatted="false">"SMS подготовлено · применение не подтверждено. Проверьте ответ трекера; при подключении перечитайте настройки."</string>
+    <string name="confirm_sending_in_your_sms_app" formatted="false">"Отправку подтвердите в SMS-приложении"</string>
+    <string name="no_sms_app_on_this_device" formatted="false">"На этом устройстве нет SMS-приложения"</string>
+    <string name="tracker_has_not_acquired_gps_coordinates_yet" formatted="false">"Трекер ещё не получил координаты GPS"</string>
+    <string name="last_point_received" formatted="false">"Последняя точка получена "</string>
+    <string name="min_ago" formatted="false">" мин. назад"</string>
+    <string name="location_updated" formatted="false">"Положение обновлено "</string>
+    <string name="sec_ago" formatted="false">" сек. назад"</string>
+    <string name="invalid_coordinates_response" formatted="false">"Некорректный ответ о координатах"</string>
+    <string name="loading_trackers" formatted="false">"Загрузка трекеров…"</string>
+    <string name="spurenleser_server" formatted="false">"Сервер Spurenleser"</string>
+    <string name="first_specify_the_server_that_hosts_your_account" formatted="false">"Сначала укажите сервер, на котором находится ваш аккаунт."</string>
+    <string name="set_server_address" formatted="false">"Указать адрес сервера"</string>
+    <string name="server" formatted="false">"Сервер: "</string>
+    <string name="app_menu" formatted="false">"Меню приложения"</string>
+    <string name="devices" formatted="false">"Устройства"</string>
+    <string name="add_tracker" formatted="false">"Добавить трекер"</string>
+    <string name="tracker" formatted="false">"Трекер"</string>
+    <string name="day" formatted="false">"День ▾"</string>
+    <string name="show_route" formatted="false">"Показать маршрут"</string>
+    <string name="today" formatted="false">"Сегодня"</string>
+    <string name="yesterday" formatted="false">"Вчера"</string>
+    <string name="choose_period" formatted="false">"Выбрать период"</string>
+    <string name="choose_a_day_or_route_period" formatted="false">"Выбрать день или период маршрута"</string>
+    <string name="waiting_for_coordinates" formatted="false">"Ожидаем координаты"</string>
+    <string name="unknown_mode" formatted="false">"Режим неизвестен"</string>
+    <string name="unknown_power_source" formatted="false">"Питание неизвестно"</string>
+    <string name="choose_a_period_to_view_the_route" formatted="false">"Выберите период для просмотра маршрута"</string>
+    <string name="choose_a_route_point_by_time" formatted="false">"Выбрать точку маршрута по времени"</string>
+    <string name="the_line_connects_gps_points_gaps_mean_missing_data" formatted="false">"Линия соединяет GPS-точки; разрывы означают отсутствие данных."</string>
+    <string name="route_point_time_and_number" formatted="false">"Время точки маршрута"</string>
+    <string name="go_to_tracker" formatted="false">"К трекеру"</string>
+    <string name="refresh" formatted="false">"Обновить"</string>
+    <string name="rename" formatted="false">"Переименовать"</string>
+    <string name="commands" formatted="false">"Команды"</string>
+    <string name="diagnostics" formatted="false">"Диагностика"</string>
+    <string name="remove_tracker" formatted="false">"Удалить трекер"</string>
+    <string name="history" formatted="false">"История"</string>
+    <string name="choose_tracker" formatted="false">"Выбрать трекер"</string>
+    <string name="add_a_tracker_first" formatted="false">"Сначала добавьте трекер"</string>
+    <string name="app_settings" formatted="false">"Настройки приложения"</string>
+    <string name="add_your_first_tracker" formatted="false">"Добавьте первый трекер"</string>
+    <string name="connect_it_via_bluetooth_to_see_its_location_on" formatted="false">"Подключите его по Bluetooth, чтобы видеть положение на карте."</string>
+    <string name="offline" formatted="false">"Офлайн"</string>
+    <string name="online" formatted="false">"На связи"</string>
+    <string name="never_connected" formatted="false">"Ещё не выходил на связь"</string>
+    <string name="unknown_connectivity" formatted="false">"Связь неизвестна"</string>
+    <string name="open_on_map" formatted="false">". Открыть на карте"</string>
+    <string name="actions" formatted="false">"Действия: "</string>
+    <string name="actions_detail" formatted="false">"Действия"</string>
+    <string name="no_point" formatted="false">"Нет точки"</string>
+    <string name="no_coordinates_yet" formatted="false">"Координат пока нет"</string>
+    <string name="last_coordinate" formatted="false">"Последняя координата: "</string>
+    <string name="on_map" formatted="false">"На карте"</string>
+    <string name="tracker_name" formatted="false">"Название трекера"</string>
+    <string name="rename_tracker" formatted="false">"Переименовать трекер"</string>
+    <string name="enter_a_name" formatted="false">"Введите название."</string>
+    <string name="shorten_the_name_to_100_bytes" formatted="false">"Сократите название до 100 байт."</string>
+    <string name="wait_for_data_to_load_and_try_again" formatted="false">"Дождитесь загрузки данных и повторите."</string>
+    <string name="could_not_save_the_name_try_again" formatted="false">"Не удалось сохранить название. Повторите попытку."</string>
+    <string name="tracker_is_no_longer_available" formatted="false">"Трекер больше недоступен."</string>
+    <string name="enter_a_name_up_to_100_bytes" formatted="false">"Введите название длиной до 100 байт."</string>
+    <string name="tracker_diagnostics" formatted="false">"Диагностика трекера"</string>
+    <string name="no_diagnostic_events_yet" formatted="false">"Диагностических событий пока нет."</string>
+    <string name="close" formatted="false">"Закрыть"</string>
+    <string name="device_event" formatted="false">"Событие устройства"</string>
+    <string name="external_power_connected" formatted="false">"Подключена зарядка"</string>
+    <string name="power_source_changed" formatted="false">"Изменён источник питания: "</string>
+    <string name="battery" formatted="false">"аккумулятор"</string>
+    <string name="unknown" formatted="false">"неизвестен"</string>
+    <string name="device_started_firmware" formatted="false">"Запуск устройства · прошивка "</string>
+    <string name="unknown_detail" formatted="false">"неизвестна"</string>
+    <string name="reconnecting" formatted="false">"Восстановление связи · "</string>
+    <string name="started" formatted="false">"начато"</string>
+    <string name="modem_responding" formatted="false">"модем отвечает"</string>
+    <string name="modem_did_not_respond" formatted="false">"модем не ответил"</string>
+    <string name="uploading_data" formatted="false">"Отправка данных · "</string>
+    <string name="confirmed_events" formatted="false">"подтверждено событий: "</string>
+    <string name="no_confirmation_retry_in" formatted="false">"подтверждения нет, повтор через "</string>
+    <string name="s" formatted="false">" с"</string>
+    <string name="sleep" formatted="false">"Сон · "</string>
+    <string name="gps_search" formatted="false">"Поиск GPS: "</string>
+    <string name="s_detail" formatted="false">" с · "</string>
+    <string name="queued" formatted="false">"в очереди "</string>
+    <string name="events" formatted="false">" событий"</string>
+    <string name="unknown_queue_size" formatted="false">"размер очереди неизвестен"</string>
+    <string name="map_provider" formatted="false">"Провайдер карты"</string>
+    <string name="app_server" formatted="false">"Сервер приложения"</string>
+    <string name="fingerprint_sign_in_detail" formatted="false">"Вход по отпечатку · "</string>
+    <string name="enabled" formatted="false">"Включён"</string>
+    <string name="disabled" formatted="false">"Выключен"</string>
+    <string name="about_map_and_data" formatted="false">"О карте и данных"</string>
+    <string name="map_and_data" formatted="false">"Карта и данные"</string>
+    <string name="map_tiles_require_internet_the_map_shows_the_last" formatted="false">"Для подложки нужен интернет. Отображается последняя полученная точка, её время указано под списком трекеров. Обновление каждые 30 секунд при открытом экране. Разрывы маршрута означают паузы между точками более 30 минут. Линия соединяет GPS-точки и не является построенным автомобильным маршрутом. Параметры самого устройства находятся в разделе «Настройки трекера»."</string>
+    <string name="got_it" formatted="false">"Понятно"</string>
+    <string name="choose_a_tracker_first" formatted="false">"Сначала выберите трекер"</string>
+    <string name="unknown_sender" formatted="false">"Неизвестный отправитель"</string>
+    <string name="tracker_sms" formatted="false">"SMS трекера"</string>
+    <string name="no_received_messages_yet" formatted="false">"Полученных сообщений пока нет."</string>
+    <string name="part" formatted="false">"Часть "</string>
+    <string name="of" formatted="false">" из "</string>
+    <string name="earlier" formatted="false">"Более ранние"</string>
+    <string name="remove_tracker_detail" formatted="false">"Удалить трекер?"</string>
+    <string name="this_will_remove_tracker" formatted="false">"Будут удалены трекер "</string>
+    <string name="all_its_coordinates_sms_and_commands_the_server_will" formatted="false">", все его координаты, SMS и команды. Сервер перестанет принимать данные с его текущим ключом. Для повторного добавления потребуется подготовить новый ключ устройства. Это действие нельзя отменить."</string>
+    <string name="remove" formatted="false">"Удалить"</string>
+    <string name="delivery_on_the_next_tracker_connection" formatted="false">"Доставка при следующем подключении трекера.\n"</string>
+    <string name="awaiting_delivery" formatted="false">"ожидает доставки"</string>
+    <string name="completed" formatted="false">"выполнена"</string>
+    <string name="failed" formatted="false">"ошибка"</string>
+    <string name="tracker_commands" formatted="false">"Команды трекеру"</string>
+    <string name="new_command" formatted="false">"Новая команда"</string>
+    <string name="send_command" formatted="false">"Отправить команду"</string>
+    <string name="status" formatted="false">"Состояние"</string>
+    <string name="last_coordinates" formatted="false">"Последние координаты"</string>
+    <string name="network_settings" formatted="false">"Сетевые настройки"</string>
+    <string name="command_queued_the_result_will_appear_after_the_tracker" formatted="false">"Команда в очереди. Результат появится после связи с трекером."</string>
+    <string name="app_server_address" formatted="false">"Адрес сервера приложения"</string>
+    <string name="sign_in_sessions_are_stored_separately_for_each_server" formatted="false">"Сеансы входа хранятся отдельно для каждого сервера. Для другого сервера может потребоваться вход и подготовка устройства. Уже добавленные трекеры меняют адрес отдельно через Bluetooth."</string>
+    <string name="google_maps_is_not_available_yet" formatted="false">"Google Maps пока недоступна"</string>
+    <string name="google_maps_is_not_configured_for_this_app_yet" formatted="false">"Google Maps ещё не подключена к этому приложению. Пока используйте OpenStreetMap — трекеры и маршруты доступны на ней."</string>
+    <string name="google_maps_requires_up_to_date_google_play_services" formatted="false">"Для Google Maps нужны актуальные сервисы Google Play. OpenStreetMap продолжает работать."</string>
+    <string name="check_the_code_tracker_not_found_or_already_belongs" formatted="false">"Проверьте код: трекер не найден или уже принадлежит аккаунту."</string>
+    <string name="could_not_load_data_check_your_internet_connection_and" formatted="false">"Не удалось загрузить данные. Проверьте интернет и нажмите ↻."</string>
+    <string name="no_trackers_yet_add_your_first_via_bluetooth" formatted="false">"Пока нет трекеров. Добавьте первый по Bluetooth."</string>
+    <string name="no_trackers" formatted="false">"Нет трекеров"</string>
+    <string name="add_a_device_to_see_it_on_the_map" formatted="false">"Добавьте устройство, чтобы видеть его на карте"</string>
+    <string name="moving" formatted="false">"В движении"</string>
+    <string name="stationary" formatted="false">"На месте"</string>
+    <string name="power_saving" formatted="false">"Энергосбережение"</string>
+    <string name="ago" formatted="false">" назад"</string>
+    <string name="last_contact" formatted="false">"Последняя связь: "</string>
+    <string name="coordinate" formatted="false">"Координата · "</string>
+    <string name="check_the_time" formatted="false">"Проверьте время"</string>
+    <string name="time_1_min_ago" formatted="false">"&lt; 1 мин назад"</string>
+    <string name="min_ago_detail" formatted="false">" мин назад"</string>
+    <string name="h_ago" formatted="false">" ч назад"</string>
+    <string name="d_ago" formatted="false">" дн назад"</string>
+    <string name="unknown_time" formatted="false">"Время неизвестно"</string>
+    <string name="external_power" formatted="false">"Зарядка"</string>
+    <string name="battery_level_unknown" formatted="false">" · заряд неизвестен"</string>
+    <string name="battery_level_unknown_detail" formatted="false">"Заряд неизвестен"</string>
+    <string name="battery_detail" formatted="false">"Аккумулятор ≈"</string>
+    <string name="unknown_time_detail" formatted="false">"время неизвестно"</string>
+    <string name="find_by_name_or_id" formatted="false">"Найти по имени или ID"</string>
+    <string name="no_coordinates" formatted="false">"нет координат"</string>
+    <string name="choose_a_tracker" formatted="false">"Выберите трекер"</string>
+    <string name="wait_for_data_to_load" formatted="false">"Дождитесь загрузки данных"</string>
+    <string name="period" formatted="false">"Период · "</string>
+    <string name="up_to_31_days_the_end_time_is_excluded" formatted="false">"\nДо 31 дня. Конец периода не включается."</string>
+    <string name="from" formatted="false">"С: "</string>
+    <string name="to" formatted="false">"До: "</string>
+    <string name="last_24_hours" formatted="false">"Последние 24 часа"</string>
+    <string name="selected_tracker_route" formatted="false">"Маршрут выбранного трекера"</string>
+    <string name="clear" formatted="false">"Очистить"</string>
+    <string name="show" formatted="false">"Показать"</string>
+    <string name="choose_a_period_from_start_to_end_no_longer" formatted="false">"Выберите период от начала до конца, не более 31 дня"</string>
+    <string name="loading_route" formatted="false">"Загрузка маршрута…"</string>
+    <string name="no_points_in_the_selected_period" formatted="false">"За выбранный период точек нет."</string>
+    <string name="showing_the_first_10_000_shorten_the_period" formatted="false">" · показаны первые 10 000, сократите период"</string>
+    <string name="turn_on_the_tracker_and_keep_it_nearby_your" formatted="false">"Включите трекер и держите его рядом. Интернет нужен телефону для привязки к аккаунту."</string>
+    <string name="back_to_map" formatted="false">"Назад к карте"</string>
+    <string name="allow_bluetooth_access_in_android_settings_to_search" formatted="false">"Для поиска разрешите доступ к Bluetooth в настройках Android."</string>
+    <string name="connection_lost_return_to_search_and_reconnect_saved_settings" formatted="false">"Связь прервана. Вернитесь к поиску и подключитесь снова; сохранённые настройки останутся."</string>
+    <string name="device_did_not_respond_connect_again" formatted="false">"Устройство не ответило. Подключитесь снова."</string>
+    <string name="confirm_access_detail" formatted="false">"Подтвердите доступ"</string>
+    <string name="tracker_is_already_configured_paste_the_ble_key_from" formatted="false">"Трекер уже настроен. Вставьте BLE-ключ из ответа на GET BLEKEY, отправленного с телефона владельца."</string>
+    <string name="access_key" formatted="false">"Ключ доступа"</string>
+    <string name="continue_setup" formatted="false">"Продолжить"</string>
+    <string name="could_not_save_the_access_key" formatted="false">"Не удалось сохранить ключ доступа."</string>
+    <string name="a_64_character_hexadecimal_key_is_required" formatted="false">"Нужен ключ из 64 hex-символов."</string>
+    <string name="back_to_search" formatted="false">"Вернуться к поиску"</string>
+    <string name="could_not_read_the_access_key" formatted="false">"Не удалось прочитать ключ доступа."</string>
+    <string name="tracker_did_not_confirm_the_action_reconnect_and_repeat" formatted="false">"Трекер не подтвердил действие. Переподключитесь и повторите настройку."</string>
+    <string name="could_not_authenticate_the_tracker_response_connect_again" formatted="false">"Не удалось подтвердить ответ трекера. Подключитесь снова."</string>
+    <string name="no_authenticated_tracker_access_connect_again" formatted="false">"Нет подтверждённого доступа к трекеру. Подключитесь снова."</string>
+    <string name="reading_device_and_saved_settings" formatted="false">"Читаю устройство и сохранённые настройки…"</string>
+    <string name="tracker_has_not_been_provisioned_for_spurenleser_yet_firmware" formatted="false">"Трекер ещё не подготовлен для Spurenleser. Требуется подготовка прошивки."</string>
+    <string name="tracker_setup" formatted="false">"Настройка трекера"</string>
+    <string name="device" formatted="false">"Устройство "</string>
+    <string name="new_device" formatted="false">" · новое"</string>
+    <string name="already_configured" formatted="false">" · уже настроено"</string>
+    <string name="my_tracker" formatted="false">"Мой трекер"</string>
+    <string name="tracker_sim_number_optional" formatted="false">"Номер SIM трекера (необязательно)"</string>
+    <string name="sim_did_not_report_a_number_enter_it_manually" formatted="false">"SIM не сообщила номер. Можно ввести вручную или пропустить."</string>
+    <string name="number_read_from_sim_check_it_before_saving" formatted="false">"Номер получен из SIM. Проверьте его перед сохранением."</string>
+    <string name="owner_phone_for_sms_commands" formatted="false">"Телефон владельца для SMS-команд"</string>
+    <string name="sms_access_pin_6_8_digits" formatted="false">"PIN для SMS-доступа (6–8 цифр)"</string>
+    <string name="owner_phone_and_pin_will_remain_unchanged" formatted="false">"Телефон владельца и PIN останутся прежними."</string>
+    <string name="apn_username_optional" formatted="false">"Логин APN (необязательно)"</string>
+    <string name="apn_password_leave_blank_to_keep_current" formatted="false">"Пароль APN (пусто — сохранить прежний)"</string>
+    <string name="at_50_battery_or_above_gps_every_30_sec" formatted="false">"По умолчанию (профиль «Рабочий»): при заряде от 50% точка раз в 5 мин., отправка после каждой 4-й точки (примерно раз в 20 мин.). Ниже 50%: точка раз в 15 мин., отправка примерно раз в час. На зарядке: на стоянке точка раз в 30 сек., в движении раз в 10 сек., отправка раз в 10 мин. Профили меняют эти значения."</string>
+    <string name="the_app_server_address_will_be_sent_to_the" formatted="false">"Адрес сервера приложения будет передан трекеру: "</string>
+    <string name="coordinates_will_appear_after_the_device_connects_to_the" formatted="false">". Координаты появятся после выхода устройства в интернет."</string>
+    <string name="save_and_add" formatted="false">"Сохранить и добавить"</string>
+    <string name="check_apn_ascii_characters_without_spaces_only" formatted="false">"Проверьте APN: только латинские символы без пробелов."</string>
+    <string name="enter_a_name_up_to_100_bytes_detail" formatted="false">"Введите название до 100 байт."</string>
+    <string name="pin_must_contain_6_8_digits_detail" formatted="false">"PIN должен содержать 6–8 цифр."</string>
+    <string name="checking_whether_linking_is_available" formatted="false">"Проверяю доступность привязки…"</string>
+    <string name="check_the_setup_fields" formatted="false">"Проверьте поля настройки."</string>
+    <string name="settings_do_not_match_the_read_back_values_repeat" formatted="false">"Настройки не совпали с прочитанными. Повторите настройку."</string>
+    <string name="tracker_did_not_save_network_settings" formatted="false">"Трекер не сохранил параметры связи."</string>
+    <string name="saving_settings_on_tracker" formatted="false">"Сохраняю настройки на трекере…"</string>
+    <string name="settings_saved_confirming_account_link" formatted="false">"Настройки сохранены. Подтверждаю привязку к аккаунту…"</string>
+    <string name="invalid_server_response" formatted="false">"Некорректный ответ сервера."</string>
+    <string name="could_not_prepare_account_linking" formatted="false">"Не удалось подготовить привязку."</string>
+    <string name="tracker_added" formatted="false">"Трекер добавлен"</string>
+    <string name="settings_saved_on_the_device_tracker_linked_to_your" formatted="false">"Настройки сохранены на устройстве. Трекер привязан к вашему аккаунту."</string>
+    <string name="tracker_will_upload_queued_data_when_a_mobile_network" formatted="false">"Трекер отправит накопленные данные при доступной мобильной сети. Последнее положение появится на карте после подтверждённой передачи."</string>
+    <string name="tracker_sim_number" formatted="false">"Номер SIM трекера: "</string>
+    <string name="ready" formatted="false">"готова"</string>
+    <string name="checking" formatted="false">"проверяется"</string>
+    <string name="network" formatted="false">" · сеть: "</string>
+    <string name="registered" formatted="false">"зарегистрирована"</string>
+    <string name="coordinates_acquired" formatted="false">"координаты получены"</string>
+    <string name="waiting_for_satellites" formatted="false">"ожидаем спутники"</string>
+    <string name="open_map" formatted="false">"Открыть карту"</string>
+    <string name="no_server_response_check_your_internet_connection_and_retry" formatted="false">"Нет ответа сервера. Проверьте интернет и повторите; сохранённые настройки не потеряются."</string>
+    <string name="session_expired_return_to_the_map_and_sign_in_detail" formatted="false">"Сеанс истёк. Вернитесь к карте и войдите снова."</string>
+    <string name="device_is_not_provisioned_for_this_service_or_belongs" formatted="false">"Устройство не подготовлено для сервиса или принадлежит другому аккаунту."</string>
+    <string name="confirmation_time_expired_try_adding_again" formatted="false">"Время подтверждения истекло. Повторите добавление."</string>
+    <string name="server_did_not_authenticate_the_tracker" formatted="false">"Сервер не подтвердил подлинность трекера."</string>
+    <string name="could_not_save_the_draft_keep_the_form_open" formatted="false">"Не удалось сохранить черновик. Не закрывайте форму до завершения настройки."</string>
+    <string name="your_draft_was_restored_check_settings_before_saving" formatted="false">"Восстановлен ваш черновик. Проверьте настройки перед сохранением."</string>
+    <string name="draft_unavailable_showing_device_settings" formatted="false">"Черновик недоступен. Показаны настройки устройства."</string>
+    <string name="language" formatted="false">"Язык"</string>
+    <string name="language_system" formatted="false">"Как в системе"</string>
+    <string name="map_accessibility" formatted="false">"Карта трекеров"</string>
+    <string name="map_offline" formatted="false">"Подложка недоступна. Проверьте интернет. Координаты остаются на карте."</string>
+    <string name="zoom_in" formatted="false">"Приблизить"</string>
+    <string name="zoom_out" formatted="false">"Отдалить"</string>
+    <string name="email" formatted="false">"Электронная почта"</string>
+    <string name="operation_failed" formatted="false">"Не удалось выполнить действие. Проверьте связь и повторите."</string>
+    <string name="history_period">Период ▾</string>
+    <string name="last_two_days">Последние два дня</string>
+    <string name="last_week">Последняя неделя</string>
+    <string name="waiting_for_board_registration">Настройки сохранены. Ждём регистрации трекера через мобильный интернет (до 5 минут)…</string>
+    <string name="board_registration_conflict">Этот ID уже зарегистрирован с другими ключами или устройство было удалено. Проверьте прошивку и сервер; настройки сохранены.</string>
+    <string name="board_registration_timeout">Трекер пока не связался с сервером. Проверьте SIM, APN, мобильный интернет и антенны, затем повторите. Настройки сохранены.</string>
+    <string name="stops" formatted="false">"Стоянки"</string>
+    <string name="stop" formatted="false">"Стоянка"</string>
+    <string name="hours_short" formatted="false">"ч"</string>
+    <string name="minutes_short" formatted="false">"мин"</string>
+    <string name="before_period" formatted="false">"до начала периода"</string>
+    <string name="profiles" formatted="false">"Профили слежения"</string>
+    <string name="profile_unknown" formatted="false">"Прочитайте настройки, чтобы увидеть, какой профиль стоит на трекере."</string>
+    <string name="active_profile" formatted="false">"Активный"</string>
+    <string name="custom_profile" formatted="false">"На трекере свои значения, они не совпадают ни с одним профилем."</string>
+    <string name="apply_profile" formatted="false">"Применить"</string>
+    <string name="new_profile" formatted="false">"Новый профиль"</string>
+    <string name="edit_profile" formatted="false">"Изменить"</string>
+    <string name="delete_profile" formatted="false">"Удалить профиль"</string>
+    <string name="profile_name" formatted="false">"Название профиля"</string>
+    <string name="profile_queued" formatted="false">"Профиль поставлен в очередь. Трекер применит его при следующей отправке."</string>
+    <string name="profile_hint" formatted="false">"Время в секундах. От батареи трекер спит между точками и отправляет данные после каждой N-й точки. Новый профиль трекер получит при следующей отправке. В прошивке 0.13.7 и новее значения 5/2/30 включают Live Tracking при внешнем питании. Между отправками трекер опрашивает GPS каждую секунду и отправляет данные после 4 точек или через 30 с."</string>
+    <string name="timing_ext_record" formatted="false">"Зарядка, стоянка: точка раз в (с)"</string>
+    <string name="timing_ext_moving_record" formatted="false">"Зарядка, движение: точка раз в (с)"</string>
+    <string name="timing_ext_send" formatted="false">"Зарядка: отправка раз в (с)"</string>
+    <string name="timing_bat_record" formatted="false">"Батарея от порога: точка раз в (с)"</string>
+    <string name="timing_bat_send_every" formatted="false">"Батарея от порога: отправка после каждой N-й точки"</string>
+    <string name="timing_low_record" formatted="false">"Батарея ниже порога: точка раз в (с)"</string>
+    <string name="timing_low_send_every" formatted="false">"Батарея ниже порога: отправка после каждой N-й точки"</string>
+    <string name="timing_low_battery" formatted="false">"Порог низкого заряда (%)"</string>
+    <string name="invalid_profile" formatted="false">"Проверьте название и значения профиля."</string>
+    <string name="too_many_profiles" formatted="false">"Слишком много профилей. Сначала удалите лишний."</string>
+    <string name="profile_not_found" formatted="false">"Профиль уже удалён."</string>
+    <string name="my_location" formatted="false">"Моё местоположение"</string>
+    <string name="route_to_tracker" formatted="false">"Маршрут до трекера"</string>
+    <string name="location_unavailable" formatted="false">"Не удалось определить ваше местоположение. Включите геолокацию и попробуйте ещё раз."</string>
+    <string name="location_permission_needed" formatted="false">"Разрешите доступ к местоположению, чтобы показать, где вы."</string>
+    <string name="no_maps_app" formatted="false">"Нет приложения, чтобы открыть маршрут."</string>
+</resources>

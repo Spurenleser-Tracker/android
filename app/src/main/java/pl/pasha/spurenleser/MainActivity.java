@@ -63,7 +63,7 @@ public final class MainActivity extends SecureActivity implements BleClient.List
     private String nonce, salt;
     private boolean setup, busy, refreshing, resumed, authenticated;
     private long sequence;
-    private ProviderCatalog.Profile selected = ProviderCatalog.POLAND[0];
+    private ProviderCatalog.Profile selected = ProviderCatalog.MANUAL;
     private double lastLat = Double.NaN, lastLon = Double.NaN;
     private final Runnable poll = new Runnable() {
         @Override public void run() {
@@ -91,76 +91,72 @@ public final class MainActivity extends SecureActivity implements BleClient.List
             view.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;
         });
         content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(16),dp(8),dp(16),dp(8));root.addView(content);
-        button("‹ К карте трекеров", this::finish);
-        title("Настройки трекера");
-        connection=label("Нет подключения");
+        button(getString(R.string.back_to_tracker_map), this::finish);
+        title(getString(R.string.tracker_settings));
+        connection=label(getString(R.string.not_connected));
         feedback=label("");feedback.setVisibility(View.GONE);
         pageScroll=new ScrollView(this);root.addView(pageScroll,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout pages=new LinearLayout(this);pages.setOrientation(LinearLayout.VERTICAL);pageScroll.addView(pages);
         mapPage=page(pages);settingsPage=page(pages);connectionPage=page(pages);
         LinearLayout tabs=new LinearLayout(this);root.addView(tabs);
-        String[] names={"Карта","Настройки","Подключение"};
+        String[] names={getString(R.string.map),getString(R.string.settings),getString(R.string.connection)};
         for(int i=0;i<names.length;i++) {
             final int index=i;Button tab=new MaterialButton(this);tab.setText(names[i]);tab.setTextSize(13);tab.setAllCaps(false);tab.setPadding(dp(8),0,dp(8),0);tab.setMinimumWidth(0);
             tabs.addView(tab,new LinearLayout.LayoutParams(0,dp(56),1));navigation.add(tab);tab.setOnClickListener(v->showPage(index));
         }
         content=connectionPage;
-        title("Подключение к трекеру");
-        label("Для подключения по Bluetooth трекер должен быть рядом и включён.");
-        button("Найти по Bluetooth", this::scan);
+        title(getString(R.string.connect_to_tracker));
+        label(getString(R.string.for_bluetooth_connection_keep_the_tracker_nearby_and_powered));
+        button(getString(R.string.find_via_bluetooth), this::scan);
         devices=new LinearLayout(this);devices.setOrientation(LinearLayout.VERTICAL);content.addView(devices);
-        disconnectButton=button("Отключиться",()->ble.disconnect());
+        disconnectButton=button(getString(R.string.disconnect),()->ble.disconnect());
         content=mapPage;
-        title("Где мой трекер");
-        location = label("Положение пока неизвестно. Подключите трекер, чтобы получить координаты.");
-        connectShortcut=button("Подключить трекер",()->showPage(2));
-        refreshLocationButton = button("Обновить положение", () -> send("LOC", this::showLocation));
+        title(getString(R.string.where_is_my_tracker));
+        location = label(getString(R.string.location_is_unknown_connect_the_tracker_to_get_coordinates));
+        connectShortcut=button(getString(R.string.connect_tracker),()->showPage(2));
+        refreshLocationButton = button(getString(R.string.refresh_location), () -> send("LOC", this::showLocation));
         map = new WebView(this); content.addView(map, new LinearLayout.LayoutParams(-1, dp(330)));
         configureMap();map.setVisibility(View.GONE);
-        label("Карта © OpenStreetMap. Для загрузки карты нужен интернет; координаты передаются сервису карты.");
+        label(getString(R.string.map_openstreetmap_loading_the_map_requires_internet_coordinates_are));
         content=settingsPage;
-        title("Настройки");
-        confirmed = label("Подключите трекер, чтобы загрузить его настройки.");confirmed.setMinLines(2);confirmed.setMaxLines(2);
-        readSettingsButton = button("Обновить с трекера", this::refresh);
-        section("Доступ", "Владелец, PIN и доверенные номера");
-        owner = field("Телефон владельца", InputType.TYPE_CLASS_PHONE);
-        pin = field("Новый PIN (6–8 цифр)", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-        pinState = label("Состояние PIN ещё не прочитано");
-        label("Доверенные номера могут читать состояние. Пустое поле удаляет номер из списка.");
-        for (int i=0;i<trustedPhones.length;i++) trustedPhones[i]=field("Доверенный номер " + (i+1), InputType.TYPE_CLASS_PHONE);
-        renewKey=toggle("Обновить ключ приложения при сохранении");
-        settingsButton("Сохранить", this::saveAccess);
+        title(getString(R.string.settings));
+        confirmed = label(getString(R.string.connect_the_tracker_to_load_its_settings));confirmed.setMinLines(2);confirmed.setMaxLines(2);
+        readSettingsButton = button(getString(R.string.refresh_from_tracker), this::refresh);
+        section(getString(R.string.access), getString(R.string.owner_pin_and_trusted_numbers));
+        owner = field(getString(R.string.owner_phone_number), InputType.TYPE_CLASS_PHONE);
+        pin = field(getString(R.string.new_pin_6_8_digits), InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        pinState = label(getString(R.string.pin_status_has_not_been_read_yet));
+        label(getString(R.string.trusted_numbers_can_read_status_an_empty_field_removes));
+        for (int i=0;i<trustedPhones.length;i++) trustedPhones[i]=field(getString(R.string.trusted_number) + (i+1), InputType.TYPE_CLASS_PHONE);
+        renewKey=toggle(getString(R.string.renew_app_key_when_saving));
+        settingsButton(getString(R.string.save), this::saveAccess);
         content=connectionPage;
-        accessKey = field("Ключ доступа из SMS", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        unlock = button("Подтвердить доступ", () -> { String secret = accessKey.getText().toString().trim(); accessKey.setText(""); handshake(secret); });
-        keyHelp = label("Для этого трекера нужен ключ доступа. Отправьте GET BLEKEY с телефона владельца на номер трекера и вставьте ключ из ответа.");
-        section("Связь и интернет", "Bluetooth, SIM-карта и роуминг");
-        bluetooth = toggle("Bluetooth включён");
-        roaming = toggle("Мобильные данные в роуминге");
-        label("Оператор · Польша");
-        provider = new Spinner(this); provider.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, ProviderCatalog.POLAND)); content.addView(provider);
-        catalogNote = label("Выберите оператора — настройки интернета заполнятся автоматически.");
+        accessKey = field(getString(R.string.access_key_from_sms), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        unlock = button(getString(R.string.confirm_access), () -> { String secret = accessKey.getText().toString().trim(); accessKey.setText(""); handshake(secret); });
+        keyHelp = label(getString(R.string.this_tracker_requires_an_access_key_send_get_blekey));
+        section(getString(R.string.network_and_internet), getString(R.string.bluetooth_sim_and_roaming));
+        bluetooth = toggle(getString(R.string.bluetooth_enabled));
+        roaming = toggle(getString(R.string.mobile_data_roaming));
+        label(getString(R.string.sim_operator));
+        provider = new Spinner(this); content.addView(provider);
+        catalogNote = label(getString(R.string.choose_an_operator_to_fill_in_internet_settings_automatically));
         LinearLayout connectionSection=content;
         LinearLayout advanced=new LinearLayout(this);advanced.setOrientation(LinearLayout.VERTICAL);
-        button("Показать ручные настройки",()->advanced.setVisibility(advanced.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));
+        button(getString(R.string.show_manual_settings),()->advanced.setVisibility(advanced.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));
         content.addView(advanced);advanced.setVisibility(View.GONE);content=advanced;
-        apn = field("Точка доступа (APN)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        apnUser = field("Имя пользователя", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        apnPass = field("Новый пароль интернета", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        apnPasswordState = label("Состояние пароля APN ещё не прочитано");
-        provider.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
-                selected = ProviderCatalog.POLAND[position];
-                catalogNote.setText(position==0?"Указаны настройки трекера. Можно выбрать оператора из списка.":"Настройки выбранного оператора заполнены. Нажмите «Сохранить», чтобы применить.");
-                if (position != 0) { apn.setText(selected.apn()); apnUser.setText(selected.username()); apnPass.setText(selected.password()); }
-            }
-            @Override public void onNothingSelected(android.widget.AdapterView<?> parent) { }
+        apn = field(getString(R.string.access_point_apn), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        apnUser = field(getString(R.string.username), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        apnPass = field(getString(R.string.new_internet_password), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        apnPasswordState = label(getString(R.string.apn_password_status_has_not_been_read_yet));
+        ProviderCatalog.bind(this,provider,catalogNote,profile->{
+            selected=profile;
+            if(!profile.id().isEmpty()) {apn.setText(profile.apn());apnUser.setText(profile.username());apnPass.setText(profile.password());}
         });
-        button("Источник настроек оператора", () -> { if (!selected.source().isEmpty()) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(selected.source()))); });
-        server = field("Адрес сервера трекера", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
-        label("HTTPS-адрес, на который плата отправляет данные и заходит за командами. Адрес сервера приложения меняется отдельно. После смены сервера может потребоваться подготовка устройства на нём.");
+        button(getString(R.string.operator_settings_source), () -> { if (!selected.source().isEmpty()) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(selected.source()))); });
+        server = field(getString(R.string.tracker_server_address), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        label(getString(R.string.https_address_used_by_the_board_to_upload_data));
         content=connectionSection;
-        settingsButton("Сохранить", this::saveConnection);
+        settingsButton(getString(R.string.save), this::saveConnection);
         settingControls.addAll(Arrays.asList(owner, pin, bluetooth, roaming, provider, apn, apnUser, apnPass, server));
         settingControls.addAll(Arrays.asList(trustedPhones));
         ble = new BleClient(this,this);
@@ -197,14 +193,14 @@ public final class MainActivity extends SecureActivity implements BleClient.List
     }
     private Button button(String text,Runnable action) { Button view=new MaterialButton(this);view.setText(text);view.setAllCaps(false);view.setMinHeight(dp(48));view.setOnClickListener(v->action.run());LinearLayout.LayoutParams layout=new LinearLayout.LayoutParams(-1,-2);layout.setMargins(0,dp(4),0,dp(4));content.addView(view,layout);return view; }
     private Button settingsButton(String text,Runnable action) {
-        Button view=button(text,()->{if((!remoteAvailable() || (!remoteWriting && remoteDeferred==null)) && (settingsLoaded || (!ble.ready() && hasSnapshot))) action.run();else state("Сначала прочитайте настройки устройства");});
+        Button view=button(text,()->{if((!remoteAvailable() || (!remoteWriting && remoteDeferred==null)) && (settingsLoaded || (!ble.ready() && hasSnapshot))) action.run();else state(getString(R.string.read_device_settings_first));});
         settingControls.add(view);return view;
     }
     private void updateAccessUi() {
         boolean connected=ble!=null && ble.ready() && nonce!=null;
         disconnectButton.setVisibility(ble.ready()?View.VISIBLE:View.GONE);
         connectShortcut.setVisibility(connected && (setup || authenticated)?View.GONE:View.VISIBLE);
-        connection.setText(!ble.ready()?(remoteAvailable()?"Через сервер · "+remoteDevice:"Нет подключения"):authenticated?"Трекер подключён":setup?"Трекер подключён · нужна первая настройка":"Подтверждение доступа…");
+        connection.setText(!ble.ready()?(remoteAvailable()?getString(R.string.via_server)+remoteDevice:getString(R.string.not_connected)):authenticated?getString(R.string.tracker_connected):setup?getString(R.string.tracker_connected_initial_setup_required):getString(R.string.confirming_access));
         boolean canRequest=connected && (setup || authenticated);
         refreshLocationButton.setEnabled(canRequest);
         readSettingsButton.setEnabled(canRequest || (remoteAvailable() && !remoteBusy && !remoteWaiting));
@@ -220,7 +216,7 @@ public final class MainActivity extends SecureActivity implements BleClient.List
     }
     private void save(String command) {
         String changes=Protocol.changedSettings(command,savedSettings);
-        if(changes.isEmpty()) {state("Нет изменённых параметров");return;}
+        if(changes.isEmpty()) {state(getString(R.string.no_settings_changed));return;}
         if(!ble.ready()) {if(remoteAvailable()){remoteDrafts=preserveOtherSections(changes);remoteSync(changes);}else offerSms(changes);return;}
         Runnable keepDrafts=preserveOtherSections(changes);
         send(changes,response->{if(response.startsWith("OK")) {if(changes.contains(" APN_PASS "))apnPass.setText("");if(changes.contains(" PIN "))pin.setText("");refresh(keepDrafts);}});
@@ -236,21 +232,21 @@ public final class MainActivity extends SecureActivity implements BleClient.List
             }
             Runnable submit=()->{
                 if(setup || renewKey.isChecked()) {
-                    if(!ble.ready()) {state("Для обновления ключа подключитесь по Bluetooth");return;}
+                    if(!ble.ready()) {state(getString(R.string.connect_via_bluetooth_to_renew_the_key));return;}
                     byte[] random=new byte[32];new java.security.SecureRandom().nextBytes(random);
                     String secret=Protocol.hex(random);Arrays.fill(random,(byte)0);
-                    if(setup) {try {keyStore.save(ble.deviceAddress(),secret);} catch(Exception e) {state("Не удалось сохранить ключ: "+e.getMessage());return;}}
+                    if(setup) {try {keyStore.save(ble.deviceAddress(),secret);} catch(Exception e) {state(getString(R.string.could_not_save_the_key)+UiText.error(MainActivity.this, e));return;}}
                     String changes=Protocol.changedSettings(command.toString(),savedSettings)+" BLE_KEY "+secret;
                     if(changes.startsWith(" BLE_KEY")) changes="SET"+changes;
                     send(changes,reply->{if(reply.startsWith("OK")){pin.setText("");renewKey.setChecked(false);handshake(secret);}});
                 } else save(command.toString());
             };
             if((!savedOwner.isEmpty() && !number.equals(savedOwner)) || renewKey.isChecked()) {
-                showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle("Изменить доступ?")
-                    .setMessage("При смене владельца прежний номер потеряет права владельца. При обновлении ключа другие приложения потребуется подключить заново.")
-                    .setPositiveButton("Сохранить",(dialog,which)->submit.run()).setNegativeButton("Отмена",null));
+                showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.change_access))
+                    .setMessage(getString(R.string.changing_the_owner_removes_owner_rights_from_the_previous))
+                    .setPositiveButton(getString(R.string.save),(dialog,which)->submit.run()).setNegativeButton(getString(R.string.cancel),null));
             } else submit.run();
-        } catch(Exception e) {state(e.getMessage());}
+        } catch(Exception e) {state(UiText.error(MainActivity.this, e));}
     }
     private void saveConnection() {
         try {
@@ -262,62 +258,62 @@ public final class MainActivity extends SecureActivity implements BleClient.List
             String password=apnPass.getText().toString();
             if(!password.isEmpty() || provider.getSelectedItemPosition()!=0) command.append(" APN_PASS ").append(tokenOrDash(password,31));
             if(!url.equals(emptyDash(savedSettings.get("SERVER")))) {
-                String value=token(url,127);if(!value.startsWith("https://"))throw new IllegalArgumentException("Нужен HTTPS-адрес");
+                String value=token(url,127);if(!value.startsWith("https://"))throw new IllegalArgumentException(getString(R.string.an_https_address_is_required));
                 command.append(" SERVER ").append(value);
             }
             if(!bluetooth.isChecked() && "ON".equals(savedSettings.get("BT"))) {
-                showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle("Сохранить и выключить Bluetooth?")
-                    .setMessage("Соединение прервётся. Включить Bluetooth обратно можно через сервер или по SMS: SET BT ON.")
-                    .setPositiveButton("Сохранить",(dialog,which)->save(command.toString())).setNegativeButton("Отмена",null));
+                showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.save_and_turn_off_bluetooth))
+                    .setMessage(getString(R.string.the_connection_will_close_turn_bluetooth_back_on_through))
+                    .setPositiveButton(getString(R.string.save),(dialog,which)->save(command.toString())).setNegativeButton(getString(R.string.cancel),null));
             } else save(command.toString());
-        } catch(Exception e) {state(e.getMessage());}
+        } catch(Exception e) {state(UiText.error(MainActivity.this, e));}
     }
     private MaterialSwitch toggle(String text) { MaterialSwitch view=new MaterialSwitch(this);view.setText(text);view.setMinHeight(dp(56));view.setPadding(0,dp(12),0,dp(12));content.addView(view);return view; }
-    private static String token(String text,int max) {
-        String value=text.trim();if(value.isEmpty() || value.length()>max || !value.matches("[!-~]+")) throw new IllegalArgumentException("Проверьте поле: только латиница без пробелов, до "+max+" символов");return value;
+    private String token(String text,int max) {
+        String value=text.trim();if(value.isEmpty() || value.length()>max || !value.matches("[!-~]+")) throw new IllegalArgumentException(getString(R.string.check_the_field_ascii_characters_without_spaces_up_to)+max+getString(R.string.characters));return value;
     }
-    private static String tokenOrDash(String text,int max) { return text.trim().isEmpty()?"-":token(text,max); }
-    private static void requirePin(String code) { if(!code.matches("[0-9]{6,8}")) throw new IllegalArgumentException("PIN должен содержать 6–8 цифр"); }
+    private String tokenOrDash(String text,int max) { return text.trim().isEmpty()?"-":token(text,max); }
+    private void requirePin(String code) { if(!code.matches("[0-9]{6,8}")) throw new IllegalArgumentException(getString(R.string.pin_must_contain_6_8_digits)); }
     private void scan() {
         String[] permissions=Build.VERSION.SDK_INT>=31?new String[]{Manifest.permission.BLUETOOTH_SCAN,Manifest.permission.BLUETOOTH_CONNECT}:new String[]{Manifest.permission.ACCESS_FINE_LOCATION};
         for(String permission:permissions) if(checkSelfPermission(permission)!=PackageManager.PERMISSION_GRANTED) {requestPermissions(permissions,10);return;}
         devices.removeAllViews();ble.scan();
     }
-    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants) {super.onRequestPermissionsResult(code,permissions,grants);if(code==10) {for(int grant:grants) if(grant!=PackageManager.PERMISSION_GRANTED){state("Для Bluetooth нужен доступ к ближайшим устройствам; на старом Android — к геопозиции.");return;}scan();}}
+    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants) {super.onRequestPermissionsResult(code,permissions,grants);if(code==10) {for(int grant:grants) if(grant!=PackageManager.PERMISSION_GRANTED){state(getString(R.string.bluetooth_requires_nearby_devices_permission_older_android_versions_require));return;}scan();}}
     @Override public void state(String value) {
-        if(value==null || value.equals("Настройки прочитаны")) {feedback.setVisibility(View.GONE);return;}
-        if(value.startsWith("ERR ")) value="Трекер не выполнил запрос. Проверьте подключение и повторите.";
-        if(value.startsWith("BLE отключён")) value="Связь с трекером прервана";
+        if(value==null || value.equals(getString(R.string.settings_read))) {feedback.setVisibility(View.GONE);return;}
+        if(value.startsWith("ERR ")) value=getString(R.string.the_tracker_did_not_complete_the_request_check_the);
+        if(value.startsWith(getString(R.string.ble_disconnected_detail))) value=getString(R.string.connection_to_tracker_lost);
         feedback.setText(value);feedback.setVisibility(View.VISIBLE);
     }
     @Override public void found(BluetoothDevice device,String name) {
         Button button=new MaterialButton(this);button.setText(name);button.setAllCaps(false);devices.addView(button);button.setOnClickListener(v->ble.connect(device));
     }
-    @Override public void connected() {lastLat=Double.NaN;lastLon=Double.NaN;map.loadUrl("about:blank");map.setVisibility(View.GONE);location.setText("Получаем положение трекера…");connection.setText("Подключено по Bluetooth");settingsLoaded=false;hasSnapshot=false;savedSettings.clear();profileAddress=ble.deviceAddress();owner.setText("");for(EditText field:trustedPhones) field.setText("");confirmed.setText("Загрузка настроек…");handshake(keyStore.load(ble.deviceAddress()));}
-    @Override public void disconnected() {clearKey();nonce=null;salt=null;setup=false;authenticated=false;jobs.clear();busy=false;settingsLoaded=false;updateAccessUi();confirmed.setText(remoteAvailable()?"Сохранённые настройки · ожидают обновления с платы" : "Нет подключения. Показаны последние настройки. Изменения можно отправить по SMS.");if(remoteAvailable())remoteSync("GET SETTINGS"); if (!Double.isNaN(lastLat)) location.append("\nСвязь прервана. На карте последняя полученная позиция.");}
+    @Override public void connected() {lastLat=Double.NaN;lastLon=Double.NaN;map.loadUrl("about:blank");map.setVisibility(View.GONE);location.setText(getString(R.string.getting_tracker_location));connection.setText(getString(R.string.connected_via_bluetooth));settingsLoaded=false;hasSnapshot=false;savedSettings.clear();profileAddress=ble.deviceAddress();owner.setText("");for(EditText field:trustedPhones) field.setText("");confirmed.setText(getString(R.string.loading_settings));handshake(keyStore.load(ble.deviceAddress()));}
+    @Override public void disconnected() {clearKey();nonce=null;salt=null;setup=false;authenticated=false;jobs.clear();busy=false;settingsLoaded=false;updateAccessUi();confirmed.setText(remoteAvailable()?getString(R.string.saved_settings_waiting_for_a_board_update) : getString(R.string.not_connected_showing_last_settings_changes_can_be_sent));if(remoteAvailable())remoteSync("GET SETTINGS"); if (!Double.isNaN(lastLat)) location.append(getString(R.string.connection_lost_the_map_shows_the_last_received_position));}
     private void clearKey() {if(key!=null) Arrays.fill(key,(byte)0);key=null;authenticated=false;}
     private void handshake(String code) {
-        if(busy) {state("Дождитесь завершения команды");return;}
+        if(busy) {state(getString(R.string.wait_for_the_command_to_finish));return;}
         clearKey();jobs.clear();settingsLoaded=false;updateAccessUi();
         ble.request("CHALLENGE",response->{
             try {
                 if(!response.startsWith("HELLO ")) throw new IllegalStateException(response);
                 Map<String,String> values=Protocol.fields(response);nonce=values.get("nonce");salt=values.get("salt");setup="1".equals(values.get("setup"));sequence=0;updateAccessUi();
-                if(nonce==null || salt==null || nonce.length()!=32 || salt.length()!=32) throw new IllegalStateException("Некорректное приветствие");
-                if(setup) {if(!remoteDevice.isEmpty()){state("Это неподготовленный трекер. Используйте добавление устройства.");ble.disconnect();return;}state("Первичная настройка открыта. Задайте владельца и PIN.");refresh();}
+                if(nonce==null || salt==null || nonce.length()!=32 || salt.length()!=32) throw new IllegalStateException(getString(R.string.invalid_handshake));
+                if(setup) {if(!remoteDevice.isEmpty()){state(getString(R.string.this_tracker_has_not_been_provisioned_use_add_tracker));ble.disconnect();return;}state(getString(R.string.initial_setup_is_open_set_an_owner_and_pin));refresh();}
                 else if(code!=null) {
-                    if (!code.matches("[0-9a-fA-F]{64}")) throw new IllegalArgumentException("Вставьте ключ из ответа трекера целиком (64 символа)");
+                    if (!code.matches("[0-9a-fA-F]{64}")) throw new IllegalArgumentException(getString(R.string.paste_the_entire_key_from_the_tracker_reply_64));
                     key=Protocol.unhex(code);
-                    send("STATUS",reply->{if(reply.startsWith("OK")){authenticated=true;try { keyStore.save(ble.deviceAddress(),code); } catch(Exception e) { state("Доступ подтверждён, но ключ не сохранён: "+e.getMessage()); } if(!remoteDevice.isEmpty())send("IDENTIFY",identity->{if(remoteDevice.equals(Protocol.fields(identity).get("id")))refresh();else{state("Это другой трекер. Выберите устройство, открытое на карте.");ble.disconnect();}});else refresh();}});
-                } else state("Введите ключ доступа из SMS");
-            } catch(Exception e) {clearKey();updateAccessUi();state(e.getMessage());}
+                    send("STATUS",reply->{if(reply.startsWith("OK")){authenticated=true;try { keyStore.save(ble.deviceAddress(),code); } catch(Exception e) { state(getString(R.string.access_confirmed_but_the_key_was_not_saved)+UiText.error(MainActivity.this, e)); } if(!remoteDevice.isEmpty())send("IDENTIFY",identity->{if(remoteDevice.equals(Protocol.fields(identity).get("id")))refresh();else{state(getString(R.string.this_is_a_different_tracker_choose_the_device_shown));ble.disconnect();}});else refresh();}});
+                } else state(getString(R.string.enter_the_access_key_from_sms));
+            } catch(Exception e) {clearKey();updateAccessUi();state(UiText.error(MainActivity.this, e));}
         });
     }
     private void send(String command,Consumer<String> callback) {jobs.add(new Job(command,callback));next();}
     private void next() {
         if(busy || jobs.isEmpty()) return;
         Job job=jobs.removeFirst();
-        if(!ble.ready() || nonce==null || (!setup && key==null)) {jobs.clear();state("Откройте «Подключение» и подключите трекер");return;}
+        if(!ble.ready() || nonce==null || (!setup && key==null)) {jobs.clear();state(getString(R.string.open_connection_and_connect_the_tracker));return;}
         busy=true;
         try {
             boolean secured=!setup;long seq=secured?++sequence:0;
@@ -328,12 +324,12 @@ public final class MainActivity extends SecureActivity implements BleClient.List
                 try {
                     String response=secured?Protocol.verify(requestKey,requestNonce,seq,raw):raw;
                     if(!response.startsWith("OK")) {jobs.clear();state(response);job.callback().accept(response);return;}
-                    if(response.startsWith("OK SAVED")) state("Устройство сохранило изменение");
+                    if(response.startsWith("OK SAVED")) state(getString(R.string.device_saved_the_change));
                     job.callback().accept(response);next();
-                } catch(Exception e) {jobs.clear();clearKey();settingsLoaded=false;updateAccessUi();state(e.getMessage());}
+                } catch(Exception e) {jobs.clear();clearKey();settingsLoaded=false;updateAccessUi();state(UiText.error(MainActivity.this, e));}
                 finally {if(requestKey!=null) Arrays.fill(requestKey,(byte)0);}
             });
-        } catch(Exception e) {busy=false;jobs.clear();state(e.getMessage());}
+        } catch(Exception e) {busy=false;jobs.clear();state(UiText.error(MainActivity.this, e));}
     }
     private Runnable preserveOtherSections(String command) {
         List<Runnable> restore=new ArrayList<>();
@@ -352,8 +348,8 @@ public final class MainActivity extends SecureActivity implements BleClient.List
     private void refresh() {refresh(null);}
     private void refresh(Runnable keepDrafts) {
         if(remoteAvailable()){remoteDrafts=keepDrafts;remoteSync("GET SETTINGS");return;}
-        if(!ble.ready() || nonce==null || (!setup && !authenticated)) {state("Откройте «Подключение» и подключите трекер");return;}
-        settingsLoaded=false;configReply=null;networkReply=null;phonesReply=null;updateAccessUi();confirmed.setText("Читаю настройки с устройства…");
+        if(!ble.ready() || nonce==null || (!setup && !authenticated)) {state(getString(R.string.open_connection_and_connect_the_tracker));return;}
+        settingsLoaded=false;configReply=null;networkReply=null;phonesReply=null;updateAccessUi();confirmed.setText(getString(R.string.reading_settings_from_device));
         send("GET CONFIG",response->{
             if(!response.startsWith("OK")) return;
             configReply=response;applyConfig(response);
@@ -365,8 +361,8 @@ public final class MainActivity extends SecureActivity implements BleClient.List
             rememberSnapshot();
             if(keepDrafts!=null)keepDrafts.run();
             settingsLoaded=true;updateAccessUi();
-            confirmed.setText("Настройки получены с трекера");
-            state("Настройки прочитаны");
+            confirmed.setText(getString(R.string.settings_received_from_tracker));
+            state(getString(R.string.settings_read));
         });
     }
     private void networkFields(String response) {
@@ -374,14 +370,14 @@ public final class MainActivity extends SecureActivity implements BleClient.List
         Map<String,String> values=Protocol.fields(response);
         apn.setText(emptyDash(values.get("apn")));server.setText(emptyDash(values.get("server")));apnUser.setText(emptyDash(values.get("user")));
         provider.setSelection(0);apnPass.setText("");
-        apnPasswordState.setText("1".equals(values.get("pass_set"))?"Пароль сохранён. Оставьте поле пустым, чтобы не менять.":"Пароль не задан");
+        apnPasswordState.setText("1".equals(values.get("pass_set"))?getString(R.string.password_saved_leave_blank_to_keep_it):getString(R.string.no_password_set));
     }
     private static String emptyDash(String value) {return value==null || value.equals("-")?"":value;}
     private void applyConfig(String response) {
         Map<String,String> fields=Protocol.fields(response);refreshing=true;
         try {
             bluetooth.setChecked("1".equals(fields.get("bt")));roaming.setChecked("1".equals(fields.get("roaming")));
-            pinState.setText("1".equals(fields.get("pin_set"))?"PIN установлен. Чтобы изменить его, введите новый.":"При первой настройке задайте PIN. В остальных случаях оставьте поле пустым, чтобы сохранить прежний.");
+            pinState.setText("1".equals(fields.get("pin_set"))?getString(R.string.pin_is_set_enter_a_new_one_to_change):getString(R.string.set_a_pin_during_initial_setup_otherwise_leave_blank));
             confirmed.setTag(fields.get("rev"));
         } finally {refreshing=false;}
     }
@@ -408,7 +404,7 @@ public final class MainActivity extends SecureActivity implements BleClient.List
         if(configReply==null || networkReply==null || phonesReply==null) return;
         try {
             applyConfig(configReply);networkFields(networkReply);applyPhones(phonesReply);rememberSnapshot();
-            confirmed.setText(remoteAvailable()?"Сохранённые настройки · ожидают обновления с платы" : "Нет подключения. Показаны последние настройки. Изменения можно отправить по SMS.");
+            confirmed.setText(remoteAvailable()?getString(R.string.saved_settings_waiting_for_a_board_update) : getString(R.string.not_connected_showing_last_settings_changes_can_be_sent));
         } catch(RuntimeException e) {hasSnapshot=false;savedSettings.clear();}
     }
     private Runnable preserveEdits() {
@@ -431,9 +427,9 @@ public final class MainActivity extends SecureActivity implements BleClient.List
     private void remoteSync(String command) {
         if(!remoteAvailable() || remoteClosed)return;
         if(remoteBusy){if(command!=null && remoteDeferred==null){remoteDeferred=command;updateAccessUi();}return;}
-        if(command!=null && command.length()>=256){state("Слишком много изменений за один раз. Сохраните параметры меньшими группами.");return;}
+        if(command!=null && command.length()>=256){state(getString(R.string.too_many_changes_at_once_save_settings_in_smaller));return;}
         remoteBusy=true;if(command!=null && command.startsWith("SET "))remoteWriting=true;if(command!=null){remoteApply=true;remoteFailure="";cache.edit().remove("failure").apply();}updateAccessUi();
-        if(command!=null)confirmed.setText(hasSnapshot?"Показаны сохранённые значения · ожидаем ответ платы":"Запрашиваем настройки через сервер…");
+        if(command!=null)confirmed.setText(hasSnapshot?getString(R.string.showing_saved_values_waiting_for_board_response):getString(R.string.requesting_settings_through_server));
         remoteWorker.execute(()->{
             try {
                 JSONObject page=remoteApi.request("GET","/v1/devices/"+remoteDevice+"/commands",remoteSession,null);
@@ -449,7 +445,7 @@ public final class MainActivity extends SecureActivity implements BleClient.List
                     if(!submitted.isEmpty()){remotePending=submitted;cache.edit().putString("pending",submitted).apply();}
                     showRemote(result);drainRemote();});
             } catch(Exception error){runOnUiThread(()->{if(remoteClosed)return;remoteBusy=false;remoteWriting=false;updateAccessUi();
-                state(error instanceof BackendClient.Failure f && f.status==401?"Сеанс истёк. Вернитесь на карту и войдите снова.":error instanceof BackendClient.Failure f && f.code.equals("unsupported_command")?"Проверьте значения настроек: сервер отклонил команду.":"Нет подтверждения от сервера. Настройки не отмечены как сохранённые; проверка повторится автоматически.");drainRemote();});}
+                state(error instanceof BackendClient.Failure f && f.status==401?getString(R.string.session_expired_return_to_the_map_and_sign_in):error instanceof BackendClient.Failure f && f.code.equals("unsupported_command")?getString(R.string.check_the_setting_values_the_server_rejected_the_command):getString(R.string.no_server_confirmation_settings_are_not_marked_as_saved));drainRemote();});}
         });
     }
     private void showRemote(JSONObject page) {
@@ -474,34 +470,34 @@ public final class MainActivity extends SecureActivity implements BleClient.List
                 remoteLast=snapshot.getString("command_id");remoteReceived=snapshot.getString("received_at");settingsLoaded=true;
                 cache.edit().putString("snapshot_id",remoteLast).putString("received",remoteReceived).apply();
                 if(savedWrite)pin.setText("");if(keep!=null)keep.run();if(savedWrite)remoteDrafts=null;
-            }catch(Exception error){state("Ответ платы неполный. Обновите настройки.");}
+            }catch(Exception error){state(getString(R.string.board_response_is_incomplete_refresh_settings));}
         }
         if(!remoteWaiting)remoteApply=false;
         String date=remoteReceived;
         try{date=java.time.format.DateTimeFormatter.ofPattern("dd.MM HH:mm:ss").withZone(java.time.ZoneId.systemDefault()).format(Instant.parse(remoteReceived));}catch(Exception ignored){}
-        confirmed.setText(remoteWaiting?(remoteWriting?"Изменения ожидают подтверждения платы":hasSnapshot?"Обновляем с платы · можно редактировать сохранённые значения":"Ждём первую загрузку настроек с платы"):hasSnapshot?"Подтверждено платой: "+date:"Настройки ещё не получены. Нажмите «Обновить с трекера».");
+        confirmed.setText(remoteWaiting?(remoteWriting?getString(R.string.changes_awaiting_board_confirmation):hasSnapshot?getString(R.string.refreshing_from_board_you_can_edit_saved_values):getString(R.string.waiting_for_the_first_settings_upload_from_the_board)):hasSnapshot?getString(R.string.confirmed_by_board)+date:getString(R.string.settings_not_received_yet_tap_refresh_from_tracker));
         if(!failure.isEmpty()){remoteFailure=failure;cache.edit().putString("failure",failure).apply();}
-        if(!remoteFailure.isEmpty())state(remoteFailure.contains("EXECUTION_INTERRUPTED")?"Питание прервалось во время команды. Результат неизвестен — перечитайте настройки.":"Плата отклонила изменение: "+remoteFailure);
+        if(!remoteFailure.isEmpty())state(remoteFailure.contains("EXECUTION_INTERRUPTED")?getString(R.string.power_was_interrupted_during_the_command_result_unknown_read):getString(R.string.board_rejected_the_change)+remoteFailure);
         else if(!remoteWaiting && hasSnapshot)state(null);
         updateAccessUi();
     }
     private void offerSms(String command) {
-        try {Protocol.requireSingleSms(command);} catch(IllegalArgumentException e) {state(e.getMessage());return;}
-        TextInputLayout phoneInput=new TextInputLayout(this);phoneInput.setHint("Номер SIM трекера · +48…");phoneInput.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);phoneInput.setPadding(dp(24),dp(8),dp(24),0);
+        try {Protocol.requireSingleSms(command);} catch(IllegalArgumentException e) {state(UiText.error(MainActivity.this, e));return;}
+        TextInputLayout phoneInput=new TextInputLayout(this);phoneInput.setHint(getString(R.string.tracker_sim_number_48));phoneInput.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);phoneInput.setPadding(dp(24),dp(8),dp(24),0);
         EditText number=new TextInputEditText(phoneInput.getContext());number.setSingleLine(true);number.setInputType(InputType.TYPE_CLASS_PHONE);phoneInput.addView(number);
         number.setText(cache.getString("sms_"+profileAddress,""));number.setSaveEnabled(false);
-        AlertDialog dialog=new MaterialAlertDialogBuilder(this).setTitle("Отправить изменения по SMS?")
-            .setMessage("Нет соединения с трекером. Можно отправить изменения по SMS с телефона владельца. Отправку подтвердите в SMS-приложении, затем дождитесь ответа трекера.")
-            .setView(phoneInput).setPositiveButton("Подготовить SMS",null).setNegativeButton("Отмена",null).create();
+        AlertDialog dialog=new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.send_changes_by_sms))
+            .setMessage(getString(R.string.no_connection_to_tracker_you_can_send_changes_by))
+            .setView(phoneInput).setPositiveButton(getString(R.string.prepare_sms),null).setNegativeButton(getString(R.string.cancel),null).create();
         dialog.setOnShowListener(ignored->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view->{
             try {
                 String target=Protocol.phone(number.getText().toString());
                 Intent intent=new Intent(Intent.ACTION_SENDTO,Uri.parse("smsto:"+target));intent.putExtra("sms_body",command);
                 startActivity(intent);cache.edit().putString("sms_"+profileAddress,target).apply();dialog.dismiss();
-                confirmed.setText("SMS подготовлено · применение не подтверждено. Проверьте ответ трекера; при подключении перечитайте настройки.");
-                state("Отправку подтвердите в SMS-приложении");
-            } catch(ActivityNotFoundException e) {number.setError("На этом устройстве нет SMS-приложения");}
-              catch(IllegalArgumentException e) {number.setError(e.getMessage());}
+                confirmed.setText(getString(R.string.sms_prepared_changes_not_confirmed_check_the_tracker_reply));
+                state(getString(R.string.confirm_sending_in_your_sms_app));
+            } catch(ActivityNotFoundException e) {number.setError(getString(R.string.no_sms_app_on_this_device));}
+              catch(IllegalArgumentException e) {number.setError(UiText.error(MainActivity.this, e));}
         }));
         showProtectedDialog(dialog);
     }
@@ -516,18 +512,18 @@ public final class MainActivity extends SecureActivity implements BleClient.List
         });
     }
     private void showLocation(String response) {
-        if(!response.startsWith("OK")) {location.setText(response.equals("ERR NO_FIX")?"Трекер ещё не получил координаты GPS":response);return;}
+        if(!response.startsWith("OK")) {location.setText(response.equals("ERR NO_FIX")?getString(R.string.tracker_has_not_acquired_gps_coordinates_yet):response);return;}
         try {
             Map<String,String> values=Protocol.fields(response);double lat=Double.parseDouble(values.get("lat")),lon=Double.parseDouble(values.get("lon"));
             long age=Long.parseLong(values.get("age"));if(!Double.isFinite(lat)||!Double.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw new IllegalArgumentException();
-            location.setText(String.format(Locale.getDefault(),"%s\n%.6f, %.6f",age>60?"Последняя точка получена "+(age/60)+" мин. назад":"Положение обновлено "+age+" сек. назад",lat,lon));
+            location.setText(String.format(Locale.getDefault(),"%s\n%.6f, %.6f",age>60?getString(R.string.last_point_received)+(age/60)+getString(R.string.min_ago):getString(R.string.location_updated)+age+getString(R.string.sec_ago),lat,lon));
             map.setVisibility(View.VISIBLE);
             if(Double.isNaN(lastLat)||Math.abs(lastLat-lat)>0.00005||Math.abs(lastLon-lon)>0.00005){
                 lastLat=lat;lastLon=lon;
                 String url=String.format(Locale.ROOT,"https://www.openstreetmap.org/export/embed.html?bbox=%.6f%%2C%.6f%%2C%.6f%%2C%.6f&layer=mapnik&marker=%.6f%%2C%.6f",Math.max(-180,lon-.005),Math.max(-85,lat-.003),Math.min(180,lon+.005),Math.min(85,lat+.003),lat,lon);
                 map.loadUrl(url);
             }
-        }catch(Exception e){location.setText("Некорректный ответ о координатах");}
+        }catch(Exception e){location.setText(getString(R.string.invalid_coordinates_response));}
     }
     @Override protected void onResume(){super.onResume();if(!DashboardActivity.hasSession(this)){finish();return;}resumed=true;timer.postDelayed(poll,10000);timer.postDelayed(remotePoll,5000);if(map!=null)map.onResume();}
     @Override protected void onPause(){resumed=false;timer.removeCallbacks(poll);timer.removeCallbacks(remotePoll);if(map!=null)map.onPause();super.onPause();}

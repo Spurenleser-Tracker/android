@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fingerprint_sign_in" formatted="false">"Fingerprint sign-in"</string>
+    <string name="spurenleser_is_locked" formatted="false">"Spurenleser is locked"</string>
+    <string name="confirm_your_identity_with_your_fingerprint_or_phone_screen" formatted="false">"Confirm your identity with your fingerprint or phone screen lock."</string>
+    <string name="enable" formatted="false">"Enable"</string>
+    <string name="disable" formatted="false">"Disable"</string>
+    <string name="unlock" formatted="false">"Unlock"</string>
+    <string name="cancel" formatted="false">"Cancel"</string>
+    <string name="fingerprint_not_recognized_try_again" formatted="false">"Fingerprint not recognized. Try again."</string>
+    <string name="biometrics_unavailable_add_a_fingerprint_and_screen_lock_in" formatted="false">"Biometrics unavailable. Add a fingerprint and screen lock in your phone settings, then try again."</string>
+    <string name="set_up_biometrics" formatted="false">"Set up biometrics"</string>
+    <string name="first_add_a_fingerprint_in_your_phone_security_settings" formatted="false">"First add a fingerprint in your phone security settings."</string>
+    <string name="phone_settings" formatted="false">"Phone settings"</string>
+    <string name="enable_fingerprint_sign_in" formatted="false">"Enable fingerprint sign-in"</string>
+    <string name="disable_fingerprint_sign_in" formatted="false">"Disable fingerprint sign-in"</string>
+    <string name="sign_in_to_spurenleser" formatted="false">"Sign in to Spurenleser"</string>
+    <string name="fingerprint_or_phone_screen_lock" formatted="false">"Fingerprint or phone screen lock"</string>
+    <string name="no_device_connected" formatted="false">"No device connected"</string>
+    <string name="could_not_save_the_phone_key" formatted="false">"Could not save the phone key"</string>
+    <string name="use_an_https_server_address_without_credentials_query_parameters" formatted="false">"Use an HTTPS server address without credentials, query parameters or #, up to 127 characters."</string>
+    <string name="choose_operator_enter_manually" formatted="false">"Choose operator / enter manually"</string>
+    <string name="saved_catalog_checking_for_updates" formatted="false">"Saved catalog. Checking for updates…"</string>
+    <string name="loading_catalog_manual_entry_is_available" formatted="false">"Loading catalog. Manual entry is available."</string>
+    <string name="settings_filled_in_they_will_apply_after_saving" formatted="false">" Settings filled in; they will apply after saving."</string>
+    <string name="server_catalog" formatted="false">"Server catalog · "</string>
+    <string name="you_can_edit_the_settings_manually" formatted="false">". You can edit the settings manually."</string>
+    <string name="server_unavailable_using_the_saved_catalog" formatted="false">"Server unavailable. Using the saved catalog."</string>
+    <string name="catalog_unavailable_enter_your_operator_settings_manually" formatted="false">"Catalog unavailable. Enter your operator settings manually."</string>
+    <string name="invalid_device_response" formatted="false">"Invalid device response"</string>
+    <string name="response_not_authenticated" formatted="false">"Response not authenticated: "</string>
+    <string name="invalid_format" formatted="false">"invalid format"</string>
+    <string name="response_signature_does_not_match" formatted="false">"Response signature does not match"</string>
+    <string name="invalid_settings_command" formatted="false">"Invalid settings command"</string>
+    <string name="these_characters_cannot_be_sent_in_an_sms_command" formatted="false">"These characters cannot be sent in an SMS command"</string>
+    <string name="the_changes_do_not_fit_in_one_sms_save" formatted="false">"The changes do not fit in one SMS. Save fewer settings at a time."</string>
+    <string name="enter_a_number_with_a_country_code_for_example" formatted="false">"Enter a number with a country code, for example +48…"</string>
+    <string name="route_start" formatted="false">"Route start"</string>
+    <string name="route_end" formatted="false">"Route end"</string>
+    <string name="route_point" formatted="false">"Route point"</string>
+    <string name="profile" formatted="false">"Profile"</string>
+    <string name="welcome" formatted="false">"Welcome"</string>
+    <string name="manage_your_spurenleser_account" formatted="false">"Manage your Spurenleser account"</string>
+    <string name="sign_in_to_see_your_trackers_and_routes" formatted="false">"Sign in to see your trackers and routes"</string>
+    <string name="not_signed_in" formatted="false">"Not signed in"</string>
+    <string name="sign_in_with_google" formatted="false">"Sign in with Google"</string>
+    <string name="current_password" formatted="false">"Current password"</string>
+    <string name="password" formatted="false">"Password"</string>
+    <string name="sign_in" formatted="false">"Sign in"</string>
+    <string name="create_account" formatted="false">"Create account"</string>
+    <string name="create_account_and_sign_in" formatted="false">"Create account and sign in"</string>
+    <string name="password_12_72_bytes_google_sign_in_needs_no" formatted="false">"Password: 12–72 bytes. Google sign-in needs no registration."</string>
+    <string name="already_have_an_account_sign_in" formatted="false">"Already have an account? Sign in"</string>
+    <string name="new_password_at_least_12_characters" formatted="false">"New password (at least 12 characters)"</string>
+    <string name="change_password" formatted="false">"Change password"</string>
+    <string name="within_10_minutes_of_google_sign_in_you_can" formatted="false">"Within 10 minutes of Google sign-in, you can change your password without the old one. This signs out other sessions."</string>
+    <string name="sign_out" formatted="false">"Sign out"</string>
+    <string name="signed_out_on_this_device_the_server_did_not" formatted="false">"Signed out on this device. The server did not confirm session revocation."</string>
+    <string name="signed_in" formatted="false">"Signed in"</string>
+    <string name="could_not_read_the_google_response" formatted="false">"Could not read the Google response"</string>
+    <string name="google_sign_in_was_not_completed_try_again" formatted="false">"Google sign-in was not completed. Try again."</string>
+    <string name="google_sign_in_is_not_configured_on_the_server" formatted="false">"Google sign-in is not configured on the server. An OAuth Client ID is required."</string>
+    <string name="this_email_is_already_registered_sign_in_to_your" formatted="false">"This email is already registered. Sign in to your account."</string>
+    <string name="incorrect_email_or_password" formatted="false">"Incorrect email or password"</string>
+    <string name="check_your_email_the_password_must_be_at_least" formatted="false">"Check your email; the password must be at least 12 characters and not too long"</string>
+    <string name="enter_your_current_password_or_sign_in_with_google" formatted="false">"Enter your current password or sign in with Google again"</string>
+    <string name="too_many_attempts_wait_a_few_minutes" formatted="false">"Too many attempts. Wait a few minutes."</string>
+    <string name="linking_this_email_requires_separate_ownership_verification" formatted="false">"Linking this email requires separate ownership verification"</string>
+    <string name="session_expired_sign_in_again" formatted="false">"Session expired. Sign in again."</string>
+    <string name="server_temporarily_unavailable_try_again_later" formatted="false">"Server temporarily unavailable. Try again later."</string>
+    <string name="could_not_connect_or_save_your_session_check_your" formatted="false">"Could not connect or save your session. Check your internet connection and try again."</string>
+    <string name="could_not_establish_a_ble_connection_check_pairing_in" formatted="false">"Could not establish a BLE connection. Check pairing in Android settings."</string>
+    <string name="turn_on_bluetooth_on_your_phone" formatted="false">"Turn on Bluetooth on your phone"</string>
+    <string name="searching_for_trackers" formatted="false">"Searching for trackers…"</string>
+    <string name="ble_scan_error" formatted="false">"BLE scan error: "</string>
+    <string name="connecting_and_pairing_securely" formatted="false">"Connecting and pairing securely…"</string>
+    <string name="pairing_cancelled_connect_again" formatted="false">"Pairing cancelled. Connect again."</string>
+    <string name="ble_disconnected" formatted="false">"BLE disconnected ("</string>
+    <string name="tracker_service_not_found" formatted="false">"Tracker service not found"</string>
+    <string name="back_to_tracker_map" formatted="false">"‹ Back to tracker map"</string>
+    <string name="tracker_settings" formatted="false">"Tracker settings"</string>
+    <string name="not_connected" formatted="false">"Not connected"</string>
+    <string name="map" formatted="false">"Map"</string>
+    <string name="settings" formatted="false">"Settings"</string>
+    <string name="connection" formatted="false">"Connection"</string>
+    <string name="connect_to_tracker" formatted="false">"Connect to tracker"</string>
+    <string name="for_bluetooth_connection_keep_the_tracker_nearby_and_powered" formatted="false">"For Bluetooth connection, keep the tracker nearby and powered on."</string>
+    <string name="find_via_bluetooth" formatted="false">"Find via Bluetooth"</string>
+    <string name="disconnect" formatted="false">"Disconnect"</string>
+    <string name="where_is_my_tracker" formatted="false">"Where is my tracker"</string>
+    <string name="location_is_unknown_connect_the_tracker_to_get_coordinates" formatted="false">"Location is unknown. Connect the tracker to get coordinates."</string>
+    <string name="connect_tracker" formatted="false">"Connect tracker"</string>
+    <string name="refresh_location" formatted="false">"Refresh location"</string>
+    <string name="map_openstreetmap_loading_the_map_requires_internet_coordinates_are" formatted="false">"Map © OpenStreetMap. Loading the map requires internet; coordinates are sent to the map service."</string>
+    <string name="connect_the_tracker_to_load_its_settings" formatted="false">"Connect the tracker to load its settings."</string>
+    <string name="refresh_from_tracker" formatted="false">"Refresh from tracker"</string>
+    <string name="access" formatted="false">"Access"</string>
+    <string name="owner_pin_and_trusted_numbers" formatted="false">"Owner, PIN and trusted numbers"</string>
+    <string name="owner_phone_number" formatted="false">"Owner phone number"</string>
+    <string name="new_pin_6_8_digits" formatted="false">"New PIN (6–8 digits)"</string>
+    <string name="pin_status_has_not_been_read_yet" formatted="false">"PIN status has not been read yet"</string>
+    <string name="trusted_numbers_can_read_status_an_empty_field_removes" formatted="false">"Trusted numbers can read status. An empty field removes the number from the list."</string>
+    <string name="trusted_number" formatted="false">"Trusted number "</string>
+    <string name="renew_app_key_when_saving" formatted="false">"Renew app key when saving"</string>
+    <string name="save" formatted="false">"Save"</string>
+    <string name="access_key_from_sms" formatted="false">"Access key from SMS"</string>
+    <string name="confirm_access" formatted="false">"Confirm access"</string>
+    <string name="this_tracker_requires_an_access_key_send_get_blekey" formatted="false">"This tracker requires an access key. Send GET BLEKEY from the owner\'s phone to the tracker number and paste the key from the reply."</string>
+    <string name="network_and_internet" formatted="false">"Network and internet"</string>
+    <string name="bluetooth_sim_and_roaming" formatted="false">"Bluetooth, SIM and roaming"</string>
+    <string name="bluetooth_enabled" formatted="false">"Bluetooth enabled"</string>
+    <string name="mobile_data_roaming" formatted="false">"Mobile data roaming"</string>
+    <string name="sim_operator" formatted="false">"SIM operator"</string>
+    <string name="choose_an_operator_to_fill_in_internet_settings_automatically" formatted="false">"Choose an operator to fill in internet settings automatically."</string>
+    <string name="show_manual_settings" formatted="false">"Show manual settings"</string>
+    <string name="access_point_apn" formatted="false">"Access point (APN)"</string>
+    <string name="username" formatted="false">"Username"</string>
+    <string name="new_internet_password" formatted="false">"New internet password"</string>
+    <string name="apn_password_status_has_not_been_read_yet" formatted="false">"APN password status has not been read yet"</string>
+    <string name="operator_settings_source" formatted="false">"Operator settings source"</string>
+    <string name="tracker_server_address" formatted="false">"Tracker server address"</string>
+    <string name="https_address_used_by_the_board_to_upload_data" formatted="false">"HTTPS address used by the board to upload data and fetch commands. The app server address is changed separately. Changing servers may require provisioning the device there."</string>
+    <string name="read_device_settings_first" formatted="false">"Read device settings first"</string>
+    <string name="via_server" formatted="false">"Via server · "</string>
+    <string name="tracker_connected" formatted="false">"Tracker connected"</string>
+    <string name="tracker_connected_initial_setup_required" formatted="false">"Tracker connected · initial setup required"</string>
+    <string name="confirming_access" formatted="false">"Confirming access…"</string>
+    <string name="no_settings_changed" formatted="false">"No settings changed"</string>
+    <string name="connect_via_bluetooth_to_renew_the_key" formatted="false">"Connect via Bluetooth to renew the key"</string>
+    <string name="could_not_save_the_key" formatted="false">"Could not save the key: "</string>
+    <string name="change_access" formatted="false">"Change access?"</string>
+    <string name="changing_the_owner_removes_owner_rights_from_the_previous" formatted="false">"Changing the owner removes owner rights from the previous number. Renewing the key requires reconnecting other apps."</string>
+    <string name="an_https_address_is_required" formatted="false">"An HTTPS address is required"</string>
+    <string name="save_and_turn_off_bluetooth" formatted="false">"Save and turn off Bluetooth?"</string>
+    <string name="the_connection_will_close_turn_bluetooth_back_on_through" formatted="false">"The connection will close. Turn Bluetooth back on through the server or by SMS: SET BT ON."</string>
+    <string name="check_the_field_ascii_characters_without_spaces_up_to" formatted="false">"Check the field: ASCII characters without spaces, up to "</string>
+    <string name="characters" formatted="false">" characters"</string>
+    <string name="pin_must_contain_6_8_digits" formatted="false">"PIN must contain 6–8 digits"</string>
+    <string name="bluetooth_requires_nearby_devices_permission_older_android_versions_require" formatted="false">"Bluetooth requires nearby devices permission; older Android versions require location access."</string>
+    <string name="settings_read" formatted="false">"Settings read"</string>
+    <string name="the_tracker_did_not_complete_the_request_check_the" formatted="false">"The tracker did not complete the request. Check the connection and try again."</string>
+    <string name="ble_disconnected_detail" formatted="false">"BLE disconnected"</string>
+    <string name="connection_to_tracker_lost" formatted="false">"Connection to tracker lost"</string>
+    <string name="getting_tracker_location" formatted="false">"Getting tracker location…"</string>
+    <string name="connected_via_bluetooth" formatted="false">"Connected via Bluetooth"</string>
+    <string name="loading_settings" formatted="false">"Loading settings…"</string>
+    <string name="saved_settings_waiting_for_a_board_update" formatted="false">"Saved settings · waiting for a board update"</string>
+    <string name="not_connected_showing_last_settings_changes_can_be_sent" formatted="false">"Not connected. Showing last settings. Changes can be sent by SMS."</string>
+    <string name="connection_lost_the_map_shows_the_last_received_position" formatted="false">"\nConnection lost. The map shows the last received position."</string>
+    <string name="wait_for_the_command_to_finish" formatted="false">"Wait for the command to finish"</string>
+    <string name="invalid_handshake" formatted="false">"Invalid handshake"</string>
+    <string name="this_tracker_has_not_been_provisioned_use_add_tracker" formatted="false">"This tracker has not been provisioned. Use Add tracker."</string>
+    <string name="initial_setup_is_open_set_an_owner_and_pin" formatted="false">"Initial setup is open. Set an owner and PIN."</string>
+    <string name="paste_the_entire_key_from_the_tracker_reply_64" formatted="false">"Paste the entire key from the tracker reply (64 characters)"</string>
+    <string name="access_confirmed_but_the_key_was_not_saved" formatted="false">"Access confirmed, but the key was not saved: "</string>
+    <string name="this_is_a_different_tracker_choose_the_device_shown" formatted="false">"This is a different tracker. Choose the device shown on the map."</string>
+    <string name="enter_the_access_key_from_sms" formatted="false">"Enter the access key from SMS"</string>
+    <string name="open_connection_and_connect_the_tracker" formatted="false">"Open Connection and connect the tracker"</string>
+    <string name="device_saved_the_change" formatted="false">"Device saved the change"</string>
+    <string name="reading_settings_from_device" formatted="false">"Reading settings from device…"</string>
+    <string name="settings_received_from_tracker" formatted="false">"Settings received from tracker"</string>
+    <string name="password_saved_leave_blank_to_keep_it" formatted="false">"Password saved. Leave blank to keep it."</string>
+    <string name="no_password_set" formatted="false">"No password set"</string>
+    <string name="pin_is_set_enter_a_new_one_to_change" formatted="false">"PIN is set. Enter a new one to change it."</string>
+    <string name="set_a_pin_during_initial_setup_otherwise_leave_blank" formatted="false">"Set a PIN during initial setup. Otherwise leave blank to keep the current PIN."</string>
+    <string name="too_many_changes_at_once_save_settings_in_smaller" formatted="false">"Too many changes at once. Save settings in smaller groups."</string>
+    <string name="showing_saved_values_waiting_for_board_response" formatted="false">"Showing saved values · waiting for board response"</string>
+    <string name="requesting_settings_through_server" formatted="false">"Requesting settings through server…"</string>
+    <string name="session_expired_return_to_the_map_and_sign_in" formatted="false">"Session expired. Return to the map and sign in again."</string>
+    <string name="check_the_setting_values_the_server_rejected_the_command" formatted="false">"Check the setting values: the server rejected the command."</string>
+    <string name="no_server_confirmation_settings_are_not_marked_as_saved" formatted="false">"No server confirmation. Settings are not marked as saved; checking will retry automatically."</string>
+    <string name="board_response_is_incomplete_refresh_settings" formatted="false">"Board response is incomplete. Refresh settings."</string>
+    <string name="changes_awaiting_board_confirmation" formatted="false">"Changes awaiting board confirmation"</string>
+    <string name="refreshing_from_board_you_can_edit_saved_values" formatted="false">"Refreshing from board · you can edit saved values"</string>
+    <string name="waiting_for_the_first_settings_upload_from_the_board" formatted="false">"Waiting for the first settings upload from the board"</string>
+    <string name="confirmed_by_board" formatted="false">"Confirmed by board: "</string>
+    <string name="settings_not_received_yet_tap_refresh_from_tracker" formatted="false">"Settings not received yet. Tap Refresh from tracker."</string>
+    <string name="power_was_interrupted_during_the_command_result_unknown_read" formatted="false">"Power was interrupted during the command. Result unknown — read settings again."</string>
+    <string name="board_rejected_the_change" formatted="false">"Board rejected the change: "</string>
+    <string name="tracker_sim_number_48" formatted="false">"Tracker SIM number · +48…"</string>
+    <string name="send_changes_by_sms" formatted="false">"Send changes by SMS?"</string>
+    <string name="no_connection_to_tracker_you_can_send_changes_by" formatted="false">"No connection to tracker. You can send changes by SMS from the owner\'s phone. Confirm sending in your SMS app, then wait for the tracker reply."</string>
+    <string name="prepare_sms" formatted="false">"Prepare SMS"</string>
+    <string name="sms_prepared_changes_not_confirmed_check_the_tracker_reply" formatted="false">"SMS prepared · changes not confirmed. Check the tracker reply; read settings again when connected."</string>
+    <string name="confirm_sending_in_your_sms_app" formatted="false">"Confirm sending in your SMS app"</string>
+    <string name="no_sms_app_on_this_device" formatted="false">"No SMS app on this device"</string>
+    <string name="tracker_has_not_acquired_gps_coordinates_yet" formatted="false">"Tracker has not acquired GPS coordinates yet"</string>
+    <string name="last_point_received" formatted="false">"Last point received "</string>
+    <string name="min_ago" formatted="false">" min ago"</string>
+    <string name="location_updated" formatted="false">"Location updated "</string>
+    <string name="sec_ago" formatted="false">" sec ago"</string>
+    <string name="invalid_coordinates_response" formatted="false">"Invalid coordinates response"</string>
+    <string name="loading_trackers" formatted="false">"Loading trackers…"</string>
+    <string name="spurenleser_server" formatted="false">"Spurenleser server"</string>
+    <string name="first_specify_the_server_that_hosts_your_account" formatted="false">"First specify the server that hosts your account."</string>
+    <string name="set_server_address" formatted="false">"Set server address"</string>
+    <string name="server" formatted="false">"Server: "</string>
+    <string name="app_menu" formatted="false">"App menu"</string>
+    <string name="devices" formatted="false">"Devices"</string>
+    <string name="add_tracker" formatted="false">"Add tracker"</string>
+    <string name="tracker" formatted="false">"Tracker"</string>
+    <string name="day" formatted="false">"Day ▾"</string>
+    <string name="show_route" formatted="false">"Show route"</string>
+    <string name="today" formatted="false">"Today"</string>
+    <string name="yesterday" formatted="false">"Yesterday"</string>
+    <string name="choose_period" formatted="false">"Choose period"</string>
+    <string name="choose_a_day_or_route_period" formatted="false">"Choose a day or route period"</string>
+    <string name="waiting_for_coordinates" formatted="false">"Waiting for coordinates"</string>
+    <string name="unknown_mode" formatted="false">"Unknown mode"</string>
+    <string name="unknown_power_source" formatted="false">"Unknown power source"</string>
+    <string name="choose_a_period_to_view_the_route" formatted="false">"Choose a period to view the route"</string>
+    <string name="choose_a_route_point_by_time" formatted="false">"Choose a route point by time"</string>
+    <string name="the_line_connects_gps_points_gaps_mean_missing_data" formatted="false">"The line connects GPS points; gaps mean missing data."</string>
+    <string name="route_point_time_and_number" formatted="false">"Route point time"</string>
+    <string name="go_to_tracker" formatted="false">"Go to tracker"</string>
+    <string name="refresh" formatted="false">"Refresh"</string>
+    <string name="rename" formatted="false">"Rename"</string>
+    <string name="commands" formatted="false">"Commands"</string>
+    <string name="diagnostics" formatted="false">"Diagnostics"</string>
+    <string name="remove_tracker" formatted="false">"Remove tracker"</string>
+    <string name="history" formatted="false">"History"</string>
+    <string name="choose_tracker" formatted="false">"Choose tracker"</string>
+    <string name="add_a_tracker_first" formatted="false">"Add a tracker first"</string>
+    <string name="app_settings" formatted="false">"App settings"</string>
+    <string name="add_your_first_tracker" formatted="false">"Add your first tracker"</string>
+    <string name="connect_it_via_bluetooth_to_see_its_location_on" formatted="false">"Connect it via Bluetooth to see its location on the map."</string>
+    <string name="offline" formatted="false">"Offline"</string>
+    <string name="online" formatted="false">"Online"</string>
+    <string name="never_connected" formatted="false">"Never connected"</string>
+    <string name="unknown_connectivity" formatted="false">"Unknown connectivity"</string>
+    <string name="open_on_map" formatted="false">". Open on map"</string>
+    <string name="actions" formatted="false">"Actions: "</string>
+    <string name="actions_detail" formatted="false">"Actions"</string>
+    <string name="no_point" formatted="false">"No point"</string>
+    <string name="no_coordinates_yet" formatted="false">"No coordinates yet"</string>
+    <string name="last_coordinate" formatted="false">"Last coordinate: "</string>
+    <string name="on_map" formatted="false">"On map"</string>
+    <string name="tracker_name" formatted="false">"Tracker name"</string>
+    <string name="rename_tracker" formatted="false">"Rename tracker"</string>
+    <string name="enter_a_name" formatted="false">"Enter a name."</string>
+    <string name="shorten_the_name_to_100_bytes" formatted="false">"Shorten the name to 100 bytes."</string>
+    <string name="wait_for_data_to_load_and_try_again" formatted="false">"Wait for data to load and try again."</string>
+    <string name="could_not_save_the_name_try_again" formatted="false">"Could not save the name. Try again."</string>
+    <string name="tracker_is_no_longer_available" formatted="false">"Tracker is no longer available."</string>
+    <string name="enter_a_name_up_to_100_bytes" formatted="false">"Enter a name up to 100 bytes."</string>
+    <string name="tracker_diagnostics" formatted="false">"Tracker diagnostics"</string>
+    <string name="no_diagnostic_events_yet" formatted="false">"No diagnostic events yet."</string>
+    <string name="close" formatted="false">"Close"</string>
+    <string name="device_event" formatted="false">"Device event"</string>
+    <string name="external_power_connected" formatted="false">"Charging started"</string>
+    <string name="power_source_changed" formatted="false">"Power source changed: "</string>
+    <string name="battery" formatted="false">"battery"</string>
+    <string name="unknown" formatted="false">"unknown"</string>
+    <string name="device_started_firmware" formatted="false">"Device started · firmware "</string>
+    <string name="unknown_detail" formatted="false">"unknown"</string>
+    <string name="reconnecting" formatted="false">"Reconnecting · "</string>
+    <string name="started" formatted="false">"started"</string>
+    <string name="modem_responding" formatted="false">"modem responding"</string>
+    <string name="modem_did_not_respond" formatted="false">"modem did not respond"</string>
+    <string name="uploading_data" formatted="false">"Uploading data · "</string>
+    <string name="confirmed_events" formatted="false">"confirmed events: "</string>
+    <string name="no_confirmation_retry_in" formatted="false">"no confirmation, retry in "</string>
+    <string name="s" formatted="false">" s"</string>
+    <string name="sleep" formatted="false">"Sleep · "</string>
+    <string name="gps_search" formatted="false">"GPS search: "</string>
+    <string name="s_detail" formatted="false">" s · "</string>
+    <string name="queued" formatted="false">"queued: "</string>
+    <string name="events" formatted="false">" events"</string>
+    <string name="unknown_queue_size" formatted="false">"unknown queue size"</string>
+    <string name="map_provider" formatted="false">"Map provider"</string>
+    <string name="app_server" formatted="false">"App server"</string>
+    <string name="fingerprint_sign_in_detail" formatted="false">"Fingerprint sign-in · "</string>
+    <string name="enabled" formatted="false">"Enabled"</string>
+    <string name="disabled" formatted="false">"Disabled"</string>
+    <string name="about_map_and_data" formatted="false">"About map and data"</string>
+    <string name="map_and_data" formatted="false">"Map and data"</string>
+    <string name="map_tiles_require_internet_the_map_shows_the_last" formatted="false">"Map tiles require internet. The map shows the last received point; its time appears below the tracker list. Data refreshes every 30 seconds while this screen is open. Route gaps mean pauses longer than 30 minutes between points. The line connects GPS points and is not a calculated driving route. Device settings are under Tracker settings."</string>
+    <string name="got_it" formatted="false">"Got it"</string>
+    <string name="choose_a_tracker_first" formatted="false">"Choose a tracker first"</string>
+    <string name="unknown_sender" formatted="false">"Unknown sender"</string>
+    <string name="tracker_sms" formatted="false">"Tracker SMS"</string>
+    <string name="no_received_messages_yet" formatted="false">"No received messages yet."</string>
+    <string name="part" formatted="false">"Part "</string>
+    <string name="of" formatted="false">" of "</string>
+    <string name="earlier" formatted="false">"Earlier"</string>
+    <string name="remove_tracker_detail" formatted="false">"Remove tracker?"</string>
+    <string name="this_will_remove_tracker" formatted="false">"This will remove tracker "</string>
+    <string name="all_its_coordinates_sms_and_commands_the_server_will" formatted="false">", all its coordinates, SMS and commands. The server will stop accepting data signed with its current key. Adding it again requires provisioning a new device key. This cannot be undone."</string>
+    <string name="remove" formatted="false">"Remove"</string>
+    <string name="delivery_on_the_next_tracker_connection" formatted="false">"Delivery on the next tracker connection.\n"</string>
+    <string name="awaiting_delivery" formatted="false">"awaiting delivery"</string>
+    <string name="completed" formatted="false">"completed"</string>
+    <string name="failed" formatted="false">"failed"</string>
+    <string name="tracker_commands" formatted="false">"Tracker commands"</string>
+    <string name="new_command" formatted="false">"New command"</string>
+    <string name="send_command" formatted="false">"Send command"</string>
+    <string name="status" formatted="false">"Status"</string>
+    <string name="last_coordinates" formatted="false">"Last coordinates"</string>
+    <string name="network_settings" formatted="false">"Network settings"</string>
+    <string name="command_queued_the_result_will_appear_after_the_tracker" formatted="false">"Command queued. The result will appear after the tracker connects."</string>
+    <string name="app_server_address" formatted="false">"App server address"</string>
+    <string name="sign_in_sessions_are_stored_separately_for_each_server" formatted="false">"Sign-in sessions are stored separately for each server. Another server may require sign-in and device provisioning. Existing trackers change their address separately via Bluetooth."</string>
+    <string name="google_maps_is_not_available_yet" formatted="false">"Google Maps is not available yet"</string>
+    <string name="google_maps_is_not_configured_for_this_app_yet" formatted="false">"Google Maps is not configured for this app yet. Use OpenStreetMap for now — trackers and routes are available there."</string>
+    <string name="google_maps_requires_up_to_date_google_play_services" formatted="false">"Google Maps requires up-to-date Google Play services. OpenStreetMap still works."</string>
+    <string name="check_the_code_tracker_not_found_or_already_belongs" formatted="false">"Check the code: tracker not found or already belongs to an account."</string>
+    <string name="could_not_load_data_check_your_internet_connection_and" formatted="false">"Could not load data. Check your internet connection and tap ↻."</string>
+    <string name="no_trackers_yet_add_your_first_via_bluetooth" formatted="false">"No trackers yet. Add your first via Bluetooth."</string>
+    <string name="no_trackers" formatted="false">"No trackers"</string>
+    <string name="add_a_device_to_see_it_on_the_map" formatted="false">"Add a device to see it on the map"</string>
+    <string name="moving" formatted="false">"Moving"</string>
+    <string name="stationary" formatted="false">"Stationary"</string>
+    <string name="power_saving" formatted="false">"Power saving"</string>
+    <string name="ago" formatted="false">" ago"</string>
+    <string name="last_contact" formatted="false">"Last contact: "</string>
+    <string name="coordinate" formatted="false">"Coordinate · "</string>
+    <string name="check_the_time" formatted="false">"Check the time"</string>
+    <string name="time_1_min_ago" formatted="false">"&lt; 1 min ago"</string>
+    <string name="min_ago_detail" formatted="false">" min ago"</string>
+    <string name="h_ago" formatted="false">" h ago"</string>
+    <string name="d_ago" formatted="false">" d ago"</string>
+    <string name="unknown_time" formatted="false">"Unknown time"</string>
+    <string name="external_power" formatted="false">"Charging"</string>
+    <string name="battery_level_unknown" formatted="false">" · battery level unknown"</string>
+    <string name="battery_level_unknown_detail" formatted="false">"Battery level unknown"</string>
+    <string name="battery_detail" formatted="false">"Battery ≈"</string>
+    <string name="unknown_time_detail" formatted="false">"unknown time"</string>
+    <string name="find_by_name_or_id" formatted="false">"Find by name or ID"</string>
+    <string name="no_coordinates" formatted="false">"no coordinates"</string>
+    <string name="choose_a_tracker" formatted="false">"Choose a tracker"</string>
+    <string name="wait_for_data_to_load" formatted="false">"Wait for data to load"</string>
+    <string name="period" formatted="false">"Period · "</string>
+    <string name="up_to_31_days_the_end_time_is_excluded" formatted="false">"\nUp to 31 days. The end time is excluded."</string>
+    <string name="from" formatted="false">"From: "</string>
+    <string name="to" formatted="false">"To: "</string>
+    <string name="last_24_hours" formatted="false">"Last 24 hours"</string>
+    <string name="selected_tracker_route" formatted="false">"Selected tracker route"</string>
+    <string name="clear" formatted="false">"Clear"</string>
+    <string name="show" formatted="false">"Show"</string>
+    <string name="choose_a_period_from_start_to_end_no_longer" formatted="false">"Choose a period from start to end, no longer than 31 days"</string>
+    <string name="loading_route" formatted="false">"Loading route…"</string>
+    <string name="no_points_in_the_selected_period" formatted="false">"No points in the selected period."</string>
+    <string name="showing_the_first_10_000_shorten_the_period" formatted="false">" · showing the first 10,000; shorten the period"</string>
+    <string name="turn_on_the_tracker_and_keep_it_nearby_your" formatted="false">"Turn on the tracker and keep it nearby. Your phone needs internet to link it to your account."</string>
+    <string name="back_to_map" formatted="false">"Back to map"</string>
+    <string name="allow_bluetooth_access_in_android_settings_to_search" formatted="false">"Allow Bluetooth access in Android settings to search."</string>
+    <string name="connection_lost_return_to_search_and_reconnect_saved_settings" formatted="false">"Connection lost. Return to search and reconnect; saved settings will remain."</string>
+    <string name="device_did_not_respond_connect_again" formatted="false">"Device did not respond. Connect again."</string>
+    <string name="confirm_access_detail" formatted="false">"Confirm access"</string>
+    <string name="tracker_is_already_configured_paste_the_ble_key_from" formatted="false">"Tracker is already configured. Paste the BLE key from the GET BLEKEY reply sent to the owner\'s phone."</string>
+    <string name="access_key" formatted="false">"Access key"</string>
+    <string name="continue_setup" formatted="false">"Continue"</string>
+    <string name="could_not_save_the_access_key" formatted="false">"Could not save the access key."</string>
+    <string name="a_64_character_hexadecimal_key_is_required" formatted="false">"A 64-character hexadecimal key is required."</string>
+    <string name="back_to_search" formatted="false">"Back to search"</string>
+    <string name="could_not_read_the_access_key" formatted="false">"Could not read the access key."</string>
+    <string name="tracker_did_not_confirm_the_action_reconnect_and_repeat" formatted="false">"Tracker did not confirm the action. Reconnect and repeat setup."</string>
+    <string name="could_not_authenticate_the_tracker_response_connect_again" formatted="false">"Could not authenticate the tracker response. Connect again."</string>
+    <string name="no_authenticated_tracker_access_connect_again" formatted="false">"No authenticated tracker access. Connect again."</string>
+    <string name="reading_device_and_saved_settings" formatted="false">"Reading device and saved settings…"</string>
+    <string name="tracker_has_not_been_provisioned_for_spurenleser_yet_firmware" formatted="false">"Tracker has not been provisioned for Spurenleser yet. Firmware provisioning is required."</string>
+    <string name="tracker_setup" formatted="false">"Tracker setup"</string>
+    <string name="device" formatted="false">"Device "</string>
+    <string name="new_device" formatted="false">" · new"</string>
+    <string name="already_configured" formatted="false">" · already configured"</string>
+    <string name="my_tracker" formatted="false">"My tracker"</string>
+    <string name="tracker_sim_number_optional" formatted="false">"Tracker SIM number (optional)"</string>
+    <string name="sim_did_not_report_a_number_enter_it_manually" formatted="false">"SIM did not report a number. Enter it manually or skip."</string>
+    <string name="number_read_from_sim_check_it_before_saving" formatted="false">"Number read from SIM. Check it before saving."</string>
+    <string name="owner_phone_for_sms_commands" formatted="false">"Owner phone for SMS commands"</string>
+    <string name="sms_access_pin_6_8_digits" formatted="false">"SMS access PIN (6–8 digits)"</string>
+    <string name="owner_phone_and_pin_will_remain_unchanged" formatted="false">"Owner phone and PIN will remain unchanged."</string>
+    <string name="apn_username_optional" formatted="false">"APN username (optional)"</string>
+    <string name="apn_password_leave_blank_to_keep_current" formatted="false">"APN password (leave blank to keep current)"</string>
+    <string name="at_50_battery_or_above_gps_every_30_sec" formatted="false">"Defaults (Work profile): at 50% battery or above a point every 5 min, uploaded after every 4th point (about every 20 min). Below 50%: a point every 15 min, upload about once an hour. While charging: a point every 30 sec when stationary and every 10 sec when moving, upload every 10 min. Profiles change these values."</string>
+    <string name="the_app_server_address_will_be_sent_to_the" formatted="false">"The app server address will be sent to the tracker: "</string>
+    <string name="coordinates_will_appear_after_the_device_connects_to_the" formatted="false">". Coordinates will appear after the device connects to the internet."</string>
+    <string name="save_and_add" formatted="false">"Save and add"</string>
+    <string name="check_apn_ascii_characters_without_spaces_only" formatted="false">"Check APN: ASCII characters without spaces only."</string>
+    <string name="enter_a_name_up_to_100_bytes_detail" formatted="false">"Enter a name up to 100 bytes."</string>
+    <string name="pin_must_contain_6_8_digits_detail" formatted="false">"PIN must contain 6–8 digits."</string>
+    <string name="checking_whether_linking_is_available" formatted="false">"Checking whether linking is available…"</string>
+    <string name="check_the_setup_fields" formatted="false">"Check the setup fields."</string>
+    <string name="settings_do_not_match_the_read_back_values_repeat" formatted="false">"Settings do not match the read-back values. Repeat setup."</string>
+    <string name="tracker_did_not_save_network_settings" formatted="false">"Tracker did not save network settings."</string>
+    <string name="saving_settings_on_tracker" formatted="false">"Saving settings on tracker…"</string>
+    <string name="settings_saved_confirming_account_link" formatted="false">"Settings saved. Confirming account link…"</string>
+    <string name="invalid_server_response" formatted="false">"Invalid server response."</string>
+    <string name="could_not_prepare_account_linking" formatted="false">"Could not prepare account linking."</string>
+    <string name="tracker_added" formatted="false">"Tracker added"</string>
+    <string name="settings_saved_on_the_device_tracker_linked_to_your" formatted="false">"Settings saved on the device. Tracker linked to your account."</string>
+    <string name="tracker_will_upload_queued_data_when_a_mobile_network" formatted="false">"Tracker will upload queued data when a mobile network is available. The last location will appear on the map after a confirmed upload."</string>
+    <string name="tracker_sim_number" formatted="false">"Tracker SIM number: "</string>
+    <string name="ready" formatted="false">"ready"</string>
+    <string name="checking" formatted="false">"checking"</string>
+    <string name="network" formatted="false">" · network: "</string>
+    <string name="registered" formatted="false">"registered"</string>
+    <string name="coordinates_acquired" formatted="false">"coordinates acquired"</string>
+    <string name="waiting_for_satellites" formatted="false">"waiting for satellites"</string>
+    <string name="open_map" formatted="false">"Open map"</string>
+    <string name="no_server_response_check_your_internet_connection_and_retry" formatted="false">"No server response. Check your internet connection and retry; saved settings will not be lost."</string>
+    <string name="session_expired_return_to_the_map_and_sign_in_detail" formatted="false">"Session expired. Return to the map and sign in again."</string>
+    <string name="device_is_not_provisioned_for_this_service_or_belongs" formatted="false">"Device is not provisioned for this service or belongs to another account."</string>
+    <string name="confirmation_time_expired_try_adding_again" formatted="false">"Confirmation time expired. Try adding again."</string>
+    <string name="server_did_not_authenticate_the_tracker" formatted="false">"Server did not authenticate the tracker."</string>
+    <string name="could_not_save_the_draft_keep_the_form_open" formatted="false">"Could not save the draft. Keep the form open until setup finishes."</string>
+    <string name="your_draft_was_restored_check_settings_before_saving" formatted="false">"Your draft was restored. Check settings before saving."</string>
+    <string name="draft_unavailable_showing_device_settings" formatted="false">"Draft unavailable. Showing device settings."</string>
+    <string name="language" formatted="false">"Language"</string>
+    <string name="language_system" formatted="false">"System default"</string>
+    <string name="map_accessibility" formatted="false">"Tracker map"</string>
+    <string name="map_offline" formatted="false">"Map tiles unavailable. Check your internet connection. Coordinates remain on the map."</string>
+    <string name="zoom_in" formatted="false">"Zoom in"</string>
+    <string name="zoom_out" formatted="false">"Zoom out"</string>
+    <string name="email" formatted="false">"Email"</string>
+    <string name="operation_failed" formatted="false">"Operation failed. Check the connection and try again."</string>
+    <string name="history_period">Period ▾</string>
+    <string name="last_two_days">Last 2 days</string>
+    <string name="last_week">Last week</string>
+    <string name="waiting_for_board_registration">Settings saved. Waiting for the tracker to register over mobile data (up to 5 minutes)…</string>
+    <string name="board_registration_conflict">This device ID is already registered with different keys or has been retired. Check the firmware and server; saved settings were kept.</string>
+    <string name="board_registration_timeout">The tracker has not reached the server yet. Check the SIM, APN, mobile data and antennas, then retry. Your settings are saved.</string>
+    <string name="stops" formatted="false">"Stops"</string>
+    <string name="stop" formatted="false">"Stop"</string>
+    <string name="hours_short" formatted="false">"h"</string>
+    <string name="minutes_short" formatted="false">"min"</string>
+    <string name="before_period" formatted="false">"before the period"</string>
+    <string name="profiles" formatted="false">"Tracking profiles"</string>
+    <string name="profile_unknown" formatted="false">"Read settings to see which profile the tracker uses."</string>
+    <string name="active_profile" formatted="false">"Active"</string>
+    <string name="custom_profile" formatted="false">"The tracker uses its own values that match no profile."</string>
+    <string name="apply_profile" formatted="false">"Apply"</string>
+    <string name="new_profile" formatted="false">"New profile"</string>
+    <string name="edit_profile" formatted="false">"Edit"</string>
+    <string name="delete_profile" formatted="false">"Delete profile"</string>
+    <string name="profile_name" formatted="false">"Profile name"</string>
+    <string name="profile_queued" formatted="false">"Profile queued. The tracker applies it at its next upload."</string>
+    <string name="profile_hint" formatted="false">"Times are in seconds. On battery the tracker sleeps between fixes and uploads after every Nth fix. The tracker receives a new profile at its next upload. Firmware 0.13.7+ uses 5/2/30 for Live Tracking on external power. It samples every second between uploads and sends after 4 points or 30 s."</string>
+    <string name="timing_ext_record" formatted="false">"Charging, stationary: point every (s)"</string>
+    <string name="timing_ext_moving_record" formatted="false">"Charging, moving: point every (s)"</string>
+    <string name="timing_ext_send" formatted="false">"Charging: upload every (s)"</string>
+    <string name="timing_bat_record" formatted="false">"Battery at or above threshold: fix every (s)"</string>
+    <string name="timing_bat_send_every" formatted="false">"Battery at or above threshold: upload after every Nth fix"</string>
+    <string name="timing_low_record" formatted="false">"Battery below threshold: fix every (s)"</string>
+    <string name="timing_low_send_every" formatted="false">"Battery below threshold: upload after every Nth fix"</string>
+    <string name="timing_low_battery" formatted="false">"Low battery threshold (%)"</string>
+    <string name="invalid_profile" formatted="false">"Check the profile name and values."</string>
+    <string name="too_many_profiles" formatted="false">"Too many profiles. Delete one first."</string>
+    <string name="profile_not_found" formatted="false">"The profile no longer exists."</string>
+    <string name="my_location" formatted="false">"My location"</string>
+    <string name="route_to_tracker" formatted="false">"Route to the tracker"</string>
+    <string name="location_unavailable" formatted="false">"Your location is unavailable. Turn on location and try again."</string>
+    <string name="location_permission_needed" formatted="false">"Allow location access to show where you are."</string>
+    <string name="no_maps_app" formatted="false">"No app can open the route."</string>
+</resources>

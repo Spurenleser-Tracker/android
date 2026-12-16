@@ -29,8 +29,9 @@ revocation still require a fresh account login.
 This is an app UI lock. The session encryption key is not bound to each biometric
 operation, and the lock is not a defense against root access or a compromised
 Android system. Debug builds allow local development access through `run-as`.
-Release screens use screenshot protection; enabling the lock also protects debug
-screens. Do not store real credentials in QA captures.
+Screenshots are allowed in debug and release builds, including when app lock is
+enabled. App lock still hides content and dialogs when the app leaves the foreground.
+Do not store real credentials in QA captures.
 
 ## Bluetooth and SMS
 

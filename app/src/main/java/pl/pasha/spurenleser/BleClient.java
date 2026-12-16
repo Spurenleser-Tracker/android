@@ -32,9 +32,10 @@ public final class BleClient {
     private Consumer<String> result;
     private long deadline;
     private final Set<String> seen = new HashSet<>();
-    private final Runnable timeout = () -> {
-        if (!ready) { listener.state("Не удалось установить BLE-соединение. Проверьте сопряжение в настройках Android."); disconnect(); }
-    };
+    private final Runnable timeout = this::connectionTimeout;
+    private void connectionTimeout() {
+        if (!ready) { listener.state(context.getString(R.string.could_not_establish_a_ble_connection_check_pairing_in)); disconnect(); }
+    }
     public BleClient(Context context, Listener listener) {
         this.context = context; this.listener = listener;
         BluetoothManager manager = context.getSystemService(BluetoothManager.class);
@@ -47,11 +48,11 @@ public final class BleClient {
     public boolean ready() { return ready; }
     public String deviceAddress() { return gatt == null ? "" : gatt.getDevice().getAddress(); }
     public void scan() {
-        if (!available()) { listener.state("Включите Bluetooth на телефоне"); return; }
+        if (!available()) { listener.state(context.getString(R.string.turn_on_bluetooth_on_your_phone)); return; }
         stopScan(); seen.clear(); scanning = true;
         adapter.getBluetoothLeScanner().startScan(Collections.singletonList(new ScanFilter.Builder().setServiceUuid(new ParcelUuid(SERVICE)).build()),
                 new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), scanCallback);
-        listener.state("Поиск трекеров…");
+        listener.state(context.getString(R.string.searching_for_trackers));
         handler.postDelayed(this::stopScan, 12000);
     }
     public void stopScan() {
@@ -66,10 +67,10 @@ public final class BleClient {
                 listener.found(device, device.getName() == null ? "LilyGO Tracker" : device.getName());
             });
         }
-        @Override public void onScanFailed(int code) { handler.post(() -> listener.state("Ошибка поиска BLE: " + code)); }
+        @Override public void onScanFailed(int code) { handler.post(() -> listener.state(context.getString(R.string.ble_scan_error) + code)); }
     };
     public void connect(BluetoothDevice device) {
-        stopScan(); disconnect(); listener.state("Подключение и защищённое сопряжение…");
+        stopScan(); disconnect(); listener.state(context.getString(R.string.connecting_and_pairing_securely));
         gatt = device.connectGatt(context, false, callback, BluetoothDevice.TRANSPORT_LE);
         handler.postDelayed(timeout, 45000);
     }
@@ -80,7 +81,7 @@ public final class BleClient {
             if (gatt == null || !gatt.getDevice().equals(device)) return;
             int state = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.BOND_NONE);
             if (state == BluetoothDevice.BOND_BONDED) gatt.discoverServices();
-            else if (state == BluetoothDevice.BOND_NONE) listener.state("Сопряжение отменено. Подключитесь повторно.");
+            else if (state == BluetoothDevice.BOND_NONE) listener.state(context.getString(R.string.pairing_cancelled_connect_again));
         }
     };
     private final BluetoothGattCallback callback = new BluetoothGattCallback() {
@@ -88,7 +89,7 @@ public final class BleClient {
             handler.post(() -> {
                 if (gatt != current) return;
                 if (status != BluetoothGatt.GATT_SUCCESS || newState == BluetoothProfile.STATE_DISCONNECTED) {
-                    disconnect(); listener.state("BLE отключён (" + status + ")"); return;
+                    disconnect(); listener.state(context.getString(R.string.ble_disconnected) + status + ")"); return;
                 }
                 if (newState == BluetoothProfile.STATE_CONNECTED) {
                     if (current.getDevice().getBondState() == BluetoothDevice.BOND_BONDED) current.discoverServices();
@@ -100,7 +101,7 @@ public final class BleClient {
             handler.post(() -> {
                 if (gatt != current || ready) return;
                 BluetoothGattService service = current.getService(SERVICE);
-                if (status != 0 || service == null) { listener.state("Сервис трекера не найден"); disconnect(); return; }
+                if (status != 0 || service == null) { listener.state(context.getString(R.string.tracker_service_not_found)); disconnect(); return; }
                 tx = service.getCharacteristic(COMMAND); rx = service.getCharacteristic(RESPONSE);
                 if (tx == null || rx == null) { disconnect(); return; }
                 if (!current.requestMtu(517)) finishConnect();

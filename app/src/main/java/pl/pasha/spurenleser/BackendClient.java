@@ -17,7 +17,7 @@ final class BackendClient {
             java.net.URI parsed=new java.net.URI(url);
             if(!"https".equalsIgnoreCase(parsed.getScheme()) || parsed.getHost()==null || parsed.getUserInfo()!=null || parsed.getQuery()!=null || parsed.getFragment()!=null || !StandardCharsets.US_ASCII.newEncoder().canEncode(url) || url.length()>127)throw new IllegalArgumentException();
             return "https"+url.substring(url.indexOf(':'));
-        }catch(Exception e){throw new IllegalArgumentException("Нужен HTTPS-адрес сервера без логина, параметров и #, до 127 символов.");}
+        }catch(Exception e){throw new IllegalArgumentException("Use an HTTPS server address without credentials, query parameters or #, up to 127 characters.");}
     }
     static final class Failure extends IOException {
         final int status;

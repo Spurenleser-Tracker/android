@@ -2,10 +2,8 @@ package pl.pasha.spurenleser;
 
 import android.app.Dialog;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
 import android.os.Bundle;
 import android.view.View;
-import android.view.WindowManager;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
@@ -18,13 +16,7 @@ public abstract class SecureActivity extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        updateWindowSecurity();
         if (AppLock.locked(this)) setContentVisible(false);
-    }
-
-    @Override protected void onStart() {
-        super.onStart();
-        updateWindowSecurity();
     }
 
     @Override protected void onPostResume() {
@@ -68,7 +60,6 @@ public abstract class SecureActivity extends AppCompatActivity {
             pendingDialogs.add(dialog);
             return;
         }
-        if (secureWindows()) dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         removeDismissedDialogs();
         dialogs.add(dialog);
         dialog.show();
@@ -83,15 +74,6 @@ public abstract class SecureActivity extends AppCompatActivity {
 
     private void removeDismissedDialogs() {
         dialogs.removeIf(dialog -> dialog.getWindow().getDecorView().getParent() == null);
-    }
-
-    private boolean secureWindows() {
-        return AppLock.enabled(this) || (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) == 0;
-    }
-
-    private void updateWindowSecurity() {
-        if (secureWindows()) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
     }
 
     private void setContentVisible(boolean visible) {

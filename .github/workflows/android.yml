@@ -18,3 +18,35 @@ jobs:
       - run: ./gradlew checkstyleSource
       - run: ./gradlew pmdSource
       - run: ./gradlew assembleDebug testDebugUnitTest lintDebug
+      - name: Package debug APK
+        id: package
+        shell: bash
+        run: |
+          apk_dir=app/build/outputs/apk/debug
+          version=$(jq -er '.elements[0].versionName | strings | select(length > 0)' "$apk_dir/output-metadata.json")
+          name="spurenleser-android-${version}-debug-${GITHUB_SHA:0:12}"
+          mkdir -p android-artifact
+          cp "$apk_dir/app-debug.apk" "android-artifact/$name.apk"
+          (
+            cd android-artifact
+            sha256sum "$name.apk" > "$name.apk.sha256"
+          )
+          printf 'name=%s\n' "$name" >> "$GITHUB_OUTPUT"
+      - name: Upload debug APK and checksum
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.package.outputs.name }}-attempt-${{ github.run_attempt }}
+          path: android-artifact/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: Summarize debug APK
+        shell: bash
+        env:
+          APK_NAME: ${{ steps.package.outputs.name }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          printf '### Android debug APK\n\n[Download %s.apk and its SHA-256 checksum](%s)\n\n' \
+            "$APK_NAME" "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
+          printf '`sha256sum -c %s.apk.sha256`\n' "$APK_NAME" >> "$GITHUB_STEP_SUMMARY"

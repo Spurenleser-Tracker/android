@@ -22,7 +22,7 @@ public final class Protocol {
         return result;
     }
     public static byte[] unhex(String value) {
-        if (value.length() % 2 != 0 || !value.matches("[0-9a-fA-F]+")) throw new IllegalArgumentException("Некорректный ответ устройства");
+        if (value.length() % 2 != 0 || !value.matches("[0-9a-fA-F]+")) throw new IllegalArgumentException("Invalid device response");
         byte[] bytes = new byte[value.length() / 2];
         for (int i = 0; i < bytes.length; i++) bytes[i] = (byte) Integer.parseInt(value.substring(i * 2, i * 2 + 2), 16);
         return bytes;
@@ -48,14 +48,14 @@ public final class Protocol {
     public static String verify(byte[] key, String nonce, long sequence, String response) throws GeneralSecurityException {
         String[] parts = response.split(" ", 4);
         if (parts.length != 4 || !parts[0].equals("SEC") || !parts[1].equals(Long.toString(sequence)))
-            throw new GeneralSecurityException("Ответ не подтверждён: " + (response.startsWith("ERR ") ? response : "неверный формат"));
+            throw new GeneralSecurityException("Response not authenticated: " + (response.startsWith("ERR ") ? response : "invalid format"));
         if (!MessageDigest.isEqual(unhex(parts[2]), unhex(mac(key, "R", nonce, sequence, parts[3]))))
-            throw new GeneralSecurityException("Подпись ответа не совпала");
+            throw new GeneralSecurityException("Response signature does not match");
         return parts[3];
     }
     public static String changedSettings(String command, Map<String,String> saved) {
         String[] parts=command.split(" ");
-        if(parts.length<3 || parts.length%2==0 || !parts[0].equals("SET")) throw new IllegalArgumentException("Некорректная команда настроек");
+        if(parts.length<3 || parts.length%2==0 || !parts[0].equals("SET")) throw new IllegalArgumentException("Invalid settings command");
         StringBuilder result=new StringBuilder("SET");
         for(int i=1;i<parts.length;i+=2) if(!parts[i+1].equals(saved.get(parts[i]))) result.append(' ').append(parts[i]).append(' ').append(parts[i+1]);
         return result.length()==3?"":result.toString();
@@ -63,15 +63,15 @@ public final class Protocol {
     public static void requireSingleSms(String command) {
         int units=0;
         for(char c:command.toCharArray()) {
-            if(c<32 || c>126 || c=='`') throw new IllegalArgumentException("Эти символы нельзя передать командой SMS");
+            if(c<32 || c>126 || c=='`') throw new IllegalArgumentException("These characters cannot be sent in an SMS command");
             units+="^{}\\[~]|".indexOf(c)>=0?2:1;
         }
-        if(units>160) throw new IllegalArgumentException("Изменения не помещаются в одно SMS. Сохраните меньше параметров за один раз.");
+        if(units>160) throw new IllegalArgumentException("The changes do not fit in one SMS. Save fewer settings at a time.");
     }
     public static String phone(String value) {
         String number = value.replaceAll("[ ()-]", "");
         if (number.matches("[0-9]{9}")) number = "+48" + number;
-        if (!number.matches("\\+[1-9][0-9]{6,14}")) throw new IllegalArgumentException("Введите номер с кодом страны, например +48…");
+        if (!number.matches("\\+[1-9][0-9]{6,14}")) throw new IllegalArgumentException("Enter a number with a country code, for example +48…");
         return number;
     }
 }

@@ -36,7 +36,7 @@ LE Secure Connections/Just Works bonding encrypts the radio channel, but commiss
 
 ## Cloud onboarding
 
-`IDENTIFY` returns `OK id=<12hex> cloud=<0|1> sim_phone=<number|-> upload=1`.
+`IDENTIFY` returns `OK id=<12hex> cloud=<0|1> auto=<0|1> sim_phone=<number|-> upload=1`.
 The ID uses the Wi-Fi station MAC, not the Bluetooth address. The SIM number is
 best effort from AT+CNUM, and must be confirmed by the user. It may be unavailable.
 
@@ -79,3 +79,15 @@ See the [firmware documentation](https://github.com/matviienkop/spurenleser-firm
 for current field definitions, SMS commands and power-policy details. The
 firmware protocol is authoritative when extending a command. Update the app's
 parser and compatibility tests with any shared-contract change.
+
+### Automatic registration (firmware 0.12.0+)
+
+When `IDENTIFY` includes `auto=1`, configure owner and network before requesting
+an account challenge. Send `UPLOAD NOW`, then poll authenticated `GET CLOUD`
+until `registered=1`. This uses the board's mobile connection, not the phone's
+Bluetooth connection, to register its persisted credentials. Android waits up
+to five minutes and retains settings/drafts on timeout. A server status of 409
+requires resolving an identity conflict; it must not trigger key regeneration.
+Then use the existing server challenge and `CLAIM` proof exchange. After the
+account link succeeds, request another upload. With `auto=0` or no `auto` field,
+keep the legacy preflight and challenge flow.
