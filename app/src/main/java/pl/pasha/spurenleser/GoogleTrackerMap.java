@@ -25,7 +25,8 @@ final class GoogleTrackerMap {
     private final java.util.function.IntConsumer onStop;
     private int routeColor;
     private boolean destroyed;
-    GoogleTrackerMap(Activity activity,Runnable ready,java.util.function.IntConsumer onStop) {
+    GoogleTrackerMap(Activity activity,Runnable ready,java.util.function.IntConsumer onStop,
+                     java.util.function.Consumer<String> device, java.util.function.BiConsumer<Double,Double> newPlace) {
         this.onStop = onStop;
         view = new MapView(activity); view.onCreate(null);
         view.getMapAsync(result -> {
@@ -38,14 +39,20 @@ final class GoogleTrackerMap {
             routeMarker=markerIcon(activity,Design.color(activity,com.google.android.material.R.attr.colorSecondary));
             routeColor=Design.primary(activity);
             stopMarker=stopIcon(activity);
-            map.setOnMarkerClickListener(marker -> { if(marker.getTag() instanceof Integer index)this.onStop.accept(index); return false; });
+            map.setOnMapLongClickListener(point -> newPlace.accept(point.latitude,point.longitude));
+            map.setOnMarkerClickListener(marker -> {
+                if (marker.getTag() instanceof Integer index) this.onStop.accept(index);
+                else if (marker.getTag() instanceof String id) device.accept(id);
+                else return false;
+                return true;
+            });
             map.getUiSettings().setMapToolbarEnabled(false); map.getUiSettings().setZoomControlsEnabled(false); map.getUiSettings().setMyLocationButtonEnabled(false);
             map.setOnMapLoadedCallback(() -> android.util.Log.d("SpurenleserMap", "Google map tiles loaded"));
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(50,20),4)); ready.run();
         });
     }
-    void padding(int left,int top,int bottom) { if(map!=null)map.setPadding(left,top,0,bottom); }
-    void render(JSONArray markers,String selected,JSONArray points,JSONArray stops,boolean fit,int cursorIndex) {
+    void padding(int left,int top,int right,int bottom) { if(map!=null)map.setPadding(left,top,right,bottom); }
+    void render(JSONArray markers,String selected,JSONArray points,JSONArray stops,JSONArray places,boolean fit,int cursorIndex) {
         if (map==null) return;
         map.clear(); cursor=null; locations.clear(); route=points;
         List<LatLng> bounds = new ArrayList<>();
@@ -56,7 +63,14 @@ final class GoogleTrackerMap {
                 map.addPolyline(new PolylineOptions().add(new LatLng(marker.optDouble("fromLat"),marker.optDouble("fromLon")),position)
                         .color((routeColor & 0x00ffffff) | 0x99000000).width(7));
             }
-            map.addMarker(new MarkerOptions().position(position).title(marker.optString("name")).icon(marker.optString("id").equals(selected) ? selectedMarker : neutralMarker));
+            Marker pin = map.addMarker(new MarkerOptions().position(position).title(marker.optString("name")).icon(marker.optString("id").equals(selected) ? selectedMarker : neutralMarker));
+            if (pin != null) pin.setTag(marker.optString("id"));
+        }
+        for (int i=0; i<places.length(); i++) {
+            JSONObject place = places.optJSONObject(i);
+            LatLng position = new LatLng(place.optDouble("latitude"),place.optDouble("longitude"));
+            map.addMarker(new MarkerOptions().position(position).title(place.optString("name")).snippet(place.optString("address"))
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE)).zIndex(-1));
         }
         if(points.length()>0) {
             bounds.clear(); List<LatLng> segment=new ArrayList<>(); Instant previous=null;
@@ -71,7 +85,7 @@ final class GoogleTrackerMap {
         }
         for(int i=0;i<stops.length();i++) {
             JSONObject stop=stops.optJSONObject(i);
-            Marker marker=map.addMarker(new MarkerOptions().position(new LatLng(stop.optDouble("lat"),stop.optDouble("lon"))).title(stop.optString("label")).icon(stopMarker).anchor(0.5f,0.5f));
+            Marker marker=map.addMarker(new MarkerOptions().position(new LatLng(stop.optDouble("lat"),stop.optDouble("lon"))).title(stop.optString("label")).icon(stopMarker).zIndex(2).anchor(0.5f,0.5f));
             if(marker!=null)marker.setTag(stop.optInt("index"));
         }
         if(cursorIndex>=0)point(cursorIndex,false);
@@ -80,6 +94,9 @@ final class GoogleTrackerMap {
             LatLngBounds.Builder builder=new LatLngBounds.Builder(); for(LatLng position:bounds)builder.include(position);
             map.moveCamera(bounds.size()==1 ? CameraUpdateFactory.newLatLngZoom(bounds.get(0),16) : CameraUpdateFactory.newLatLngBounds(builder.build(),64));
             if(map.getCameraPosition().zoom>16)map.moveCamera(CameraUpdateFactory.zoomTo(16));
+            if (cursorIndex > 0 && cursorIndex < bounds.size() && route == points) {
+                map.moveCamera(CameraUpdateFactory.newLatLng(bounds.get(cursorIndex)));
+            }
         });
     }
     private BitmapDescriptor markerIcon(Activity activity,int color) {

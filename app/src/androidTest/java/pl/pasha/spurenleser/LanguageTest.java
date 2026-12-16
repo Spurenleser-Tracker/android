@@ -24,7 +24,7 @@ public class LanguageTest {
         context.getSharedPreferences("service", Context.MODE_PRIVATE).edit().putString("url", "https://example.invalid").commit();
         BackendClient.BASE_URL = "https://example.invalid";
         String[][] languages = {{"en", "Welcome", "Language"}, {"ru", "Добро пожаловать", "Язык"},
-                {"uk", "Ласкаво просимо", "Мова"}};
+                {"uk", "Ласкаво просимо", "Мова"}, {"de", "Willkommen", "Sprache"}};
         try {
             for (String[] language : languages) {
                 try (ActivityScenario<DashboardActivity> scenario = ActivityScenario.launch(DashboardActivity.class)) {
@@ -46,9 +46,10 @@ public class LanguageTest {
     @Test public void catalogUsesTranslatedNotesAndEnglishFallbackWithoutChangingCommands() throws Exception {
         JSONObject catalog = new JSONObject("{\"version\":\"test\",\"profiles\":[{\"id\":\"ua-test\",\"country\":\"UA\","
                 + "\"name\":\"Operator\",\"apn\":\"internet\",\"username\":\"\",\"password\":\"\",\"note\":\"Legacy\","
-                + "\"notes\":{\"en\":\"Internet profile\",\"ru\":\"Профиль интернета\",\"uk\":\"Профіль інтернету\"}}]}");
+                + "\"notes\":{\"en\":\"Internet profile\",\"ru\":\"Профиль интернета\",\"uk\":\"Профіль інтернету\",\"de\":\"Internetprofil\"}}]}");
         assertEquals("Профіль інтернету", ProviderCatalog.parse(catalog, "uk").get(1).note());
-        assertEquals("Internet profile", ProviderCatalog.parse(catalog, "de").get(1).note());
+        assertEquals("Internetprofil", ProviderCatalog.parse(catalog, "de").get(1).note());
+        assertEquals("Internet profile", ProviderCatalog.parse(catalog, "fr").get(1).note());
         assertEquals("internet", ProviderCatalog.parse(catalog, "ru").get(1).apn());
         assertEquals("", ProviderCatalog.parse(catalog, "en").get(1).password());
     }

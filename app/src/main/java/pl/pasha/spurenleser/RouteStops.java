@@ -17,7 +17,35 @@ final class RouteStops {
         Duration duration() { return from.isEmpty() ? null : Duration.between(Instant.parse(from), Instant.parse(to)); }
     }
 
+    record Spot(List<Stop> visits, Duration total) {
+        Stop first() { return visits.get(0); }
+    }
+
     private RouteStops() { }
+
+    static List<Spot> resolve(JSONArray parking, Map<String, Integer> indices, JSONArray legacy) throws org.json.JSONException {
+        List<Spot> spots = new ArrayList<>();
+        if (parking == null) {
+            for (Stop stop : find(legacy)) spots.add(new Spot(List.of(stop), stop.duration()));
+            return spots;
+        }
+        for (int i = 0; i < parking.length(); i++) {
+            JSONObject group = parking.getJSONObject(i);
+            JSONArray rows = group.getJSONArray("visits");
+            List<Stop> visits = new ArrayList<>();
+            for (int j = 0; j < rows.length(); j++) {
+                JSONObject row = rows.getJSONObject(j);
+                Integer index = indices.get(row.getString("event_id"));
+                if (index == null) continue;
+                visits.add(new Stop(group.getDouble("latitude"), group.getDouble("longitude"),
+                        row.isNull("from") ? "" : row.getString("from"), row.getString("to"), index));
+            }
+            Duration total = group.isNull("total_ms") || visits.size() != group.getInt("visit_count")
+                    ? null : Duration.ofMillis(group.getLong("total_ms"));
+            if (!visits.isEmpty()) spots.add(new Spot(visits, total));
+        }
+        return spots;
+    }
 
     static List<Stop> find(JSONArray events) {
         Map<String, Integer> index = new HashMap<>();

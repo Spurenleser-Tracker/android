@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {"kind":"OWNER",  "command":"SET OWNER {owner} PIN {pin}"},
+    {"kind":"READ",   "command":"GET NETWORK"},
+    {"kind":"APN",    "command":"SET APN {apn}"},
+    {"kind":"SERVER", "command":"SET SERVER {server}"},
+    {"kind":"VERIFY", "command":"GET NETWORK"},
+    {"kind":"UPLOAD", "command":"UPLOAD NOW"},
+    {"kind":"CLOUD",  "command":"GET CLOUD"},
+    {"kind":"CLAIM",  "command":"GET CLAIM"},
+    {"kind":"UPLOAD", "command":"UPLOAD NOW"}
+  ]
+}

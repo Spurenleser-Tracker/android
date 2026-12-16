@@ -44,9 +44,17 @@ Do not replay a failed sensitive write blindly. A lost response can follow a
 successful write. Read back first; for key rotation, owner SMS may be needed to
 recover the active key. Full framing and proof details are in [BLE protocol](ble-protocol.md).
 
-The app does not request SMS read/send permissions. SMS fallback opens a system
-composer, and sending requires user action. The carrier and system SMS app can
-access that message. Keep messages containing access keys private.
+During setup, direct sending requests SEND_SMS and RECEIVE_SMS. Each outgoing
+command needs user confirmation. Selecting a SIM may require READ_PHONE_STATE.
+The receiver runs during a reply step for up to three minutes. It filters by
+sender number and expected reply format. These checks cannot authenticate
+the sender cryptographically. The app does not request READ_SMS. The system
+composer and manual reply entry remain available without SMS permissions.
+
+Setup drafts encrypted with Android Keystore can contain credentials and
+commands. Drafts are scoped to the service and account. The wizard discards
+expired drafts on reopening after 24 hours of inactivity. The system SMS app
+and carrier can retain messages including PINs. Keep setup messages private.
 
 ## Permissions and external services
 

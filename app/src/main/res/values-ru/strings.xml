@@ -206,8 +206,6 @@
     <string name="choose_period" formatted="false">"Выбрать период"</string>
     <string name="choose_a_day_or_route_period" formatted="false">"Выбрать день или период маршрута"</string>
     <string name="waiting_for_coordinates" formatted="false">"Ожидаем координаты"</string>
-    <string name="unknown_mode" formatted="false">"Режим неизвестен"</string>
-    <string name="unknown_power_source" formatted="false">"Питание неизвестно"</string>
     <string name="choose_a_period_to_view_the_route" formatted="false">"Выберите период для просмотра маршрута"</string>
     <string name="choose_a_route_point_by_time" formatted="false">"Выбрать точку маршрута по времени"</string>
     <string name="the_line_connects_gps_points_gaps_mean_missing_data" formatted="false">"Линия соединяет GPS-точки; разрывы означают отсутствие данных."</string>
@@ -310,20 +308,18 @@
     <string name="add_a_device_to_see_it_on_the_map" formatted="false">"Добавьте устройство, чтобы видеть его на карте"</string>
     <string name="moving" formatted="false">"В движении"</string>
     <string name="stationary" formatted="false">"На месте"</string>
-    <string name="power_saving" formatted="false">"Энергосбережение"</string>
-    <string name="ago" formatted="false">" назад"</string>
     <string name="last_contact" formatted="false">"Последняя связь: "</string>
-    <string name="coordinate" formatted="false">"Координата · "</string>
     <string name="check_the_time" formatted="false">"Проверьте время"</string>
     <string name="time_1_min_ago" formatted="false">"&lt; 1 мин назад"</string>
     <string name="min_ago_detail" formatted="false">" мин назад"</string>
     <string name="h_ago" formatted="false">" ч назад"</string>
     <string name="d_ago" formatted="false">" дн назад"</string>
     <string name="unknown_time" formatted="false">"Время неизвестно"</string>
-    <string name="external_power" formatted="false">"Зарядка"</string>
-    <string name="battery_level_unknown" formatted="false">" · заряд неизвестен"</string>
+    <string name="external_power">Внешнее питание</string>
+    <string name="charge_low">Низкий заряд</string>
+    <string name="charge_medium">Средний заряд</string>
+    <string name="charge_high">Высокий заряд</string>
     <string name="battery_level_unknown_detail" formatted="false">"Заряд неизвестен"</string>
-    <string name="battery_detail" formatted="false">"Аккумулятор ≈"</string>
     <string name="unknown_time_detail" formatted="false">"время неизвестно"</string>
     <string name="find_by_name_or_id" formatted="false">"Найти по имени или ID"</string>
     <string name="no_coordinates" formatted="false">"нет координат"</string>
@@ -421,7 +417,6 @@
     <string name="board_registration_conflict">Этот ID уже зарегистрирован с другими ключами или устройство было удалено. Проверьте прошивку и сервер; настройки сохранены.</string>
     <string name="board_registration_timeout">Трекер пока не связался с сервером. Проверьте SIM, APN, мобильный интернет и антенны, затем повторите. Настройки сохранены.</string>
     <string name="stops" formatted="false">"Стоянки"</string>
-    <string name="stop" formatted="false">"Стоянка"</string>
     <string name="hours_short" formatted="false">"ч"</string>
     <string name="minutes_short" formatted="false">"мин"</string>
     <string name="before_period" formatted="false">"до начала периода"</string>
@@ -452,4 +447,72 @@
     <string name="location_unavailable" formatted="false">"Не удалось определить ваше местоположение. Включите геолокацию и попробуйте ещё раз."</string>
     <string name="location_permission_needed" formatted="false">"Разрешите доступ к местоположению, чтобы показать, где вы."</string>
     <string name="no_maps_app" formatted="false">"Нет приложения, чтобы открыть маршрут."</string>
+    <string name="play_route">Пуск</string>
+    <string name="pause_route">Пауза</string>
+    <string name="visit_count">Посещений · %1$d</string>
+    <string name="viewer_access">Только просмотр</string>
+    <string name="sharing">Доступ к трекеру</string>
+    <string name="send_invitation">Отправить приглашение по почте</string>
+    <string name="invite_viewer">Пригласить для просмотра</string>
+    <string name="invite_link">Ссылка-приглашение</string>
+    <string name="copy_link">Скопировать ссылку</string>
+    <string name="share_expired">Истекло</string>
+    <string name="share_pending">Ожидает принятия</string>
+    <string name="revoke_share">Отозвать доступ или приглашение?</string>
+    <string name="accept_invite">Принять приглашение</string>
+    <string name="places">Мои места</string>
+    <string name="add_place">Добавить место</string>
+    <string name="place_name">Название места</string>
+    <string name="place_address">Адрес</string>
+    <string name="place_latitude">Широта</string>
+    <string name="place_longitude">Долгота</string>
+    <string name="find_address">Найти по адресу</string>
+    <string name="reverse_address">Узнать адрес по координатам</string>
+    <string name="no_address">Адрес не найден</string>
+    <string name="remove_place">Удалить место?</string>
+    <string name="share_conflict">Приглашение уже есть или достигнут лимит доступа</string>
+    <string name="share_mail_failed">Не удалось отправить приглашение</string>
+    <string name="invite_unavailable">Проверьте приглашение и почту аккаунта</string>
+    <string name="invalid_recipient">Проверьте адрес получателя</string>
+    <string name="request_busy">Дождитесь окончания загрузки и повторите</string>
+    <string name="external_tracker">Внешний GPS-трекер</string>
+    <string name="external_setup">Настройка внешнего трекера</string>
+    <string name="choose_tracker_model">Выберите модель трекера.</string>
+    <string name="model_unavailable">Эта модель сейчас недоступна.</string>
+    <string name="external_imei_instructions">Прочитайте 15-значный IMEI на наклейке или в ответе трекера.</string>
+    <string name="external_query_instructions">Отправьте SMS на SIM-карту трекера и дождитесь ответа. Для Teltonika два начальных пробела означают пустые логин и пароль. Если они настроены, замените пробелы логином и паролем в телефоне.</string>
+    <string name="external_open_sms">Открыть SMS</string>
+    <string name="external_imei">15-значный IMEI</string>
+    <string name="external_sim_number">Номер SIM-карты трекера</string>
+    <string name="external_enter_sim">Сначала введите номер SIM-карты трекера.</string>
+    <string name="external_backup">Перед сменой сервера сохраните текущий адрес и настройки подключения, чтобы можно было их восстановить.</string>
+    <string name="external_apn">Проверьте APN оператора и убедитесь, что мобильные данные включены.</string>
+    <string name="external_server">Сервер</string>
+    <string name="external_setup_sms_instructions">Отправляйте эти SMS по порядку на SIM-карту трекера. Дождитесь ответа на каждое и проверьте его перед следующим сообщением.</string>
+    <string name="external_configurator">Укажите сервер и порт в программе настройки производителя. Сохраните настройки и проверьте ответ устройства.</string>
+    <string name="external_first_data">Дождитесь первых данных на карте. На улице при наличии мобильной связи это может занять несколько минут.</string>
+    <string name="external_manual">Открыть руководство производителя</string>
+    <string name="external_no_sms_app">Нет приложения для SMS.</string>
+    <string name="external_no_browser">Нет браузера.</string>
+    <string name="invalid_external_device">Проверьте модель, 15-значный IMEI и имя трекера.</string>
+    <string name="external_request_failed">Не удалось связаться с сервером. Повторите попытку.</string>
+    <string name="external_retry">Повторить</string>
+    <string name="external_loading">Загрузка…</string>
+    <string name="external_back">Назад</string>
+    <string name="external_tat_awake">TAT240 может принимать SMS только в периоды активности. Проверьте расписание сна и дождитесь следующего периода.</string>
+    <string name="external_fmb_2g">Моделям FMB для передачи данных нужна сеть 2G. Проверьте её доступность.</string>
+    <string name="external_authorized_utc">Используйте авторизованный номер телефона и установите часовой пояс UTC.</string>
+    <string name="external_apn_optional">Необязательная смена APN. Если текущий APN работает, оставьте его. Отправьте это SMS до настройки сервера и дождитесь подтверждения.</string>
+    <string name="external_apn_label">Новый APN</string>
+    <string name="external_apn_sms">Подготовить SMS для APN</string>
+    <string name="external_invalid_apn">Используйте 1–63 буквы, цифры, точки, подчёркивания или дефисы.</string>
+    <string name="external_teltonika_password">SMS Teltonika начинается с двух пробелов при пустых логине и пароле. Если они настроены, замените пробелы логином и паролем в телефоне.</string>
+    <string name="external_read">Сохраните текущие настройки из ответа.</string>
+    <string name="external_apply">Смените сервер и дождитесь подтверждения.</string>
+    <string name="external_verify">Сверьте адрес и порт в ответе с указанными выше. Проверьте, что выбран TCP.</string>
+    <string name="external_check">Проверить приём GPS</string>
+    <string name="external_received">Последняя передача координат (UTC)</string>
+    <string name="external_waiting">Координат пока нет. Проверьте мобильный интернет, адрес сервера и приём сигнала GPS.</string>
+    <string name="external_eco_center">Для домена используйте Ruptela Device Center. Если сервер задан адресом IPv4, можно использовать SMS ниже.</string>
+    <string name="external_ruptela_password">Команды Ruptela начинаются с одного пробела. Если задан пароль, допишите его перед пробелом на телефоне.</string>
 </resources>

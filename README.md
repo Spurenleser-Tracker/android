@@ -1,11 +1,12 @@
 # Spurenleser Android
 
 Spurenleser Android displays GPS trackers, recorded routes and device diagnostics. It
-also commissions trackers over Bluetooth and manages settings through Bluetooth,
+also sets up Spurenleser trackers via Bluetooth or SMS and guides third-party
+tracker setup by model. It manages settings through Bluetooth,
 the backend command queue or a user-confirmed SMS draft.
 
 The app uses Java Views and Material 3. It runs on Android 8.0 and newer, API 26+.
-The current version is 0.15.1. Its application ID is `pl.pasha.spurenleser`.
+The current version is 0.19.0. Its application ID is `pl.pasha.spurenleser`.
 
 ## What the app does
 
@@ -14,7 +15,10 @@ The current version is 0.15.1. Its application ID is `pl.pasha.spurenleser`.
   layouts for portrait and landscape.
 - Displays tracker coordinates, their age, power source, approximate battery
   charge and the reported movement mode. Missing measurements stay unknown.
-- Loads route history with a point slider, date filters and visible gaps.
+- Plays route history with a point slider, date filters and visible gaps.
+- Opens each visit from the server-provided parking markers.
+- Saves personal places by address, coordinates or a long press on the map.
+- Shares read-only tracker access by link or email and accepts invitations.
 - Offers OpenStreetMap without a key and Google Maps with a configured key.
 - Discovers and commissions nearby trackers, proves possession to the backend,
   and keeps BLE keys in Android Keystore-protected storage.
