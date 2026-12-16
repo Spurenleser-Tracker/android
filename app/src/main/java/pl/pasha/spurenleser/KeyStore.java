@@ -33,11 +33,11 @@ public final class KeyStore {
         return (SecretKey)store.getKey(alias,null);
     }
     public void save(String device,String secret) throws Exception {
-        if(device.isEmpty()) throw new GeneralSecurityException("Нет подключённого устройства");
+        if(device.isEmpty()) throw new GeneralSecurityException(context.getString(R.string.no_device_connected));
         Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.ENCRYPT_MODE,key());
         cipher.updateAAD(device.getBytes(StandardCharsets.UTF_8));
         String encoded=Base64.encodeToString(cipher.getIV(),Base64.NO_WRAP)+":"+Base64.encodeToString(cipher.doFinal(secret.getBytes(StandardCharsets.UTF_8)),Base64.NO_WRAP);
-        if(!context.getSharedPreferences(preferences,Context.MODE_PRIVATE).edit().putString(device,encoded).commit()) throw new GeneralSecurityException("Не удалось сохранить ключ телефона");
+        if(!context.getSharedPreferences(preferences,Context.MODE_PRIVATE).edit().putString(device,encoded).commit()) throw new GeneralSecurityException(context.getString(R.string.could_not_save_the_phone_key));
     }
     public String load(String device) {
         try {

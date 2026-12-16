@@ -20,13 +20,11 @@ public class ProtocolTest {
         try { Protocol.verify(key, nonce, 1, reply.replace("rev=2", "rev=3")); fail(); } catch (GeneralSecurityException expected) { }
         assertFalse(Protocol.mac(key, "C", nonce, 1, "OK rev=2").equals(Protocol.mac(key, "R", nonce, 1, "OK rev=2")));
     }
-    @Test public void catalogContainsPolishProvidersAndManualMode() {
-        assertEquals("", ProviderCatalog.POLAND[0].apn());
-        assertEquals("virgin-internet", ProviderCatalog.POLAND[1].apn());
-        for (int i = 1; i < ProviderCatalog.POLAND.length; i++) {
-            assertFalse(ProviderCatalog.POLAND[i].apn().isEmpty());
-            assertTrue(ProviderCatalog.POLAND[i].source().startsWith("https://"));
-        }
+    @Test public void operatorProfilesRejectSmsSeparatorsAndAllowEmptyCredentials() {
+        assertTrue(ProviderCatalog.valid(new ProviderCatalog.Profile("test","PL","Test","internet","","","https://example.com","")));
+        assertFalse(ProviderCatalog.valid(new ProviderCatalog.Profile("test","PL","Test","internet SET ROAMING ON","","","","")));
+        assertFalse(ProviderCatalog.valid(new ProviderCatalog.Profile("test","PL","Test","internet","user\nSET","","","")));
+        assertEquals("", ProviderCatalog.MANUAL.apn());
     }
     @Test public void settingsSmsIncludesOnlyChangesAndKeepsExplicitClears() {
         java.util.Map<String,String> saved=java.util.Map.of("RECORD_INTERVAL","10","SEND_INTERVAL","60","PHONE2","+48123456789");

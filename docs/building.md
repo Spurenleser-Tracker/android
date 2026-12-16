@@ -31,6 +31,21 @@ The source of the version code and name is [app/build.gradle](../app/build.gradl
 Store publication needs a release signing configuration and the manual release
 checks in [testing](testing.md). Debug APKs are not store releases.
 
+## Download a CI build
+
+Open a successful **Android** run in GitHub Actions and use the download link
+in its summary. The ZIP contains
+`spurenleser-android-<version>-debug-<commit>.apk` and its `.apk.sha256` file.
+GitHub retains it for 30 days. After extracting it, verify both files with
+`sha256sum -c *.apk.sha256` and pass the APK path to `adb install -r`.
+
+GitHub-hosted runners generate a debug signing key for each build. Another CI
+build or a local build can have a different signature, which prevents an
+in-place update. See the app data caveat above before uninstalling.
+
+CI builds use OpenStreetMap. Google Maps needs a local build with a key
+restricted to its signing certificate.
+
 ## Backend address
 
 The bundled address is `https://tracker.pmat.pp.ua`. The first setup screen and

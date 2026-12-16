@@ -5,7 +5,7 @@ also commissions trackers over Bluetooth and manages settings through Bluetooth,
 the backend command queue or a user-confirmed SMS draft.
 
 The app uses Java Views and Material 3. It runs on Android 8.0 and newer, API 26+.
-The current version is 0.11.0. Its application ID is `pl.pasha.spurenleser`.
+The current version is 0.15.1. Its application ID is `pl.pasha.spurenleser`.
 
 ## What the app does
 
@@ -55,6 +55,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 The APK is at `app/build/outputs/apk/debug/app-debug.apk`. A debug build can use
 OpenStreetMap without private configuration. Google Maps and Google sign-in have
 separate setup requirements. See [build and configuration](docs/building.md).
+
+You can also [download a debug APK from GitHub Actions](docs/building.md#download-a-ci-build).
 
 ## Documentation
 

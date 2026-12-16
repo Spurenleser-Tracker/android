@@ -52,14 +52,14 @@ final class AccountPanel {
         this.profile = profile; this.signedIn = signedIn; this.signedOut = signedOut;
         this.activity = activity; this.parent = parent;
         store = new KeyStore(activity, "spurenleser-account-v1", "account_session");
-        TextView title = label(profile ? "Профиль" : "Добро пожаловать"); title.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_HeadlineMedium);
-        label(profile ? "Управление аккаунтом Spurenleser" : "Войдите, чтобы видеть свои трекеры и маршруты");
-        status = label("Вход не выполнен");
-        Button googleButton = button("Войти через Google", this::google);
+        TextView title = label(profile ? activity.getString(R.string.profile) : activity.getString(R.string.welcome)); title.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_HeadlineMedium);
+        label(profile ? activity.getString(R.string.manage_your_spurenleser_account) : activity.getString(R.string.sign_in_to_see_your_trackers_and_routes));
+        status = label(activity.getString(R.string.not_signed_in));
+        Button googleButton = button(activity.getString(R.string.sign_in_with_google), this::google);
         googleButton.setVisibility(profile ? View.GONE : View.VISIBLE);
-        email = field("Email", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        password = field(profile ? "Текущий пароль" : "Пароль", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        Button login = button("Войти", () -> {
+        email = field(activity.getString(R.string.email), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        password = field(profile ? activity.getString(R.string.current_password) : activity.getString(R.string.password), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        Button login = button(activity.getString(R.string.sign_in), () -> {
             String address = email.getText().toString().trim(); String secret = password.getText().toString();
             password.setText("");
             run(() -> {
@@ -69,29 +69,29 @@ final class AccountPanel {
             });
         });
         login.setVisibility(profile ? View.GONE : View.VISIBLE);
-        Button register = button("Создать аккаунт", () -> {
+        Button register = button(activity.getString(R.string.create_account), () -> {
             registering = !registering;
-            title.setText(registering ? "Создать аккаунт" : "Добро пожаловать");
-            login.setText(registering ? "Создать аккаунт и войти" : "Войти");
+            title.setText(registering ? activity.getString(R.string.create_account) : activity.getString(R.string.welcome));
+            login.setText(registering ? activity.getString(R.string.create_account_and_sign_in) : activity.getString(R.string.sign_in));
             password.setText("");
-            status.setText(registering ? "Пароль: 12–72 байта. Для Google регистрация не нужна." : "Вход не выполнен");
-            for (Button b : buttons) if (b.getTag() != null && b.getTag().equals("registration")) b.setText(registering ? "Уже есть аккаунт? Войти" : "Создать аккаунт");
+            status.setText(registering ? activity.getString(R.string.password_12_72_bytes_google_sign_in_needs_no) : activity.getString(R.string.not_signed_in));
+            for (Button b : buttons) if (b.getTag() != null && b.getTag().equals("registration")) b.setText(registering ? activity.getString(R.string.already_have_an_account_sign_in) : activity.getString(R.string.create_account));
         });
         register.setTextColor(Design.primary(activity));register.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Design.color(activity,com.google.android.material.R.attr.colorSurfaceContainerLow)));
         register.setTag("registration"); register.setVisibility(profile ? View.GONE : View.VISIBLE);
         email.setVisibility(profile ? View.GONE : View.VISIBLE);
         ((View) email.getTag()).setVisibility(profile ? View.GONE : View.VISIBLE);
-        newPassword = field("Новый пароль (от 12 символов)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        changePassword = button("Изменить пароль", () -> {
+        newPassword = field(activity.getString(R.string.new_password_at_least_12_characters), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        changePassword = button(activity.getString(R.string.change_password), () -> {
             String old = password.getText().toString(); String next = newPassword.getText().toString();
             password.setText(""); newPassword.setText("");
             run(() -> accept(api.request("POST", "/v1/auth/password", token, new JSONObject().put("current_password", old).put("new_password", next))));
         });
-        TextView passwordHelp = label("В течение 10 минут после входа через Google пароль можно изменить без старого. Смена завершит остальные сеансы.");
+        TextView passwordHelp = label(activity.getString(R.string.within_10_minutes_of_google_sign_in_you_can));
         newPassword.setVisibility(profile ? View.VISIBLE : View.GONE);
         ((View) newPassword.getTag()).setVisibility(profile ? View.VISIBLE : View.GONE);
         passwordHelp.setVisibility(profile ? View.VISIBLE : View.GONE);
-        logout = button("Выйти из аккаунта", () -> {
+        logout = button(activity.getString(R.string.sign_out), () -> {
             String revokedToken = token;
             store.remove(server); token = "";
             CredentialManager.create(activity).clearCredentialStateAsync(new ClearCredentialStateRequest(), new CancellationSignal(),
@@ -105,7 +105,7 @@ final class AccountPanel {
                 try { api.request("POST", "/v1/auth/logout", revokedToken, new JSONObject()); }
                 catch (Exception error) {
                     if (!(error instanceof BackendClient.Failure failure && failure.status == 401)) activity.runOnUiThread(() -> {
-                        if (!activity.isDestroyed()) android.widget.Toast.makeText(activity,"Вы вышли на этом устройстве. Сервер не подтвердил завершение сеанса.",android.widget.Toast.LENGTH_LONG).show();
+                        if (!activity.isDestroyed()) android.widget.Toast.makeText(activity,activity.getString(R.string.signed_out_on_this_device_the_server_did_not),android.widget.Toast.LENGTH_LONG).show();
                     });
                 } finally { revoke.shutdown(); }
             });
@@ -124,7 +124,7 @@ final class AccountPanel {
                 if (e.status == 401) { token = ""; store.remove(server); }
                 throw e;
             }
-            activity.runOnUiThread(() -> { if (!closed) { status.setText("Вход выполнен"); signedIn.accept(token); } });
+            activity.runOnUiThread(() -> { if (!closed) { status.setText(activity.getString(R.string.signed_in)); signedIn.accept(token); } });
         });
     }
     private void google() {
@@ -145,11 +145,11 @@ final class AccountPanel {
                                 if (!(result.getCredential() instanceof CustomCredential credential)) throw new IllegalStateException();
                                 String idToken = GoogleIdTokenCredential.createFrom(credential.getData()).getIdToken();
                                 run(() -> accept(api.request("POST", "/v1/auth/google", "", new JSONObject().put("nonce", nonce).put("id_token", idToken))));
-                            } catch (Exception e) { status.setText("Не удалось прочитать ответ Google"); busy(false); }
+                            } catch (Exception e) { status.setText(activity.getString(R.string.could_not_read_the_google_response)); busy(false); }
                         }
                         @Override public void onError(GetCredentialException error) {
                             waitingGoogle = false;
-                            if (!closed) { status.setText("Вход Google не завершён. Попробуйте ещё раз."); busy(false); }
+                            if (!closed) { status.setText(activity.getString(R.string.google_sign_in_was_not_completed_try_again)); busy(false); }
                         }
                     });
             });
@@ -158,7 +158,7 @@ final class AccountPanel {
     private void accept(JSONObject session) throws Exception {
         store.save(server, session.toString());
         token = session.getString("access_token");
-        activity.runOnUiThread(() -> { if (!closed) { status.setText("Вход выполнен"); signedIn.accept(token); } });
+        activity.runOnUiThread(() -> { if (!closed) { status.setText(activity.getString(R.string.signed_in)); signedIn.accept(token); } });
     }
     private interface Work { void execute() throws Exception; }
     private void run(Work work) {
@@ -172,16 +172,16 @@ final class AccountPanel {
     }
     private String message(Exception error) {
         if (error instanceof BackendClient.Failure failure) return switch (failure.code) {
-            case "google_login_not_configured" -> "Google-вход ещё не настроен на сервере. Нужен OAuth Client ID.";
-            case "account_exists" -> "Этот email уже зарегистрирован. Войдите в аккаунт.";
-            case "invalid_credentials" -> "Неверный email или пароль";
-            case "invalid_password_format", "invalid_credentials_format" -> "Проверьте email: пароль должен быть от 12 символов и не слишком длинным";
-            case "password_or_recent_google_login_required" -> "Введите текущий пароль или заново войдите через Google";
-            case "rate_limited" -> "Слишком много попыток. Подождите несколько минут.";
-            case "email_ownership_verification_required" -> "Для объединения этого email нужно отдельное подтверждение владения";
-            default -> failure.status == 401 ? "Сеанс истёк. Войдите снова." : "Сервер временно недоступен. Попробуйте позже.";
+            case "google_login_not_configured" -> activity.getString(R.string.google_sign_in_is_not_configured_on_the_server);
+            case "account_exists" -> activity.getString(R.string.this_email_is_already_registered_sign_in_to_your);
+            case "invalid_credentials" -> activity.getString(R.string.incorrect_email_or_password);
+            case "invalid_password_format", "invalid_credentials_format" -> activity.getString(R.string.check_your_email_the_password_must_be_at_least);
+            case "password_or_recent_google_login_required" -> activity.getString(R.string.enter_your_current_password_or_sign_in_with_google);
+            case "rate_limited" -> activity.getString(R.string.too_many_attempts_wait_a_few_minutes);
+            case "email_ownership_verification_required" -> activity.getString(R.string.linking_this_email_requires_separate_ownership_verification);
+            default -> failure.status == 401 ? activity.getString(R.string.session_expired_sign_in_again) : activity.getString(R.string.server_temporarily_unavailable_try_again_later);
         };
-        return "Не удалось подключиться или сохранить вход. Проверьте интернет и повторите.";
+        return activity.getString(R.string.could_not_connect_or_save_your_session_check_your);
     }
     private TextView label(String text) { TextView view = new TextView(activity); view.setText(text); view.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge); view.setTextColor(Design.onSurface(activity)); view.setPadding(0,dp(8),0,dp(8)); parent.addView(view); return view; }
     private EditText field(String caption, int type) {

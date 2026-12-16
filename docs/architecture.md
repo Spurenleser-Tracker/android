@@ -30,7 +30,7 @@ address still scopes the saved local radio-access key.
 
 Onboarding gets a server challenge, asks the board for a `CLAIM` proof, and sends
 the proof to the backend. The user's bearer token is never copied to the board.
-The board has its own provisioned credential. See [BLE protocol](ble-protocol.md).
+The board retains its own credential. Firmware 0.12.0+ generates it at first boot and registers over mobile data before the app requests a claim challenge. See [BLE protocol](ble-protocol.md).
 
 ## Asynchronous state
 
@@ -63,3 +63,17 @@ Device cards use one or two columns. Advanced settings remain a separate activit
 See the [design system](design-system.md) for visual rules and [UX flows](ux-flows.md)
 for current and planned behavior. UI polling must not imply a tracker is online
 or that a queued command has taken effect.
+
+
+## Live updates
+
+`RealtimeClient` uses an authenticated WebSocket at `/v1/live` while the dashboard
+is in the foreground. It refreshes device state after `ready` and `changed`,
+reconnects with backoff, and closes on pause or logout. An update received while
+a REST request is running waits until that request completes. The existing
+30-second refresh also checks presence and provides a fallback.
+
+`PositionTrail` retains the last movement for each tracker and rejects duplicate
+or older fixes. Google Maps and the Leaflet WebView draw the same two-point line.
+Each new movement replaces the line. Trails live in activity memory and do not
+alter stored history. History view hides live trails.
