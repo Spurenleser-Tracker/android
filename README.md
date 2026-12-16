@@ -74,10 +74,10 @@ You can also [download a debug APK from GitHub Actions](docs/building.md#downloa
 
 ## Related projects
 
-- [Spurenleser system documentation](https://github.com/matviienkop/spurenleser)
-- [Backend](https://github.com/matviienkop/spurenleser-backend)
-- [Tracker firmware](https://github.com/matviienkop/spurenleser-firmware)
-- [Project board](https://github.com/users/matviienkop/projects/2)
+- [Spurenleser system documentation](https://github.com/Spurenleser-Tracker/spurenleser)
+- [Backend](https://github.com/Spurenleser-Tracker/backend)
+- [Tracker firmware](https://github.com/Spurenleser-Tracker/firmware)
+- [Issues](https://github.com/Spurenleser-Tracker/android/issues)
 
 ## Development checks
 

@@ -75,7 +75,7 @@ non-secret settings snapshot after a change; the backend keeps the latest
 confirmed revision. The app must distinguish that snapshot from local edits or
 an unacknowledged command.
 
-See the [firmware documentation](https://github.com/matviienkop/spurenleser-firmware#readme)
+See the [firmware documentation](https://github.com/Spurenleser-Tracker/firmware#readme)
 for current field definitions, SMS commands and power-policy details. The
 firmware protocol is authoritative when extending a command. Update the app's
 parser and compatibility tests with any shared-contract change.
