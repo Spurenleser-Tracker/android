@@ -98,7 +98,7 @@ Google challenge endpoint. No OAuth client secret belongs in the APK.
 
 A device or emulator needs Google Play services and an account for the system
 account chooser. Configure the backend as described in its
-[documentation](https://github.com/matviienkop/spurenleser-backend#readme).
+[documentation](https://github.com/Spurenleser-Tracker/backend#readme).
 Email/password sign-in does not require Google Play services.
 
 ## Build outputs and private files
