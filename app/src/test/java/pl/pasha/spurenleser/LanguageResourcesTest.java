@@ -13,16 +13,19 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 public class LanguageResourcesTest {
-    @Test public void everyUiStringHasRussianAndUkrainianTranslations() throws Exception {
-        Set<String> english = resourceNames("values");
-        assertTrue(english.contains("language"));
-        assertEquals(english, resourceNames("values-ru"));
-        assertEquals(english, resourceNames("values-uk"));
+    @Test public void allLanguagesIncludeTheAppAndSetupWizard() throws Exception {
+        for (String file : new String[]{"strings.xml", "wizard.xml"}) {
+            Set<String> english = resourceNames("values", file);
+            assertTrue(english.contains(file.equals("strings.xml") ? "language" : "wiz_reply"));
+            for (String language : new String[]{"ru", "uk", "de"}) {
+                assertEquals(english, resourceNames("values-" + language, file));
+            }
+        }
     }
 
-    private Set<String> resourceNames(String directory) throws Exception {
+    private Set<String> resourceNames(String directory, String file) throws Exception {
         NodeList strings = DocumentBuilderFactory.newInstance().newDocumentBuilder()
-                .parse(Path.of("src/main/res", directory, "strings.xml").toFile()).getElementsByTagName("string");
+                .parse(Path.of("src/main/res", directory, file).toFile()).getElementsByTagName("string");
         Set<String> names = new HashSet<>();
         for (int index = 0; index < strings.getLength(); index++) {
             Element string = (Element) strings.item(index);

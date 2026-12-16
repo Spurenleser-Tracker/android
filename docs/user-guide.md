@@ -1,6 +1,6 @@
 # User guide
 
-The interface supports English, Russian and Ukrainian. Choose Language on the
+The interface supports English, Russian, Ukrainian and German. Choose Language on the
 sign-in screen, or App settings → Language after signing in. System default
 follows the phone language, with English as the fallback. Android 13 and later
 also expose these choices in the system app-language settings. The choice is
@@ -29,8 +29,10 @@ server session. See [security](security.md) for its scope.
 
 Map shows the latest coordinate reported by the selected tracker. The compact
 top-left panel contains the app menu, tracker selector, power/charge, known
-movement mode and relative coordinate age. Tap the tracker name to expand its
-actions below the panel. Unknown movement has no icon; unknown charge is a dash.
+movement mode and time since last contact. Tap the tracker name to expand its
+actions below the panel. Battery fill shows the reported level. A red outline indicates low charge.
+A plug replaces the battery on external power. A question mark means no
+charge reading is available.
 
 The dashboard refreshes every 30 seconds while visible. This refresh reads the
 backend; it does not request a new fix every 30 seconds. The coordinate age and
@@ -40,23 +42,67 @@ connectivity. On this board, USB power can make battery charge unavailable.
 History has Last 24 hours, Last 2 days, Last week, Today, Yesterday and custom
 From/To date-time periods. Relative presets count back from the moment selected;
 cancelling a custom period keeps the previously applied interval. Its point slider sits in the
-top panel. Ranges are limited to 31 days and results to 10,000 points; shorten the
+top panel. Rotating the screen preserves the selected point and pauses playback. Ranges are limited to 31 days and results to 10,000 points; shorten the
 range if the app reports truncation. Times are displayed for the phone's local
 time zone. Gaps over 30 minutes break the route line. Lines do not follow roads
 and do not reconstruct travel between missing fixes.
 
 Devices shows compact cards with a name, coordinate age and charge. Tap a name
-to open its map or use the overflow menu for actions. The add button starts
-Bluetooth onboarding. Portrait uses one card column, landscape two.
+to open its map or use the overflow menu for actions. The add button opens the setup wizard. Portrait uses one card column, landscape two.
+
+Tap a tracker marker to select it. Press Play to advance through recorded points
+at a fixed pace. Dragging the slider pauses playback. A parking marker represents
+one location. Tap P or open Stops and select a visit to jump to its end.
+Older servers display individual stops.
+
+## Places and sharing
+
+Long press either map to start a place at those coordinates. In My places,
+choose Add place or select an existing one to edit or delete it. Search by
+address or look up the address of the supplied coordinates. Places are private
+to the account.
+
+Open Tracker access on an owned tracker to invite a viewer. The default
+creates a link you can copy. Check the email box to have the server send it.
+Tap a row to cancel the invitation or revoke access. To accept, sign in with
+the invited email and paste the link in Accept invitation in the app menu.
+Viewers can see the tracker's position and history. Only owners can access
+commands, settings, diagnostics, SIM details and sharing.
 
 ## Add a tracker
+
+Sign in and open Devices → Add. Choose Bluetooth or SMS for a Spurenleser
+board. For a third-party tracker, choose its exact model.
+
+### SMS setup
+
+Enter the tracker SIM number in international format. For a fresh Spurenleser
+board, select first setup and enter the sending phone number and a new 6–8 digit
+PIN. For a configured board, use the existing owner phone. For an external
+tracker, enter its IMEI or request it by SMS. Confirm the IMEI before linking
+it to your account. Leave APN blank to keep the current setting.
+
+Review each command and the destination before tapping Send SMS. Carrier rates
+apply. If needed, choose the sending SIM first. Android may request phone
+access for the SIM list. With SMS permissions, the app waits up to three
+minutes for a matching reply from the tracker number. Review the reply and
+tap Next. You can also use the system SMS composer and enter the reply by hand.
+The wizard does not scan your inbox. SMS history may contain passwords or PINs.
+
+Reopen setup to resume an encrypted draft within 24 hours of its last save.
+Check the returned server settings. When available, Restore previous server
+prepares a message for the original destination. APN changes are separate.
+Spurenleser uses GET CLAIM to obtain the linking code after cloud registration.
+Check the timestamp of the latest GPS report once the device has a fix.
+
+### Spurenleser via Bluetooth
 
 Install Spurenleser firmware 0.12.0 or later on a new supported board. It
 generates and saves its own cloud credentials. Insert a SIM with PIN disabled,
 SMS balance and mobile data, attach the antennas and keep the board powered.
 Previously prepared boards remain supported without changing their keys.
 
-1. Sign in, open Devices and tap add.
+1. Choose Find via Bluetooth.
 2. Grant Nearby Devices access. Android 8–11 also needs location permission for
    BLE discovery and may require the system Location switch.
 3. Find the tracker, connect and accept system Bluetooth pairing.

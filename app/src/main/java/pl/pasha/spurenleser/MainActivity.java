@@ -485,7 +485,9 @@ public final class MainActivity extends SecureActivity implements BleClient.List
         try {Protocol.requireSingleSms(command);} catch(IllegalArgumentException e) {state(UiText.error(MainActivity.this, e));return;}
         TextInputLayout phoneInput=new TextInputLayout(this);phoneInput.setHint(getString(R.string.tracker_sim_number_48));phoneInput.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);phoneInput.setPadding(dp(24),dp(8),dp(24),0);
         EditText number=new TextInputEditText(phoneInput.getContext());number.setSingleLine(true);number.setInputType(InputType.TYPE_CLASS_PHONE);phoneInput.addView(number);
-        number.setText(cache.getString("sms_"+profileAddress,""));number.setSaveEnabled(false);
+        String sim = getIntent().getStringExtra("sim_phone");
+        number.setText(remoteDevice.isEmpty() ? cache.getString("sms_"+profileAddress,"") : sim);
+        number.setSaveEnabled(false);
         AlertDialog dialog=new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.send_changes_by_sms))
             .setMessage(getString(R.string.no_connection_to_tracker_you_can_send_changes_by))
             .setView(phoneInput).setPositiveButton(getString(R.string.prepare_sms),null).setNegativeButton(getString(R.string.cancel),null).create();

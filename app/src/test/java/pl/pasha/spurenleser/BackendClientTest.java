@@ -4,6 +4,15 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class BackendClientTest {
+    @Test public void invitationMustMatchTheSelectedServer() {
+        String token = "invite_" + "a".repeat(43);
+        String url = "https://example.test";
+        assertEquals(token, AccountTools.invitation(url + "/#invite=" + token, url));
+        assertEquals(token, AccountTools.invitation(token, url));
+        assertEquals("", AccountTools.invitation(url + ".invalid/#invite=" + token, url));
+        assertEquals("", AccountTools.invitation(url + "/#invite=" + token + "&extra", url));
+    }
+
     @Test public void serverAddressMatchesFirmwareFormat() {
         assertEquals("https://tracker.pmat.pp.ua",BackendClient.normalizeServer(" HTTPS://tracker.pmat.pp.ua/ "));
         assertEquals("https://example.test:8443/api",BackendClient.normalizeServer("https://example.test:8443/api/"));

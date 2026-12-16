@@ -49,7 +49,7 @@ public final class AddDeviceActivity extends SecureActivity implements BleClient
             session=new JSONObject(saved).getString("access_token");
             userID=new JSONObject(saved).getString("user_id");
         } catch(Exception error) {finish();return;}
-        keys=new KeyStore(this);drafts=new KeyStore(this,"spurenleser-onboarding-drafts-v1","onboarding_drafts");ble=new BleClient(this,this);searchPage();
+        keys=new KeyStore(this);drafts=new KeyStore(this,"spurenleser-onboarding-drafts-v1","onboarding_drafts");searchPage();
     }
     private int dp(int n) {return Math.round(n*getResources().getDisplayMetrics().density);}
     private void page(String title) {
@@ -67,14 +67,37 @@ public final class AddDeviceActivity extends SecureActivity implements BleClient
         input.addView(v,new LinearLayout.LayoutParams(-1,-2));LinearLayout.LayoutParams layout=new LinearLayout.LayoutParams(-1,-2);layout.setMargins(0,dp(8),0,dp(8));body.addView(input,layout);return v;
     }
     private void searchPage() {
-        page(getString(R.string.add_tracker));label(getString(R.string.turn_on_the_tracker_and_keep_it_nearby_your),16);
-        button(getString(R.string.find_via_bluetooth),this::scan);found=new LinearLayout(this);found.setOrientation(LinearLayout.VERTICAL);body.addView(found);button(getString(R.string.back_to_map),this::finish);
+        page(getString(R.string.add_tracker));
+        label("Spurenleser",20);
+        label(getString(R.string.wiz_ble_hint),15);
+        button(getString(R.string.find_via_bluetooth),this::scan);
+        found=new LinearLayout(this);
+        found.setOrientation(LinearLayout.VERTICAL);
+        body.addView(found);
+        label(getString(R.string.wiz_native_hint),15);
+        button(getString(R.string.wiz_via_sms),() -> smsSetup(true));
+        label(getString(R.string.external_tracker),20);
+        button(getString(R.string.choose_tracker_model),() -> smsSetup(false));
+        button(getString(R.string.back_to_map),this::finish);
+    }
+    private void smsSetup(boolean nativeDevice) {
+        if (busy) return;
+        if (ble != null) ble.stopScan();
+        startActivityForResult(new Intent(this,SmsSetupActivity.class).putExtra("native",nativeDevice),43);
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data) {
+        super.onActivityResult(request,result,data);
+        if(request==43 && result==RESULT_OK && data!=null) {
+            setResult(RESULT_OK,data);
+            finish();
+        }
     }
     private void scan() {
         String permission=Build.VERSION.SDK_INT>=31?Manifest.permission.BLUETOOTH_SCAN:Manifest.permission.ACCESS_FINE_LOCATION;
         if(checkSelfPermission(permission)!=PackageManager.PERMISSION_GRANTED || (Build.VERSION.SDK_INT>=31 && checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)!=PackageManager.PERMISSION_GRANTED)) {
             requestPermissions(Build.VERSION.SDK_INT>=31?new String[]{permission,Manifest.permission.BLUETOOTH_CONNECT}:new String[]{permission},1);return;
         }
+        if (ble == null) ble = new BleClient(this,this);
         found.removeAllViews();ble.scan();
     }
     @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants) {super.onRequestPermissionsResult(code,permissions,grants);if(code==1 && grants.length>0 && Arrays.stream(grants).allMatch(g->g==PackageManager.PERMISSION_GRANTED))scan();else state(getString(R.string.allow_bluetooth_access_in_android_settings_to_search));}

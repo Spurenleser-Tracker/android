@@ -25,6 +25,7 @@ final class BackendClient {
         Failure(int status, String code) { super(code); this.status = status; this.code = code; }
     }
     JSONObject request(String method, String path, String token, JSONObject body) throws Exception {
+        int maxBytes = path.contains("/history?") && path.endsWith("&parking=1") ? 8 * 1024 * 1024 : 256 * 1024;
         HttpURLConnection connection = (HttpURLConnection) new URL(baseURL + path).openConnection();
         try {
             connection.setRequestMethod(method);
@@ -47,7 +48,7 @@ final class BackendClient {
                 try (InputStream stream = response; java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream()) {
                     byte[] chunk = new byte[4096]; int count;
                     while ((count = stream.read(chunk)) != -1) {
-                        if (buffer.size() + count > 256 * 1024) throw new IOException("Response too large");
+                        if (buffer.size() + count > maxBytes) throw new IOException("Response too large");
                         buffer.write(chunk, 0, count);
                     }
                     text = buffer.toString(StandardCharsets.UTF_8.name());

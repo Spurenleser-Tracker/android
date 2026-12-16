@@ -1,4 +1,5 @@
 <resources>
+    <color name="launcher_background">#F6C453</color>
     <color name="teal_primary">#83D5CB</color>
     <color name="teal_on_primary">#003732</color>
     <color name="teal_primary_container">#00504A</color>

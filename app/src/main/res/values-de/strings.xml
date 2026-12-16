@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fingerprint_sign_in" formatted="false">"Anmeldung per Fingerabdruck"</string>
+    <string name="spurenleser_is_locked" formatted="false">"Spurenleser ist gesperrt"</string>
+    <string name="confirm_your_identity_with_your_fingerprint_or_phone_screen" formatted="false">"Bestätige deine Identität mit deinem Fingerabdruck oder der Displaysperre deines Handys."</string>
+    <string name="enable" formatted="false">"Aktivieren"</string>
+    <string name="disable" formatted="false">"Deaktivieren"</string>
+    <string name="unlock" formatted="false">"Entsperren"</string>
+    <string name="cancel" formatted="false">"Abbrechen"</string>
+    <string name="fingerprint_not_recognized_try_again" formatted="false">"Fingerabdruck nicht erkannt. Versuche es erneut."</string>
+    <string name="biometrics_unavailable_add_a_fingerprint_and_screen_lock_in" formatted="false">"Biometrie nicht verfügbar. Füge in den Handyeinstellungen einen Fingerabdruck und eine Displaysperre hinzu und versuche es erneut."</string>
+    <string name="set_up_biometrics" formatted="false">"Biometrie einrichten"</string>
+    <string name="first_add_a_fingerprint_in_your_phone_security_settings" formatted="false">"Füge zuerst in den Sicherheitseinstellungen deines Handys einen Fingerabdruck hinzu."</string>
+    <string name="phone_settings" formatted="false">"Handyeinstellungen"</string>
+    <string name="enable_fingerprint_sign_in" formatted="false">"Anmeldung per Fingerabdruck aktivieren"</string>
+    <string name="disable_fingerprint_sign_in" formatted="false">"Anmeldung per Fingerabdruck deaktivieren"</string>
+    <string name="sign_in_to_spurenleser" formatted="false">"Bei Spurenleser anmelden"</string>
+    <string name="fingerprint_or_phone_screen_lock" formatted="false">"Fingerabdruck oder Displaysperre"</string>
+    <string name="no_device_connected" formatted="false">"Kein Gerät verbunden"</string>
+    <string name="could_not_save_the_phone_key" formatted="false">"Handyschlüssel konnte nicht gespeichert werden"</string>
+    <string name="use_an_https_server_address_without_credentials_query_parameters" formatted="false">"Verwende eine HTTPS-Serveradresse ohne Zugangsdaten, Abfrageparameter oder # mit höchstens 127 Zeichen."</string>
+    <string name="choose_operator_enter_manually" formatted="false">"Betreiber wählen / manuell eingeben"</string>
+    <string name="saved_catalog_checking_for_updates" formatted="false">"Gespeicherter Katalog. Suche nach Updates…"</string>
+    <string name="loading_catalog_manual_entry_is_available" formatted="false">"Katalog wird geladen. Manuelle Eingabe ist möglich."</string>
+    <string name="settings_filled_in_they_will_apply_after_saving" formatted="false">" Einstellungen ausgefüllt. Sie gelten nach dem Speichern."</string>
+    <string name="server_catalog" formatted="false">"Serverkatalog · "</string>
+    <string name="you_can_edit_the_settings_manually" formatted="false">". Du kannst die Einstellungen manuell bearbeiten."</string>
+    <string name="server_unavailable_using_the_saved_catalog" formatted="false">"Server nicht erreichbar. Der gespeicherte Katalog wird verwendet."</string>
+    <string name="catalog_unavailable_enter_your_operator_settings_manually" formatted="false">"Katalog nicht verfügbar. Gib die Betreibereinstellungen manuell ein."</string>
+    <string name="invalid_device_response" formatted="false">"Ungültige Geräteantwort"</string>
+    <string name="response_not_authenticated" formatted="false">"Antwort nicht authentifiziert: "</string>
+    <string name="invalid_format" formatted="false">"ungültiges Format"</string>
+    <string name="response_signature_does_not_match" formatted="false">"Antwortsignatur stimmt nicht überein"</string>
+    <string name="invalid_settings_command" formatted="false">"Ungültiger Einstellungsbefehl"</string>
+    <string name="these_characters_cannot_be_sent_in_an_sms_command" formatted="false">"Diese Zeichen können nicht per SMS-Befehl gesendet werden"</string>
+    <string name="the_changes_do_not_fit_in_one_sms_save" formatted="false">"Die Änderungen passen nicht in eine SMS. Speichere weniger Einstellungen auf einmal."</string>
+    <string name="enter_a_number_with_a_country_code_for_example" formatted="false">"Gib eine Nummer mit Ländervorwahl ein, zum Beispiel +48…"</string>
+    <string name="route_start" formatted="false">"Routenstart"</string>
+    <string name="route_end" formatted="false">"Routenende"</string>
+    <string name="route_point" formatted="false">"Routenpunkt"</string>
+    <string name="profile" formatted="false">"Profil"</string>
+    <string name="welcome" formatted="false">"Willkommen"</string>
+    <string name="manage_your_spurenleser_account" formatted="false">"Verwalte dein Spurenleser-Konto"</string>
+    <string name="sign_in_to_see_your_trackers_and_routes" formatted="false">"Melde dich an, um deine Tracker und Routen zu sehen"</string>
+    <string name="not_signed_in" formatted="false">"Nicht angemeldet"</string>
+    <string name="sign_in_with_google" formatted="false">"Mit Google anmelden"</string>
+    <string name="current_password" formatted="false">"Aktuelles Passwort"</string>
+    <string name="password" formatted="false">"Passwort"</string>
+    <string name="sign_in" formatted="false">"Anmelden"</string>
+    <string name="create_account" formatted="false">"Konto erstellen"</string>
+    <string name="create_account_and_sign_in" formatted="false">"Konto erstellen und anmelden"</string>
+    <string name="password_12_72_bytes_google_sign_in_needs_no" formatted="false">"Passwort: 12–72 Byte. Die Google-Anmeldung erfordert keine Registrierung."</string>
+    <string name="already_have_an_account_sign_in" formatted="false">"Schon ein Konto? Anmelden"</string>
+    <string name="new_password_at_least_12_characters" formatted="false">"Neues Passwort (mindestens 12 Zeichen)"</string>
+    <string name="change_password" formatted="false">"Passwort ändern"</string>
+    <string name="within_10_minutes_of_google_sign_in_you_can" formatted="false">"Innerhalb von 10 Minuten nach der Google-Anmeldung kannst du dein Passwort ohne das alte ändern. Dadurch werden andere Sitzungen abgemeldet."</string>
+    <string name="sign_out" formatted="false">"Abmelden"</string>
+    <string name="signed_out_on_this_device_the_server_did_not" formatted="false">"Auf diesem Gerät abgemeldet. Der Server hat die Aufhebung der Sitzung nicht bestätigt."</string>
+    <string name="signed_in" formatted="false">"Angemeldet"</string>
+    <string name="could_not_read_the_google_response" formatted="false">"Google-Antwort konnte nicht gelesen werden"</string>
+    <string name="google_sign_in_was_not_completed_try_again" formatted="false">"Google-Anmeldung wurde nicht abgeschlossen. Versuche es erneut."</string>
+    <string name="google_sign_in_is_not_configured_on_the_server" formatted="false">"Die Google-Anmeldung ist auf dem Server nicht eingerichtet. Eine OAuth-Client-ID ist erforderlich."</string>
+    <string name="this_email_is_already_registered_sign_in_to_your" formatted="false">"Diese E-Mail-Adresse ist bereits registriert. Melde dich bei deinem Konto an."</string>
+    <string name="incorrect_email_or_password" formatted="false">"Falsche E-Mail-Adresse oder falsches Passwort"</string>
+    <string name="check_your_email_the_password_must_be_at_least" formatted="false">"Prüfe deine E-Mail-Adresse. Das Passwort muss mindestens 12 Zeichen lang sein und darf nicht zu lang sein."</string>
+    <string name="enter_your_current_password_or_sign_in_with_google" formatted="false">"Gib dein aktuelles Passwort ein oder melde dich erneut mit Google an"</string>
+    <string name="too_many_attempts_wait_a_few_minutes" formatted="false">"Zu viele Versuche. Warte einige Minuten."</string>
+    <string name="linking_this_email_requires_separate_ownership_verification" formatted="false">"Das Verknüpfen dieser E-Mail-Adresse erfordert einen separaten Eigentumsnachweis"</string>
+    <string name="session_expired_sign_in_again" formatted="false">"Sitzung abgelaufen. Melde dich erneut an."</string>
+    <string name="server_temporarily_unavailable_try_again_later" formatted="false">"Server vorübergehend nicht verfügbar. Versuche es später erneut."</string>
+    <string name="could_not_connect_or_save_your_session_check_your" formatted="false">"Verbindung oder Speichern deiner Sitzung fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut."</string>
+    <string name="could_not_establish_a_ble_connection_check_pairing_in" formatted="false">"BLE-Verbindung konnte nicht hergestellt werden. Prüfe die Kopplung in den Android-Einstellungen."</string>
+    <string name="turn_on_bluetooth_on_your_phone" formatted="false">"Aktiviere Bluetooth auf deinem Handy"</string>
+    <string name="searching_for_trackers" formatted="false">"Suche nach Trackern…"</string>
+    <string name="ble_scan_error" formatted="false">"BLE-Suchfehler: "</string>
+    <string name="connecting_and_pairing_securely" formatted="false">"Verbindung und sichere Kopplung werden hergestellt…"</string>
+    <string name="pairing_cancelled_connect_again" formatted="false">"Kopplung abgebrochen. Stelle die Verbindung erneut her."</string>
+    <string name="ble_disconnected" formatted="false">"BLE getrennt ("</string>
+    <string name="tracker_service_not_found" formatted="false">"Tracker-Dienst nicht gefunden"</string>
+    <string name="back_to_tracker_map" formatted="false">"‹ Zurück zur Tracker-Karte"</string>
+    <string name="tracker_settings" formatted="false">"Tracker-Einstellungen"</string>
+    <string name="not_connected" formatted="false">"Nicht verbunden"</string>
+    <string name="map" formatted="false">"Karte"</string>
+    <string name="settings" formatted="false">"Einstellungen"</string>
+    <string name="connection" formatted="false">"Verbindung"</string>
+    <string name="connect_to_tracker" formatted="false">"Mit Tracker verbinden"</string>
+    <string name="for_bluetooth_connection_keep_the_tracker_nearby_and_powered" formatted="false">"Halte den Tracker für die Bluetooth-Verbindung eingeschaltet und in deiner Nähe."</string>
+    <string name="find_via_bluetooth" formatted="false">"Über Bluetooth suchen"</string>
+    <string name="disconnect" formatted="false">"Trennen"</string>
+    <string name="where_is_my_tracker" formatted="false">"Wo ist mein Tracker"</string>
+    <string name="location_is_unknown_connect_the_tracker_to_get_coordinates" formatted="false">"Standort unbekannt. Verbinde den Tracker, um Koordinaten abzurufen."</string>
+    <string name="connect_tracker" formatted="false">"Tracker verbinden"</string>
+    <string name="refresh_location" formatted="false">"Standort aktualisieren"</string>
+    <string name="map_openstreetmap_loading_the_map_requires_internet_coordinates_are" formatted="false">"Karte © OpenStreetMap. Zum Laden der Karte ist Internet erforderlich. Koordinaten werden an den Kartendienst gesendet."</string>
+    <string name="connect_the_tracker_to_load_its_settings" formatted="false">"Verbinde den Tracker, um seine Einstellungen zu laden."</string>
+    <string name="refresh_from_tracker" formatted="false">"Vom Tracker aktualisieren"</string>
+    <string name="access" formatted="false">"Zugriff"</string>
+    <string name="owner_pin_and_trusted_numbers" formatted="false">"Eigentümer, PIN und vertrauenswürdige Nummern"</string>
+    <string name="owner_phone_number" formatted="false">"Telefonnummer des Eigentümers"</string>
+    <string name="new_pin_6_8_digits" formatted="false">"Neue PIN (6–8 Ziffern)"</string>
+    <string name="pin_status_has_not_been_read_yet" formatted="false">"PIN-Status wurde noch nicht gelesen"</string>
+    <string name="trusted_numbers_can_read_status_an_empty_field_removes" formatted="false">"Vertrauenswürdige Nummern können den Status lesen. Ein leeres Feld entfernt die Nummer aus der Liste."</string>
+    <string name="trusted_number" formatted="false">"Vertrauenswürdige Nummer "</string>
+    <string name="renew_app_key_when_saving" formatted="false">"App-Schlüssel beim Speichern erneuern"</string>
+    <string name="save" formatted="false">"Speichern"</string>
+    <string name="access_key_from_sms" formatted="false">"Zugriffsschlüssel aus SMS"</string>
+    <string name="confirm_access" formatted="false">"Zugriff bestätigen"</string>
+    <string name="this_tracker_requires_an_access_key_send_get_blekey" formatted="false">"Dieser Tracker benötigt einen Zugriffsschlüssel. Sende GET BLEKEY vom Handy des Eigentümers an die Trackernummer und füge den Schlüssel aus der Antwort ein."</string>
+    <string name="network_and_internet" formatted="false">"Netzwerk und Internet"</string>
+    <string name="bluetooth_sim_and_roaming" formatted="false">"Bluetooth, SIM und Roaming"</string>
+    <string name="bluetooth_enabled" formatted="false">"Bluetooth aktiviert"</string>
+    <string name="mobile_data_roaming" formatted="false">"Mobiles Datenroaming"</string>
+    <string name="sim_operator" formatted="false">"SIM-Betreiber"</string>
+    <string name="choose_an_operator_to_fill_in_internet_settings_automatically" formatted="false">"Wähle einen Betreiber, um die Interneteinstellungen automatisch auszufüllen."</string>
+    <string name="show_manual_settings" formatted="false">"Manuelle Einstellungen anzeigen"</string>
+    <string name="access_point_apn" formatted="false">"Zugangspunkt (APN)"</string>
+    <string name="username" formatted="false">"Benutzername"</string>
+    <string name="new_internet_password" formatted="false">"Neues Internetpasswort"</string>
+    <string name="apn_password_status_has_not_been_read_yet" formatted="false">"APN-Passwortstatus wurde noch nicht gelesen"</string>
+    <string name="operator_settings_source" formatted="false">"Quelle der Betreibereinstellungen"</string>
+    <string name="tracker_server_address" formatted="false">"Tracker-Serveradresse"</string>
+    <string name="https_address_used_by_the_board_to_upload_data" formatted="false">"HTTPS-Adresse, über die das Board Daten hochlädt und Befehle abruft. Die App-Serveradresse wird separat geändert. Beim Serverwechsel muss das Gerät dort möglicherweise eingerichtet werden."</string>
+    <string name="read_device_settings_first" formatted="false">"Lies zuerst die Geräteeinstellungen"</string>
+    <string name="via_server" formatted="false">"Über Server · "</string>
+    <string name="tracker_connected" formatted="false">"Tracker verbunden"</string>
+    <string name="tracker_connected_initial_setup_required" formatted="false">"Tracker verbunden · Ersteinrichtung erforderlich"</string>
+    <string name="confirming_access" formatted="false">"Zugriff wird bestätigt…"</string>
+    <string name="no_settings_changed" formatted="false">"Keine Einstellungen geändert"</string>
+    <string name="connect_via_bluetooth_to_renew_the_key" formatted="false">"Verbinde dich über Bluetooth, um den Schlüssel zu erneuern"</string>
+    <string name="could_not_save_the_key" formatted="false">"Schlüssel konnte nicht gespeichert werden: "</string>
+    <string name="change_access" formatted="false">"Zugriff ändern?"</string>
+    <string name="changing_the_owner_removes_owner_rights_from_the_previous" formatted="false">"Beim Wechsel des Eigentümers verliert die bisherige Nummer die Eigentümerrechte. Nach einer Schlüsselerneuerung müssen andere Apps erneut verbunden werden."</string>
+    <string name="an_https_address_is_required" formatted="false">"Eine HTTPS-Adresse ist erforderlich"</string>
+    <string name="save_and_turn_off_bluetooth" formatted="false">"Speichern und Bluetooth ausschalten?"</string>
+    <string name="the_connection_will_close_turn_bluetooth_back_on_through" formatted="false">"Die Verbindung wird geschlossen. Aktiviere Bluetooth über den Server oder per SMS erneut: SET BT ON."</string>
+    <string name="check_the_field_ascii_characters_without_spaces_up_to" formatted="false">"Prüfe das Feld: ASCII-Zeichen ohne Leerzeichen, höchstens "</string>
+    <string name="characters" formatted="false">" Zeichen"</string>
+    <string name="pin_must_contain_6_8_digits" formatted="false">"Die PIN muss 6–8 Ziffern enthalten"</string>
+    <string name="bluetooth_requires_nearby_devices_permission_older_android_versions_require" formatted="false">"Bluetooth benötigt die Berechtigung für Geräte in der Nähe. Ältere Android-Versionen benötigen Standortzugriff."</string>
+    <string name="settings_read" formatted="false">"Einstellungen gelesen"</string>
+    <string name="the_tracker_did_not_complete_the_request_check_the" formatted="false">"Der Tracker hat die Anfrage nicht abgeschlossen. Prüfe die Verbindung und versuche es erneut."</string>
+    <string name="ble_disconnected_detail" formatted="false">"BLE getrennt"</string>
+    <string name="connection_to_tracker_lost" formatted="false">"Verbindung zum Tracker verloren"</string>
+    <string name="getting_tracker_location" formatted="false">"Tracker-Standort wird abgerufen…"</string>
+    <string name="connected_via_bluetooth" formatted="false">"Über Bluetooth verbunden"</string>
+    <string name="loading_settings" formatted="false">"Einstellungen werden geladen…"</string>
+    <string name="saved_settings_waiting_for_a_board_update" formatted="false">"Gespeicherte Einstellungen · warte auf ein Board-Update"</string>
+    <string name="not_connected_showing_last_settings_changes_can_be_sent" formatted="false">"Nicht verbunden. Die letzten Einstellungen werden angezeigt. Änderungen können per SMS gesendet werden."</string>
+    <string name="connection_lost_the_map_shows_the_last_received_position" formatted="false">"\nVerbindung verloren. Die Karte zeigt die zuletzt empfangene Position."</string>
+    <string name="wait_for_the_command_to_finish" formatted="false">"Warte, bis der Befehl abgeschlossen ist"</string>
+    <string name="invalid_handshake" formatted="false">"Ungültiger Handshake"</string>
+    <string name="this_tracker_has_not_been_provisioned_use_add_tracker" formatted="false">"Dieser Tracker wurde noch nicht eingerichtet. Verwende „Tracker hinzufügen“."</string>
+    <string name="initial_setup_is_open_set_an_owner_and_pin" formatted="false">"Die Ersteinrichtung ist offen. Lege einen Eigentümer und eine PIN fest."</string>
+    <string name="paste_the_entire_key_from_the_tracker_reply_64" formatted="false">"Füge den vollständigen Schlüssel aus der Tracker-Antwort ein (64 Zeichen)"</string>
+    <string name="access_confirmed_but_the_key_was_not_saved" formatted="false">"Zugriff bestätigt, aber der Schlüssel wurde nicht gespeichert: "</string>
+    <string name="this_is_a_different_tracker_choose_the_device_shown" formatted="false">"Dies ist ein anderer Tracker. Wähle das auf der Karte angezeigte Gerät."</string>
+    <string name="enter_the_access_key_from_sms" formatted="false">"Gib den Zugriffsschlüssel aus der SMS ein"</string>
+    <string name="open_connection_and_connect_the_tracker" formatted="false">"Öffne „Verbindung“ und verbinde den Tracker"</string>
+    <string name="device_saved_the_change" formatted="false">"Gerät hat die Änderung gespeichert"</string>
+    <string name="reading_settings_from_device" formatted="false">"Geräteeinstellungen werden gelesen…"</string>
+    <string name="settings_received_from_tracker" formatted="false">"Einstellungen vom Tracker empfangen"</string>
+    <string name="password_saved_leave_blank_to_keep_it" formatted="false">"Passwort gespeichert. Lass das Feld leer, um es beizubehalten."</string>
+    <string name="no_password_set" formatted="false">"Kein Passwort festgelegt"</string>
+    <string name="pin_is_set_enter_a_new_one_to_change" formatted="false">"PIN ist gesetzt. Gib eine neue ein, um sie zu ändern."</string>
+    <string name="set_a_pin_during_initial_setup_otherwise_leave_blank" formatted="false">"Lege bei der Ersteinrichtung eine PIN fest. Lass das Feld sonst leer, um die aktuelle PIN beizubehalten."</string>
+    <string name="too_many_changes_at_once_save_settings_in_smaller" formatted="false">"Zu viele Änderungen auf einmal. Speichere die Einstellungen in kleineren Gruppen."</string>
+    <string name="showing_saved_values_waiting_for_board_response" formatted="false">"Gespeicherte Werte werden angezeigt · warte auf die Board-Antwort"</string>
+    <string name="requesting_settings_through_server" formatted="false">"Einstellungen werden über den Server angefordert…"</string>
+    <string name="session_expired_return_to_the_map_and_sign_in" formatted="false">"Sitzung abgelaufen. Kehre zur Karte zurück und melde dich erneut an."</string>
+    <string name="check_the_setting_values_the_server_rejected_the_command" formatted="false">"Prüfe die Einstellungswerte: Der Server hat den Befehl abgelehnt."</string>
+    <string name="no_server_confirmation_settings_are_not_marked_as_saved" formatted="false">"Keine Serverbestätigung. Einstellungen werden nicht als gespeichert markiert. Die Prüfung wird automatisch wiederholt."</string>
+    <string name="board_response_is_incomplete_refresh_settings" formatted="false">"Board-Antwort ist unvollständig. Aktualisiere die Einstellungen."</string>
+    <string name="changes_awaiting_board_confirmation" formatted="false">"Änderungen warten auf Board-Bestätigung"</string>
+    <string name="refreshing_from_board_you_can_edit_saved_values" formatted="false">"Aktualisierung vom Board · du kannst gespeicherte Werte bearbeiten"</string>
+    <string name="waiting_for_the_first_settings_upload_from_the_board" formatted="false">"Warte auf den ersten Einstellungsupload vom Board"</string>
+    <string name="confirmed_by_board" formatted="false">"Vom Board bestätigt: "</string>
+    <string name="settings_not_received_yet_tap_refresh_from_tracker" formatted="false">"Einstellungen noch nicht empfangen. Tippe auf „Vom Tracker aktualisieren“."</string>
+    <string name="power_was_interrupted_during_the_command_result_unknown_read" formatted="false">"Während des Befehls wurde die Stromversorgung unterbrochen. Ergebnis unbekannt. Lies die Einstellungen erneut."</string>
+    <string name="board_rejected_the_change" formatted="false">"Board hat die Änderung abgelehnt: "</string>
+    <string name="tracker_sim_number_48" formatted="false">"Tracker-SIM-Nummer · +48…"</string>
+    <string name="send_changes_by_sms" formatted="false">"Änderungen per SMS senden?"</string>
+    <string name="no_connection_to_tracker_you_can_send_changes_by" formatted="false">"Keine Verbindung zum Tracker. Du kannst Änderungen vom Handy des Eigentümers per SMS senden. Bestätige das Senden in deiner SMS-App und warte auf die Tracker-Antwort."</string>
+    <string name="prepare_sms" formatted="false">"SMS vorbereiten"</string>
+    <string name="sms_prepared_changes_not_confirmed_check_the_tracker_reply" formatted="false">"SMS vorbereitet · Änderungen unbestätigt. Prüfe die Tracker-Antwort und lies die Einstellungen bei bestehender Verbindung erneut."</string>
+    <string name="confirm_sending_in_your_sms_app" formatted="false">"Bestätige das Senden in deiner SMS-App"</string>
+    <string name="no_sms_app_on_this_device" formatted="false">"Keine SMS-App auf diesem Gerät"</string>
+    <string name="tracker_has_not_acquired_gps_coordinates_yet" formatted="false">"Der Tracker hat noch keine GPS-Koordinaten ermittelt"</string>
+    <string name="last_point_received" formatted="false">"Letzter Punkt empfangen "</string>
+    <string name="min_ago" formatted="false">" vor min"</string>
+    <string name="location_updated" formatted="false">"Standort aktualisiert "</string>
+    <string name="sec_ago" formatted="false">" s zuvor"</string>
+    <string name="invalid_coordinates_response" formatted="false">"Ungültige Koordinatenantwort"</string>
+    <string name="loading_trackers" formatted="false">"Tracker werden geladen…"</string>
+    <string name="spurenleser_server" formatted="false">"Spurenleser-Server"</string>
+    <string name="first_specify_the_server_that_hosts_your_account" formatted="false">"Gib zuerst den Server an, auf dem dein Konto liegt."</string>
+    <string name="set_server_address" formatted="false">"Serveradresse festlegen"</string>
+    <string name="server" formatted="false">"Server: "</string>
+    <string name="app_menu" formatted="false">"App-Menü"</string>
+    <string name="devices" formatted="false">"Geräte"</string>
+    <string name="add_tracker" formatted="false">"Tracker hinzufügen"</string>
+    <string name="tracker" formatted="false">"Tracker"</string>
+    <string name="day" formatted="false">"Tag ▾"</string>
+    <string name="show_route" formatted="false">"Route anzeigen"</string>
+    <string name="today" formatted="false">"Heute"</string>
+    <string name="yesterday" formatted="false">"Gestern"</string>
+    <string name="choose_period" formatted="false">"Zeitraum wählen"</string>
+    <string name="choose_a_day_or_route_period" formatted="false">"Wähle einen Tag oder Routenzeitraum"</string>
+    <string name="waiting_for_coordinates" formatted="false">"Warte auf Koordinaten"</string>
+    <string name="choose_a_period_to_view_the_route" formatted="false">"Wähle einen Zeitraum, um die Route anzuzeigen"</string>
+    <string name="choose_a_route_point_by_time" formatted="false">"Wähle einen Routenpunkt nach Uhrzeit"</string>
+    <string name="the_line_connects_gps_points_gaps_mean_missing_data" formatted="false">"Die Linie verbindet GPS-Punkte. Lücken bedeuten fehlende Daten."</string>
+    <string name="route_point_time_and_number" formatted="false">"Zeit des Routenpunkts"</string>
+    <string name="go_to_tracker" formatted="false">"Zum Tracker"</string>
+    <string name="refresh" formatted="false">"Aktualisieren"</string>
+    <string name="rename" formatted="false">"Umbenennen"</string>
+    <string name="commands" formatted="false">"Befehle"</string>
+    <string name="diagnostics" formatted="false">"Diagnose"</string>
+    <string name="remove_tracker" formatted="false">"Tracker entfernen"</string>
+    <string name="history" formatted="false">"Verlauf"</string>
+    <string name="choose_tracker" formatted="false">"Tracker wählen"</string>
+    <string name="add_a_tracker_first" formatted="false">"Füge zuerst einen Tracker hinzu"</string>
+    <string name="app_settings" formatted="false">"App-Einstellungen"</string>
+    <string name="add_your_first_tracker" formatted="false">"Füge deinen ersten Tracker hinzu"</string>
+    <string name="connect_it_via_bluetooth_to_see_its_location_on" formatted="false">"Verbinde ihn über Bluetooth, um seinen Standort auf der Karte zu sehen."</string>
+    <string name="offline" formatted="false">"Offline"</string>
+    <string name="online" formatted="false">"Online"</string>
+    <string name="never_connected" formatted="false">"Noch nie verbunden"</string>
+    <string name="unknown_connectivity" formatted="false">"Verbindungsstatus unbekannt"</string>
+    <string name="open_on_map" formatted="false">". Auf Karte öffnen"</string>
+    <string name="actions" formatted="false">"Aktionen: "</string>
+    <string name="actions_detail" formatted="false">"Aktionen"</string>
+    <string name="no_point" formatted="false">"Kein Punkt"</string>
+    <string name="no_coordinates_yet" formatted="false">"Noch keine Koordinaten"</string>
+    <string name="last_coordinate" formatted="false">"Letzte Koordinate: "</string>
+    <string name="on_map" formatted="false">"Auf Karte"</string>
+    <string name="tracker_name" formatted="false">"Tracker-Name"</string>
+    <string name="rename_tracker" formatted="false">"Tracker umbenennen"</string>
+    <string name="enter_a_name" formatted="false">"Gib einen Namen ein."</string>
+    <string name="shorten_the_name_to_100_bytes" formatted="false">"Kürze den Namen auf 100 Byte."</string>
+    <string name="wait_for_data_to_load_and_try_again" formatted="false">"Warte, bis die Daten geladen sind, und versuche es erneut."</string>
+    <string name="could_not_save_the_name_try_again" formatted="false">"Name konnte nicht gespeichert werden. Versuche es erneut."</string>
+    <string name="tracker_is_no_longer_available" formatted="false">"Tracker ist nicht mehr verfügbar."</string>
+    <string name="enter_a_name_up_to_100_bytes" formatted="false">"Gib einen Namen mit höchstens 100 Byte ein."</string>
+    <string name="tracker_diagnostics" formatted="false">"Tracker-Diagnose"</string>
+    <string name="no_diagnostic_events_yet" formatted="false">"Noch keine Diagnoseereignisse."</string>
+    <string name="close" formatted="false">"Schließen"</string>
+    <string name="device_event" formatted="false">"Geräteereignis"</string>
+    <string name="external_power_connected" formatted="false">"Laden begonnen"</string>
+    <string name="power_source_changed" formatted="false">"Stromquelle geändert: "</string>
+    <string name="battery" formatted="false">"Akku"</string>
+    <string name="unknown" formatted="false">"unbekannt"</string>
+    <string name="device_started_firmware" formatted="false">"Gerät gestartet · Firmware "</string>
+    <string name="unknown_detail" formatted="false">"unbekannt"</string>
+    <string name="reconnecting" formatted="false">"Verbindung wird erneut hergestellt · "</string>
+    <string name="started" formatted="false">"gestartet"</string>
+    <string name="modem_responding" formatted="false">"Modem antwortet"</string>
+    <string name="modem_did_not_respond" formatted="false">"Modem hat nicht geantwortet"</string>
+    <string name="uploading_data" formatted="false">"Daten werden hochgeladen · "</string>
+    <string name="confirmed_events" formatted="false">"Bestätigte Ereignisse: "</string>
+    <string name="no_confirmation_retry_in" formatted="false">"Keine Bestätigung, neuer Versuch in "</string>
+    <string name="s" formatted="false">" s"</string>
+    <string name="sleep" formatted="false">"Ruhemodus · "</string>
+    <string name="gps_search" formatted="false">"GPS-Suche: "</string>
+    <string name="s_detail" formatted="false">" s · "</string>
+    <string name="queued" formatted="false">"In Warteschlange: "</string>
+    <string name="events" formatted="false">" Ereignisse"</string>
+    <string name="unknown_queue_size" formatted="false">"Warteschlangengröße unbekannt"</string>
+    <string name="map_provider" formatted="false">"Kartenanbieter"</string>
+    <string name="app_server" formatted="false">"App-Server"</string>
+    <string name="fingerprint_sign_in_detail" formatted="false">"Anmeldung per Fingerabdruck · "</string>
+    <string name="enabled" formatted="false">"Aktiviert"</string>
+    <string name="disabled" formatted="false">"Deaktiviert"</string>
+    <string name="about_map_and_data" formatted="false">"Über Karte und Daten"</string>
+    <string name="map_and_data" formatted="false">"Karte und Daten"</string>
+    <string name="map_tiles_require_internet_the_map_shows_the_last" formatted="false">"Kartendaten benötigen Internet. Die Karte zeigt den zuletzt empfangenen Punkt. Seine Uhrzeit steht unter der Tracker-Liste. Die Daten werden bei geöffnetem Bildschirm alle 30 Sekunden aktualisiert. Routenlücken bedeuten Pausen von mehr als 30 Minuten zwischen Punkten. Die Linie verbindet GPS-Punkte und ist keine berechnete Fahrroute. Geräteeinstellungen findest du unter Tracker-Einstellungen."</string>
+    <string name="got_it" formatted="false">"Verstanden"</string>
+    <string name="choose_a_tracker_first" formatted="false">"Wähle zuerst einen Tracker"</string>
+    <string name="unknown_sender" formatted="false">"Unbekannter Absender"</string>
+    <string name="tracker_sms" formatted="false">"Tracker-SMS"</string>
+    <string name="no_received_messages_yet" formatted="false">"Noch keine Nachrichten empfangen."</string>
+    <string name="part" formatted="false">"Teil "</string>
+    <string name="of" formatted="false">" von "</string>
+    <string name="earlier" formatted="false">"Früher"</string>
+    <string name="remove_tracker_detail" formatted="false">"Tracker entfernen?"</string>
+    <string name="this_will_remove_tracker" formatted="false">"Dadurch wird Tracker "</string>
+    <string name="all_its_coordinates_sms_and_commands_the_server_will" formatted="false">" samt Koordinaten, SMS und Befehlen entfernt. Der Server akzeptiert keine mit dem aktuellen Schlüssel signierten Daten mehr. Zum erneuten Hinzufügen muss ein neuer Geräteschlüssel eingerichtet werden. Dies kann nicht rückgängig gemacht werden."</string>
+    <string name="remove" formatted="false">"Entfernen"</string>
+    <string name="delivery_on_the_next_tracker_connection" formatted="false">"Zustellung bei der nächsten Tracker-Verbindung.\n"</string>
+    <string name="awaiting_delivery" formatted="false">"Warten auf Zustellung"</string>
+    <string name="completed" formatted="false">"Abgeschlossen"</string>
+    <string name="failed" formatted="false">"Fehlgeschlagen"</string>
+    <string name="tracker_commands" formatted="false">"Tracker-Befehle"</string>
+    <string name="new_command" formatted="false">"Neuer Befehl"</string>
+    <string name="send_command" formatted="false">"Befehl senden"</string>
+    <string name="status" formatted="false">"Status"</string>
+    <string name="last_coordinates" formatted="false">"Letzte Koordinaten"</string>
+    <string name="network_settings" formatted="false">"Netzwerkeinstellungen"</string>
+    <string name="command_queued_the_result_will_appear_after_the_tracker" formatted="false">"Befehl eingereiht. Das Ergebnis erscheint, sobald sich der Tracker verbindet."</string>
+    <string name="app_server_address" formatted="false">"App-Serveradresse"</string>
+    <string name="sign_in_sessions_are_stored_separately_for_each_server" formatted="false">"Anmeldesitzungen werden für jeden Server separat gespeichert. Ein anderer Server erfordert möglicherweise eine Anmeldung und Geräteeinrichtung. Bei vorhandenen Trackern wird die Adresse separat über Bluetooth geändert."</string>
+    <string name="google_maps_is_not_available_yet" formatted="false">"Google Maps ist noch nicht verfügbar"</string>
+    <string name="google_maps_is_not_configured_for_this_app_yet" formatted="false">"Google Maps ist für diese App noch nicht eingerichtet. Verwende vorerst OpenStreetMap. Dort sind Tracker und Routen verfügbar."</string>
+    <string name="google_maps_requires_up_to_date_google_play_services" formatted="false">"Google Maps benötigt aktuelle Google Play-Dienste. OpenStreetMap funktioniert weiterhin."</string>
+    <string name="check_the_code_tracker_not_found_or_already_belongs" formatted="false">"Prüfe den Code: Tracker nicht gefunden oder bereits einem Konto zugeordnet."</string>
+    <string name="could_not_load_data_check_your_internet_connection_and" formatted="false">"Daten konnten nicht geladen werden. Prüfe deine Internetverbindung und tippe auf ↻."</string>
+    <string name="no_trackers_yet_add_your_first_via_bluetooth" formatted="false">"Noch keine Tracker. Füge deinen ersten über Bluetooth hinzu."</string>
+    <string name="no_trackers" formatted="false">"Keine Tracker"</string>
+    <string name="add_a_device_to_see_it_on_the_map" formatted="false">"Füge ein Gerät hinzu, um es auf der Karte zu sehen"</string>
+    <string name="moving" formatted="false">"In Bewegung"</string>
+    <string name="stationary" formatted="false">"Stationär"</string>
+    <string name="last_contact" formatted="false">"Letzter Kontakt: "</string>
+    <string name="check_the_time" formatted="false">"Uhrzeit prüfen"</string>
+    <string name="time_1_min_ago" formatted="false">"Vor weniger als 1 min"</string>
+    <string name="min_ago_detail" formatted="false">" min zuvor"</string>
+    <string name="h_ago" formatted="false">" h zuvor"</string>
+    <string name="d_ago" formatted="false">" T zuvor"</string>
+    <string name="unknown_time" formatted="false">"Unbekannte Uhrzeit"</string>
+    <string name="external_power">Externe Stromversorgung</string>
+    <string name="charge_low">Niedriger Akkustand</string>
+    <string name="charge_medium">Mittlerer Akkustand</string>
+    <string name="charge_high">Hoher Akkustand</string>
+    <string name="battery_level_unknown_detail" formatted="false">"Akkustand unbekannt"</string>
+    <string name="unknown_time_detail" formatted="false">"unbekannte Uhrzeit"</string>
+    <string name="find_by_name_or_id" formatted="false">"Nach Name oder ID suchen"</string>
+    <string name="no_coordinates" formatted="false">"keine Koordinaten"</string>
+    <string name="choose_a_tracker" formatted="false">"Wähle einen Tracker"</string>
+    <string name="wait_for_data_to_load" formatted="false">"Warte, bis die Daten geladen sind"</string>
+    <string name="period" formatted="false">"Zeitraum · "</string>
+    <string name="up_to_31_days_the_end_time_is_excluded" formatted="false">"\nBis zu 31 Tage. Der Endzeitpunkt ist ausgeschlossen."</string>
+    <string name="from" formatted="false">"Von: "</string>
+    <string name="to" formatted="false">"Bis: "</string>
+    <string name="last_24_hours" formatted="false">"Letzte 24 Stunden"</string>
+    <string name="selected_tracker_route" formatted="false">"Route des ausgewählten Trackers"</string>
+    <string name="clear" formatted="false">"Löschen"</string>
+    <string name="show" formatted="false">"Anzeigen"</string>
+    <string name="choose_a_period_from_start_to_end_no_longer" formatted="false">"Wähle einen Zeitraum mit höchstens 31 Tagen"</string>
+    <string name="loading_route" formatted="false">"Route wird geladen…"</string>
+    <string name="no_points_in_the_selected_period" formatted="false">"Keine Punkte im ausgewählten Zeitraum."</string>
+    <string name="showing_the_first_10_000_shorten_the_period" formatted="false">" · die ersten 10.000 werden angezeigt. Kürze den Zeitraum."</string>
+    <string name="turn_on_the_tracker_and_keep_it_nearby_your" formatted="false">"Schalte den Tracker ein und halte ihn in deiner Nähe. Dein Handy benötigt Internet, um ihn mit deinem Konto zu verknüpfen."</string>
+    <string name="back_to_map" formatted="false">"Zurück zur Karte"</string>
+    <string name="allow_bluetooth_access_in_android_settings_to_search" formatted="false">"Erlaube Bluetooth-Zugriff in den Android-Einstellungen für die Suche."</string>
+    <string name="connection_lost_return_to_search_and_reconnect_saved_settings" formatted="false">"Verbindung verloren. Kehre zur Suche zurück und verbinde dich erneut. Gespeicherte Einstellungen bleiben erhalten."</string>
+    <string name="device_did_not_respond_connect_again" formatted="false">"Gerät hat nicht geantwortet. Verbinde dich erneut."</string>
+    <string name="confirm_access_detail" formatted="false">"Zugriff bestätigen"</string>
+    <string name="tracker_is_already_configured_paste_the_ble_key_from" formatted="false">"Tracker ist bereits eingerichtet. Füge den BLE-Schlüssel aus der GET BLEKEY-Antwort auf dem Handy des Eigentümers ein."</string>
+    <string name="access_key" formatted="false">"Zugriffsschlüssel"</string>
+    <string name="continue_setup" formatted="false">"Fortfahren"</string>
+    <string name="could_not_save_the_access_key" formatted="false">"Zugriffsschlüssel konnte nicht gespeichert werden."</string>
+    <string name="a_64_character_hexadecimal_key_is_required" formatted="false">"Ein hexadezimaler Schlüssel mit 64 Zeichen ist erforderlich."</string>
+    <string name="back_to_search" formatted="false">"Zurück zur Suche"</string>
+    <string name="could_not_read_the_access_key" formatted="false">"Zugriffsschlüssel konnte nicht gelesen werden."</string>
+    <string name="tracker_did_not_confirm_the_action_reconnect_and_repeat" formatted="false">"Tracker hat die Aktion nicht bestätigt. Verbinde dich erneut und wiederhole die Einrichtung."</string>
+    <string name="could_not_authenticate_the_tracker_response_connect_again" formatted="false">"Tracker-Antwort konnte nicht authentifiziert werden. Verbinde dich erneut."</string>
+    <string name="no_authenticated_tracker_access_connect_again" formatted="false">"Kein authentifizierter Tracker-Zugriff. Verbinde dich erneut."</string>
+    <string name="reading_device_and_saved_settings" formatted="false">"Geräte- und gespeicherte Einstellungen werden gelesen…"</string>
+    <string name="tracker_has_not_been_provisioned_for_spurenleser_yet_firmware" formatted="false">"Tracker wurde noch nicht für Spurenleser eingerichtet. Die Firmware muss eingerichtet werden."</string>
+    <string name="tracker_setup" formatted="false">"Tracker-Einrichtung"</string>
+    <string name="device" formatted="false">"Gerät "</string>
+    <string name="new_device" formatted="false">" · neu"</string>
+    <string name="already_configured" formatted="false">" · bereits eingerichtet"</string>
+    <string name="my_tracker" formatted="false">"Mein Tracker"</string>
+    <string name="tracker_sim_number_optional" formatted="false">"Tracker-SIM-Nummer (optional)"</string>
+    <string name="sim_did_not_report_a_number_enter_it_manually" formatted="false">"Die SIM hat keine Nummer gemeldet. Gib sie manuell ein oder überspringe diesen Schritt."</string>
+    <string name="number_read_from_sim_check_it_before_saving" formatted="false">"Nummer von der SIM gelesen. Prüfe sie vor dem Speichern."</string>
+    <string name="owner_phone_for_sms_commands" formatted="false">"Eigentümer-Handy für SMS-Befehle"</string>
+    <string name="sms_access_pin_6_8_digits" formatted="false">"SMS-Zugangs-PIN (6–8 Ziffern)"</string>
+    <string name="owner_phone_and_pin_will_remain_unchanged" formatted="false">"Eigentümer-Handynummer und PIN bleiben unverändert."</string>
+    <string name="apn_username_optional" formatted="false">"APN-Benutzername (optional)"</string>
+    <string name="apn_password_leave_blank_to_keep_current" formatted="false">"APN-Passwort (leer lassen, um es beizubehalten)"</string>
+    <string name="at_50_battery_or_above_gps_every_30_sec" formatted="false">"Standardwerte (Arbeitsprofil): Ab 50 % Akkuladung alle 5 min ein Punkt, Upload nach jedem 4. Punkt (etwa alle 20 min). Unter 50 %: alle 15 min ein Punkt, Upload etwa stündlich. Beim Laden: im Stillstand alle 30 s und in Bewegung alle 10 s ein Punkt, Upload alle 10 min. Profile ändern diese Werte."</string>
+    <string name="the_app_server_address_will_be_sent_to_the" formatted="false">"Die App-Serveradresse wird an den Tracker gesendet: "</string>
+    <string name="coordinates_will_appear_after_the_device_connects_to_the" formatted="false">". Koordinaten erscheinen, sobald das Gerät mit dem Internet verbunden ist."</string>
+    <string name="save_and_add" formatted="false">"Speichern und hinzufügen"</string>
+    <string name="check_apn_ascii_characters_without_spaces_only" formatted="false">"Prüfe den APN: nur ASCII-Zeichen ohne Leerzeichen."</string>
+    <string name="enter_a_name_up_to_100_bytes_detail" formatted="false">"Gib einen Namen mit höchstens 100 Byte ein."</string>
+    <string name="pin_must_contain_6_8_digits_detail" formatted="false">"Die PIN muss 6–8 Ziffern enthalten."</string>
+    <string name="checking_whether_linking_is_available" formatted="false">"Verfügbarkeit der Verknüpfung wird geprüft…"</string>
+    <string name="check_the_setup_fields" formatted="false">"Prüfe die Einrichtungsfelder."</string>
+    <string name="settings_do_not_match_the_read_back_values_repeat" formatted="false">"Einstellungen stimmen nicht mit den zurückgelesenen Werten überein. Wiederhole die Einrichtung."</string>
+    <string name="tracker_did_not_save_network_settings" formatted="false">"Tracker hat die Netzwerkeinstellungen nicht gespeichert."</string>
+    <string name="saving_settings_on_tracker" formatted="false">"Einstellungen werden auf dem Tracker gespeichert…"</string>
+    <string name="settings_saved_confirming_account_link" formatted="false">"Einstellungen gespeichert. Kontoverknüpfung wird bestätigt…"</string>
+    <string name="invalid_server_response" formatted="false">"Ungültige Serverantwort."</string>
+    <string name="could_not_prepare_account_linking" formatted="false">"Kontoverknüpfung konnte nicht vorbereitet werden."</string>
+    <string name="tracker_added" formatted="false">"Tracker hinzugefügt"</string>
+    <string name="settings_saved_on_the_device_tracker_linked_to_your" formatted="false">"Einstellungen auf dem Gerät gespeichert. Tracker mit deinem Konto verknüpft."</string>
+    <string name="tracker_will_upload_queued_data_when_a_mobile_network" formatted="false">"Der Tracker lädt wartende Daten hoch, sobald ein Mobilfunknetz verfügbar ist. Der letzte Standort erscheint nach einem bestätigten Upload auf der Karte."</string>
+    <string name="tracker_sim_number" formatted="false">"Tracker-SIM-Nummer: "</string>
+    <string name="ready" formatted="false">"bereit"</string>
+    <string name="checking" formatted="false">"wird geprüft"</string>
+    <string name="network" formatted="false">" · Netzwerk: "</string>
+    <string name="registered" formatted="false">"registriert"</string>
+    <string name="coordinates_acquired" formatted="false">"Koordinaten ermittelt"</string>
+    <string name="waiting_for_satellites" formatted="false">"warte auf Satelliten"</string>
+    <string name="open_map" formatted="false">"Karte öffnen"</string>
+    <string name="no_server_response_check_your_internet_connection_and_retry" formatted="false">"Keine Serverantwort. Prüfe deine Internetverbindung und versuche es erneut. Gespeicherte Einstellungen bleiben erhalten."</string>
+    <string name="session_expired_return_to_the_map_and_sign_in_detail" formatted="false">"Sitzung abgelaufen. Kehre zur Karte zurück und melde dich erneut an."</string>
+    <string name="device_is_not_provisioned_for_this_service_or_belongs" formatted="false">"Gerät ist für diesen Dienst nicht eingerichtet oder gehört zu einem anderen Konto."</string>
+    <string name="confirmation_time_expired_try_adding_again" formatted="false">"Bestätigungszeit abgelaufen. Versuche es erneut hinzuzufügen."</string>
+    <string name="server_did_not_authenticate_the_tracker" formatted="false">"Server hat den Tracker nicht authentifiziert."</string>
+    <string name="could_not_save_the_draft_keep_the_form_open" formatted="false">"Entwurf konnte nicht gespeichert werden. Lass das Formular geöffnet, bis die Einrichtung abgeschlossen ist."</string>
+    <string name="your_draft_was_restored_check_settings_before_saving" formatted="false">"Dein Entwurf wurde wiederhergestellt. Prüfe die Einstellungen vor dem Speichern."</string>
+    <string name="draft_unavailable_showing_device_settings" formatted="false">"Entwurf nicht verfügbar. Geräteeinstellungen werden angezeigt."</string>
+    <string name="language" formatted="false">"Sprache"</string>
+    <string name="language_system" formatted="false">"Systemstandard"</string>
+    <string name="map_accessibility" formatted="false">"Tracker-Karte"</string>
+    <string name="map_offline" formatted="false">"Kartenkacheln nicht verfügbar. Prüfe deine Internetverbindung. Koordinaten bleiben auf der Karte."</string>
+    <string name="zoom_in" formatted="false">"Vergrößern"</string>
+    <string name="zoom_out" formatted="false">"Verkleinern"</string>
+    <string name="email" formatted="false">"E-Mail"</string>
+    <string name="operation_failed" formatted="false">"Vorgang fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."</string>
+    <string name="history_period">Zeitraum ▾</string>
+    <string name="last_two_days">Letzte 2 Tage</string>
+    <string name="last_week">Letzte Woche</string>
+    <string name="waiting_for_board_registration">Einstellungen gespeichert. Warte auf die Registrierung des Trackers über mobile Daten (bis zu 5 Minuten)…</string>
+    <string name="board_registration_conflict">Diese Geräte-ID ist bereits mit anderen Schlüsseln registriert oder wurde stillgelegt. Prüfe Firmware und Server. Gespeicherte Einstellungen bleiben erhalten.</string>
+    <string name="board_registration_timeout">Der Tracker hat den Server noch nicht erreicht. Prüfe SIM, APN, mobile Daten und Antennen und versuche es erneut. Deine Einstellungen sind gespeichert.</string>
+    <string name="stops" formatted="false">"Stopps"</string>
+    <string name="hours_short" formatted="false">"h"</string>
+    <string name="minutes_short" formatted="false">"min"</string>
+    <string name="before_period" formatted="false">"vor dem Zeitraum"</string>
+    <string name="profiles" formatted="false">"Tracking-Profile"</string>
+    <string name="profile_unknown" formatted="false">"Lies die Einstellungen, um das verwendete Tracker-Profil zu sehen."</string>
+    <string name="active_profile" formatted="false">"Aktiv"</string>
+    <string name="custom_profile" formatted="false">"Der Tracker verwendet eigene Werte, die keinem Profil entsprechen."</string>
+    <string name="apply_profile" formatted="false">"Anwenden"</string>
+    <string name="new_profile" formatted="false">"Neues Profil"</string>
+    <string name="edit_profile" formatted="false">"Bearbeiten"</string>
+    <string name="delete_profile" formatted="false">"Profil löschen"</string>
+    <string name="profile_name" formatted="false">"Profilname"</string>
+    <string name="profile_queued" formatted="false">"Profil eingereiht. Der Tracker übernimmt es beim nächsten Upload."</string>
+    <string name="profile_hint" formatted="false">"Zeiten sind in Sekunden angegeben. Im Akkubetrieb schläft der Tracker zwischen Positionsbestimmungen und lädt nach jeder N-ten Position hoch. Ein neues Profil erhält er beim nächsten Upload. Firmware ab 0.13.7 verwendet 5/2/30 für Live-Tracking bei externer Stromversorgung. Zwischen Uploads wird jede Sekunde gemessen, gesendet wird nach 4 Punkten oder 30 s."</string>
+    <string name="timing_ext_record" formatted="false">"Beim Laden, Stillstand: Punkt alle (s)"</string>
+    <string name="timing_ext_moving_record" formatted="false">"Beim Laden, Bewegung: Punkt alle (s)"</string>
+    <string name="timing_ext_send" formatted="false">"Beim Laden: Upload alle (s)"</string>
+    <string name="timing_bat_record" formatted="false">"Akku ab Schwellenwert: Position alle (s)"</string>
+    <string name="timing_bat_send_every" formatted="false">"Akku ab Schwellenwert: Upload nach jeder N-ten Position"</string>
+    <string name="timing_low_record" formatted="false">"Akku unter Schwellenwert: Position alle (s)"</string>
+    <string name="timing_low_send_every" formatted="false">"Akku unter Schwellenwert: Upload nach jeder N-ten Position"</string>
+    <string name="timing_low_battery" formatted="false">"Niedriger Akkustand, Schwellenwert (%)"</string>
+    <string name="invalid_profile" formatted="false">"Prüfe Profilname und Werte."</string>
+    <string name="too_many_profiles" formatted="false">"Zu viele Profile. Lösche zuerst eines."</string>
+    <string name="profile_not_found" formatted="false">"Das Profil existiert nicht mehr."</string>
+    <string name="my_location" formatted="false">"Mein Standort"</string>
+    <string name="route_to_tracker" formatted="false">"Route zum Tracker"</string>
+    <string name="location_unavailable" formatted="false">"Dein Standort ist nicht verfügbar. Aktiviere den Standort und versuche es erneut."</string>
+    <string name="location_permission_needed" formatted="false">"Erlaube den Standortzugriff, um deinen Standort anzuzeigen."</string>
+    <string name="no_maps_app" formatted="false">"Keine App kann die Route öffnen."</string>
+    <string name="play_route">Abspielen</string>
+    <string name="pause_route">Pause</string>
+    <string name="visit_count">Besuche · %1$d</string>
+    <string name="viewer_access">Nur ansehen</string>
+    <string name="sharing">Tracker-Zugriff</string>
+    <string name="send_invitation">Einladung per E-Mail senden</string>
+    <string name="invite_viewer">Zum Ansehen einladen</string>
+    <string name="invite_link">Einladungslink</string>
+    <string name="copy_link">Link kopieren</string>
+    <string name="share_expired">Abgelaufen</string>
+    <string name="share_pending">Ausstehend</string>
+    <string name="revoke_share">Zugriff oder Einladung widerrufen?</string>
+    <string name="accept_invite">Einladung annehmen</string>
+    <string name="places">Meine Orte</string>
+    <string name="add_place">Ort hinzufügen</string>
+    <string name="place_name">Ortsname</string>
+    <string name="place_address">Adresse</string>
+    <string name="place_latitude">Breitengrad</string>
+    <string name="place_longitude">Längengrad</string>
+    <string name="find_address">Über Adresse suchen</string>
+    <string name="reverse_address">Adresse aus Koordinaten ermitteln</string>
+    <string name="no_address">Adresse nicht gefunden</string>
+    <string name="remove_place">Ort entfernen?</string>
+    <string name="share_conflict">Bereits eingeladen oder Freigabelimit erreicht</string>
+    <string name="share_mail_failed">Einladung konnte nicht gesendet werden</string>
+    <string name="invite_unavailable">Prüfe die Einladung und die Konto-E-Mail-Adresse</string>
+    <string name="invalid_recipient">Prüfe die E-Mail-Adresse des Empfängers</string>
+    <string name="request_busy">Versuche es nach Abschluss der aktuellen Anfrage erneut</string>
+    <string name="external_tracker">Externer GPS-Tracker</string>
+    <string name="external_setup">Externen Tracker einrichten</string>
+    <string name="choose_tracker_model">Wähle dein Tracker-Modell.</string>
+    <string name="model_unavailable">Dieses Modell ist derzeit nicht verfügbar.</string>
+    <string name="external_imei_instructions">Lies die 15-stellige IMEI vom Etikett oder aus der Tracker-Antwort ab.</string>
+    <string name="external_query_instructions">Sende die Identifikations-SMS an die Tracker-SIM. Warte auf die Antwort. Bei Teltonika stehen die zwei führenden Leerzeichen für leeren Benutzernamen und leeres Passwort. Falls eingerichtet, ersetze sie auf deinem Handy durch Benutzername und Passwort.</string>
+    <string name="external_open_sms">SMS-Editor öffnen</string>
+    <string name="external_imei">15-stellige IMEI</string>
+    <string name="external_sim_number">Telefonnummer der Tracker-SIM</string>
+    <string name="external_enter_sim">Gib zuerst die Telefonnummer der Tracker-SIM ein.</string>
+    <string name="external_backup">Speichere vor dem Serverwechsel die aktuellen Server- und Verbindungseinstellungen, damit du sie wiederherstellen kannst.</string>
+    <string name="external_apn">Prüfe, ob der APN des Mobilfunkanbieters stimmt und mobile Daten aktiviert sind.</string>
+    <string name="external_server">Server</string>
+    <string name="external_setup_sms_instructions">Sende diese SMS der Reihe nach an die Tracker-SIM. Warte auf jede Antwort und prüfe sie, bevor du die nächste Nachricht sendest.</string>
+    <string name="external_configurator">Konfiguriere Server und Port im Gerätekonfigurator des Herstellers. Speichere die Einstellungen und prüfe die Antwort.</string>
+    <string name="external_first_data">Warte, bis die ersten Tracker-Daten auf der Karte erscheinen. Draußen bei Mobilfunkempfang kann das mehrere Minuten dauern.</string>
+    <string name="external_manual">Herstellerhandbuch öffnen</string>
+    <string name="external_no_sms_app">Keine SMS-App verfügbar.</string>
+    <string name="external_no_browser">Kein Browser verfügbar.</string>
+    <string name="invalid_external_device">Prüfe Modell, 15-stellige IMEI und Tracker-Name.</string>
+    <string name="external_request_failed">Server konnte nicht erreicht werden. Versuche es erneut.</string>
+    <string name="external_retry">Erneut versuchen</string>
+    <string name="external_loading">Wird geladen…</string>
+    <string name="external_back">Zurück</string>
+    <string name="external_tat_awake">TAT240 empfängt SMS möglicherweise nur in seinen Wachphasen. Prüfe den Ruhezeitplan und warte auf die nächste Wachphase.</string>
+    <string name="external_fmb_2g">FMB-Modelle benötigen für mobile Daten 2G-Empfang. Prüfe die lokale Netzverfügbarkeit.</string>
+    <string name="external_authorized_utc">Verwende die autorisierte Telefonnummer des Trackers und stelle seine Zeitzone auf UTC.</string>
+    <string name="external_apn_optional">Optionale APN-Änderung. Lass den vorhandenen APN unverändert, wenn er funktioniert. Sende dies vor der Server-SMS und warte auf die Bestätigung.</string>
+    <string name="external_apn_label">Neuer APN</string>
+    <string name="external_apn_sms">APN-SMS vorbereiten</string>
+    <string name="external_invalid_apn">Verwende 1–63 Buchstaben, Ziffern, Punkte, Unterstriche oder Bindestriche.</string>
+    <string name="external_teltonika_password">Teltonika-SMS beginnen mit zwei Leerzeichen, wenn Benutzername und Passwort leer sind. Falls eingerichtet, ersetze diese Leerzeichen auf deinem Handy durch Benutzername und Passwort.</string>
+    <string name="external_read">Speichere die aktuellen Einstellungen aus der Antwort.</string>
+    <string name="external_apply">Ändere den Server und warte auf die Bestätigung.</string>
+    <string name="external_verify">Vergleiche die Antwort mit der obigen Adresse und dem Port. Prüfe, ob das Protokoll TCP ist.</string>
+    <string name="external_check">Nach GPS-Daten suchen</string>
+    <string name="external_received">Letzter GPS-Upload (UTC)</string>
+    <string name="external_waiting">Noch keine Position. Prüfe mobile Daten, Serveradresse und Satellitenempfang.</string>
+    <string name="external_eco_center">Verwende Ruptela Device Center für einen Domainnamen. Für eine IPv4-Adresse kannst du auch die folgende SMS verwenden.</string>
+    <string name="external_ruptela_password">Ruptela-Befehle beginnen mit einem Leerzeichen. Falls ein Passwort festgelegt ist, gib es auf deinem Handy vor diesem Leerzeichen ein.</string>
+</resources>

@@ -28,7 +28,7 @@ import java.util.concurrent.*;
 import java.util.function.Consumer;
 
 public final class DashboardActivity extends SecureActivity {
-    private final BackendClient api = new BackendClient();
+    final BackendClient api = new BackendClient();
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler timer = new Handler(Looper.getMainLooper());
     private final List<JSONObject> devices = new ArrayList<>();
@@ -60,7 +60,9 @@ public final class DashboardActivity extends SecureActivity {
     private final Map<String, JSONObject> batteries = new HashMap<>();
     private LinearLayout root;
     private TextView status, detail, routeTime;
-    private LinearLayout routeTools;
+    private LinearLayout routeTools, ownerActions, nativeActions;
+    private JSONArray places = new JSONArray();
+    private final AccountTools tools = new AccountTools(this);
     private SeekBar routeSeek;
     private Button select;
     private View routeButton;
@@ -76,13 +78,14 @@ public final class DashboardActivity extends SecureActivity {
     private FrameLayout trackerOverlay;
     private com.google.android.material.navigation.NavigationBarView navigation;
     private boolean landscape;
-    private TextView screenTitle, telemetry, powerStatus, motionStatus;
-    private LinearLayout historyActions, liveState, deviceActions, compactHeader, compactState;
-    private TextView compactPower, compactMotion, compactAge;
+    private TextView screenTitle, telemetry;
+    private LinearLayout historyActions, deviceActions, compactHeader, compactState;
+    private TextView compactPower, compactMotion, compactContact;
     private Button historyDay;
     private Button emptyAdd;
     private int currentPage = R.id.nav_map, restoredPage = R.id.nav_map;
-    private String restoredDevice = "";
+    private String restoredDevice = "", restoredEvent = "";
+    private List<String> routeIds = List.of();
     private boolean restoreRoute, restoreTracker;
     private boolean started;
     private WebView map;
@@ -94,8 +97,18 @@ public final class DashboardActivity extends SecureActivity {
     private int generation;
     private Instant from = Instant.now().minus(Duration.ofDays(1)), to = Instant.now();
     private JSONArray route = new JSONArray();
-    private List<RouteStops.Stop> stops = new ArrayList<>();
-    private Button stopsButton;
+    private List<RouteStops.Spot> stops = new ArrayList<>();
+    private Button stopsButton, playButton;
+    private boolean playing;
+    private volatile int routeVersion;
+    private final Runnable advance = new Runnable() {
+        @Override public void run() {
+            if (!playing) return;
+            if (routeSeek.getProgress() < routeSeek.getMax()) routePoint(routeSeek.getProgress() + 1);
+            if (routeSeek.getProgress() == routeSeek.getMax()) pauseRoute();
+            else timer.postDelayed(this, 800);
+        }
+    };
     private final Runnable refresh = new Runnable() {
         @Override public void run() {
             if (resumed && !token.isEmpty()) { if (!loading) loadDevices(false); timer.postDelayed(this, 30000); }
@@ -113,6 +126,7 @@ public final class DashboardActivity extends SecureActivity {
         if(state!=null) {
             restoredPage=state.getInt("destination",R.id.nav_map); restoredDevice=state.getString("selected_device","");
             from=Instant.ofEpochMilli(state.getLong("history_from",from.toEpochMilli())); to=Instant.ofEpochMilli(state.getLong("history_to",to.toEpochMilli()));
+            restoredEvent=state.getString("history_event","");
             restoreRoute=state.getBoolean("restore_route",false); restoreTracker=state.getBoolean("tracker_open",false);
         }
         if(!getSharedPreferences("service",MODE_PRIVATE).contains("url")) {
@@ -120,7 +134,7 @@ public final class DashboardActivity extends SecureActivity {
         }else login();
     }
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
-    private LinearLayout column() { LinearLayout view = new LinearLayout(this); view.setOrientation(LinearLayout.VERTICAL); return view; }
+    LinearLayout column() { LinearLayout view = new LinearLayout(this); view.setOrientation(LinearLayout.VERTICAL); return view; }
     private void root() {
         root = column(); root.setBackgroundColor(tone(com.google.android.material.R.attr.colorSurface)); setContentView(root);
         root.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -131,7 +145,7 @@ public final class DashboardActivity extends SecureActivity {
         TextView view = new TextView(this); view.setText(value); view.setTextSize(size); view.setTextColor(tone(com.google.android.material.R.attr.colorOnSurface));
         view.setPadding(dp(16),dp(6),dp(16),dp(6)); parent.addView(view); return view;
     }
-    private Button button(LinearLayout parent, String value, Runnable action) {
+    Button button(LinearLayout parent, String value, Runnable action) {
         Button view = new MaterialButton(this,null,com.google.android.material.R.attr.materialButtonOutlinedStyle); view.setText(value); view.setAllCaps(false); view.setMinHeight(dp(48));
         view.setOnClickListener(v -> action.run()); LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1,-2); params.setMargins(dp(16),dp(4),dp(16),dp(4)); parent.addView(view,params); return view;
     }
@@ -151,7 +165,7 @@ public final class DashboardActivity extends SecureActivity {
         ImageButton view = new ImageButton(this); view.setImageResource(drawable); view.setImageTintList(android.content.res.ColorStateList.valueOf(tone(com.google.android.material.R.attr.colorOnSurfaceVariant))); view.setBackgroundResource(android.R.drawable.list_selector_background); view.setOnClickListener(v -> action.run()); parent.addView(view); return view;
     }
     private void login() {
-        stopRealtime(); trails.clear();
+        stopRealtime(); trails.clear(); places = new JSONArray();
         dismissProtectedDialogs(); closeTracker();
         generation++; loading = false; token = ""; selected = ""; clearRoute(); devices.clear(); positions.clear(); batteries.clear();
         timer.removeCallbacks(refresh);
@@ -211,11 +225,11 @@ public final class DashboardActivity extends SecureActivity {
         select.setTextColor(tone(com.google.android.material.R.attr.colorOnSurface)); select.setTextSize(landscape?16:18); ((MaterialButton)select).setStrokeWidth(0);
         select.setPadding(dp(8),0,dp(8),0);
         select.setGravity(Gravity.START|Gravity.CENTER_VERTICAL); select.setSingleLine(true); select.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        compactPower = label(titleRow,"—",14);
+        compactPower = label(titleRow,"",14);
         compactState = new LinearLayout(this); compactState.setGravity(Gravity.CENTER_VERTICAL); titleRow.addView(compactState);
         compactMotion = label(compactState,"",13);
-        compactAge = label(compactState,"",13);
-        for(TextView indicator:new TextView[]{compactPower,compactMotion,compactAge}) {
+        compactContact = label(compactState,"",13);
+        for(TextView indicator:new TextView[]{compactPower,compactMotion,compactContact}) {
             indicator.setPadding(dp(6),dp(8),dp(6),dp(8)); indicator.setSingleLine(true);
         }
         compactState.setPadding(0,0,dp(10),0);
@@ -227,14 +241,6 @@ public final class DashboardActivity extends SecureActivity {
         compactHeader.setPadding(0,0,0,0);
         compactHeader.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob) -> {mapInsets();layoutTrackerOverlay();});
         detail = label(bottomOverlay,getString(R.string.waiting_for_coordinates),14);
-        LinearLayout stateRow = new LinearLayout(this); liveState=stateRow; bottomOverlay.addView(stateRow);
-        motionStatus = label(stateRow,getString(R.string.unknown_mode),13); motionStatus.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-        powerStatus = label(stateRow,getString(R.string.unknown_power_source),13); powerStatus.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-        if(landscape) {
-            stateRow.setOrientation(LinearLayout.VERTICAL);
-            motionStatus.setLayoutParams(new LinearLayout.LayoutParams(-1,-2));
-            powerStatus.setLayoutParams(new LinearLayout.LayoutParams(-1,-2));
-        }
         telemetry = label(bottomOverlay,"",12); telemetry.setTextColor(tone(com.google.android.material.R.attr.colorOnSurfaceVariant));
         historyActions = column(); compactHeader.addView(historyActions,new LinearLayout.LayoutParams(-1,-2));
         routeButton = button(bottomOverlay,getString(R.string.choose_period),this::period); routeButton.setVisibility(View.GONE);
@@ -243,9 +249,18 @@ public final class DashboardActivity extends SecureActivity {
         routeSeek = new SeekBar(this); routeSeek.setMinimumHeight(dp(48)); routeSeek.setContentDescription(getString(R.string.choose_a_route_point_by_time));
         routeTools.addView(routeSeek,new LinearLayout.LayoutParams(-1,dp(48)));
         routeTools.setTooltipText(getString(R.string.the_line_connects_gps_points_gaps_mean_missing_data));
-        stopsButton = button(routeTools,getString(R.string.stops),this::chooseStop); stopsButton.setVisibility(View.GONE);
+        LinearLayout playback = new LinearLayout(this);
+        routeTools.addView(playback);
+        playButton = button(playback,getString(R.string.play_route),this::toggleRoute);
+        stopsButton = button(playback,getString(R.string.stops),this::chooseStop);
+        for (Button item : new Button[]{playButton, stopsButton}) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0,-2,1);
+            params.setMargins(dp(4),0,dp(4),0);
+            item.setLayoutParams(params);
+        }
+        stopsButton.setVisibility(View.GONE);
         routeSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onStartTrackingTouch(SeekBar bar) { }
+            public void onStartTrackingTouch(SeekBar bar) { pauseRoute(); }
             public void onStopTrackingTouch(SeekBar bar) { }
             public void onProgressChanged(SeekBar bar,int progress,boolean user) {
                 JSONArray point = route.optJSONArray(progress);
@@ -256,12 +271,17 @@ public final class DashboardActivity extends SecureActivity {
         deviceActions=column(); deviceActions.setPadding(0,dp(landscape?8:24),0,0); bottomOverlay.addView(deviceActions);
         action(deviceActions,getString(R.string.go_to_tracker),R.drawable.ic_tracker,this::focusTracker);
         action(deviceActions,getString(R.string.refresh),R.drawable.ic_refresh,() -> loadDevices(false));
-        action(deviceActions,getString(R.string.rename),android.R.drawable.ic_menu_edit,() -> renameTracker(selected));
-        action(deviceActions,getString(R.string.settings),android.R.drawable.ic_menu_manage,this::trackerSettings);
-        action(deviceActions,getString(R.string.commands),android.R.drawable.ic_menu_send,this::commands);
-        action(deviceActions,"SMS",android.R.drawable.ic_dialog_email,() -> sms("",""));
-        action(deviceActions,getString(R.string.diagnostics),android.R.drawable.ic_menu_info_details,this::diagnostics);
-        MaterialButton remove = action(deviceActions,getString(R.string.remove_tracker),android.R.drawable.ic_menu_delete,this::deleteTracker);
+        ownerActions=column();
+        deviceActions.addView(ownerActions);
+        action(ownerActions,getString(R.string.sharing),android.R.drawable.ic_menu_share,() -> tools.sharing(selected));
+        action(ownerActions,getString(R.string.rename),android.R.drawable.ic_menu_edit,() -> renameTracker(selected));
+        nativeActions = column();
+        ownerActions.addView(nativeActions);
+        action(nativeActions,getString(R.string.settings),android.R.drawable.ic_menu_manage,this::trackerSettings);
+        action(nativeActions,getString(R.string.commands),android.R.drawable.ic_menu_send,this::commands);
+        action(nativeActions,"SMS",android.R.drawable.ic_dialog_email,() -> sms("",""));
+        action(nativeActions,getString(R.string.diagnostics),android.R.drawable.ic_menu_info_details,this::diagnostics);
+        MaterialButton remove = action(ownerActions,getString(R.string.remove_tracker),android.R.drawable.ic_menu_delete,this::deleteTracker);
         remove.setIconTint(android.content.res.ColorStateList.valueOf(tone(androidx.appcompat.R.attr.colorError)));
         remove.setTextColor(tone(androidx.appcompat.R.attr.colorError));
         devicesPage = new ScrollView(this); deviceList = column(); deviceList.setPadding(0,dp(8),0,dp(24)); devicesPage.addView(deviceList); content.addView(devicesPage,new FrameLayout.LayoutParams(-1,-1));
@@ -286,6 +306,7 @@ public final class DashboardActivity extends SecureActivity {
     }
     private void showPage(int page) {
         closeTracker();
+        if (page != R.id.nav_history) pauseRoute();
         currentPage=page;
         setStatus(page==R.id.nav_history && !routeSummary.isEmpty()?routeSummary:syncSummary);
         boolean mapPage=page!=R.id.nav_devices;
@@ -298,7 +319,7 @@ public final class DashboardActivity extends SecureActivity {
         else topOverlay.addView(status,new LinearLayout.LayoutParams(-1,-2));
         mapCanvas.setVisibility(page==R.id.nav_devices?View.GONE:View.VISIBLE); devicesPage.setVisibility(page==R.id.nav_devices?View.VISIBLE:View.GONE);
         historyActions.setVisibility(page==R.id.nav_history?View.VISIBLE:View.GONE);
-        liveState.setVisibility(View.GONE); telemetry.setVisibility(View.VISIBLE);
+        telemetry.setVisibility(View.VISIBLE);
         compactState.setVisibility(page==R.id.nav_history?View.GONE:View.VISIBLE);
         compactPower.setVisibility(page==R.id.nav_history?View.GONE:View.VISIBLE);
         historyDay.setVisibility(page==R.id.nav_history?View.VISIBLE:View.GONE);
@@ -401,10 +422,24 @@ public final class DashboardActivity extends SecureActivity {
     }
     private void trackerSettings() {
         if(selected.isEmpty()) { Toast.makeText(this,getString(R.string.add_a_tracker_first),Toast.LENGTH_SHORT).show(); return; }
-        startActivity(new Intent(this,MainActivity.class).putExtra("device_id",selected));
+        for (JSONObject device : devices) {
+            if (selected.equals(device.optString("id")) && !"viewer".equals(device.optString("access"))) {
+                startActivity(new Intent(this,MainActivity.class).putExtra("device_id",selected).putExtra("sim_phone",device.optString("sim_phone","")));
+                return;
+            }
+        }
     }
     private void accountMenu() {
-        showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle("Spurenleser").setItems(new String[]{getString(R.string.profile),getString(R.string.app_settings)},(d,index) -> {if(index==0)profile();else applicationSettings();}));
+        showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle("Spurenleser")
+                .setItems(new String[]{getString(R.string.profile),getString(R.string.places),getString(R.string.accept_invite),getString(R.string.app_settings)},
+                        (dialog,index) -> {
+                            switch (index) {
+                                case 0 -> profile();
+                                case 1 -> tools.places();
+                                case 2 -> tools.accept();
+                                default -> applicationSettings();
+                            }
+                        }));
     }
     private void renderDevices() {
         deviceList.removeAllViews();
@@ -435,13 +470,11 @@ public final class DashboardActivity extends SecureActivity {
             ImageButton more=icon(heading,R.drawable.ic_more,() -> deviceMenu(device));
             more.setLayoutParams(new LinearLayout.LayoutParams(dp(48),dp(48)));more.setContentDescription(getString(R.string.actions)+name(device));more.setTooltipText(getString(R.string.actions_detail));
             LinearLayout indicators=new LinearLayout(this);indicators.setGravity(Gravity.CENTER_VERTICAL);card.addView(indicators);
-            JSONObject point=positions.get(id),battery=batteries.get(id),data=battery==null?null:battery.optJSONObject("data");
+            JSONObject point=positions.get(id),battery=batteries.get(id);
             TextView age=label(indicators,"",13);age.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
             String ageText=point==null?getString(R.string.no_point):positionAge(point);
             badge(age,R.drawable.ic_point_time,ageText,point==null?getString(R.string.no_coordinates_yet):getString(R.string.last_coordinate)+ageText);
-            boolean external=data!=null && (data.optString("power_source").equals("external") || data.optBoolean("external_power",false));
-            int percent=data==null?-1:data.optInt("battery_percent",-1);
-            TextView power=label(indicators,"",13);badge(power,external?R.drawable.ic_power_plug:R.drawable.ic_battery,percent<0?"—":"≈"+percent+"%",powerText(battery));
+            powerIcon(label(indicators,"",13),battery);
         }
         if(landscape && devices.size()%2!=0)row.addView(new View(this),new LinearLayout.LayoutParams(0,0,1));
     }
@@ -450,7 +483,32 @@ public final class DashboardActivity extends SecureActivity {
     }
     private void deviceMenu(JSONObject device) {
         String id=device.optString("id");
-        showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(name(device)).setItems(new String[]{getString(R.string.on_map),getString(R.string.rename),getString(R.string.settings),getString(R.string.profiles),getString(R.string.commands),"SMS",getString(R.string.diagnostics),getString(R.string.remove_tracker)},(dialog,index) -> {
+        if ("viewer".equals(device.optString("access"))) {
+            showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(R.string.viewer_access)
+                    .setItems(new String[]{getString(R.string.on_map)},(dialog,index) -> showDeviceOnMap(id)));
+            return;
+        }
+        if (device.has("protocol")) {
+            showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(name(device))
+                    .setItems(new String[]{getString(R.string.on_map), getString(R.string.rename),
+                            getString(R.string.external_setup), getString(R.string.sharing), getString(R.string.remove_tracker)}, (dialog, index) -> {
+                        switch (index) {
+                            case 0 -> showDeviceOnMap(id);
+                            case 1 -> renameTracker(id);
+                            case 2 -> startActivity(new Intent(this,SmsSetupActivity.class).putExtra("device",device.toString()));
+                            case 3 -> tools.sharing(id);
+                            case 4 -> {
+                                selectDevice(id);
+                                selection();
+                                renderDevices();
+                                deleteTracker();
+                            }
+                            default -> { }
+                        }
+                    }));
+            return;
+        }
+        showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(name(device)).setItems(new String[]{getString(R.string.on_map),getString(R.string.rename),getString(R.string.settings),getString(R.string.profiles),getString(R.string.commands),"SMS",getString(R.string.diagnostics),getString(R.string.remove_tracker),getString(R.string.sharing)},(dialog,index) -> {
             if(index==1) {
                 renameTracker(id);
                 return;
@@ -465,6 +523,7 @@ public final class DashboardActivity extends SecureActivity {
                 case 5 -> sms("","");
                 case 6 -> diagnostics();
                 case 7 -> deleteTracker();
+                case 8 -> tools.sharing(id);
                 default -> { }
             }
         }));
@@ -563,11 +622,11 @@ public final class DashboardActivity extends SecureActivity {
         view.setContentDescription(text); view.setTooltipText(text); LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(56),dp(56)); params.setMargins(dp(3),0,dp(3),0); view.setLayoutParams(params);
     }
     private void languageSettings() {
-        String[] tags = {"", "en", "ru", "uk"};
+        String[] tags = {"", "en", "ru", "uk", "de"};
         String selectedLanguage = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags();
         int checked = java.util.Arrays.asList(tags).indexOf(selectedLanguage);
         showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(R.string.language)
-                .setSingleChoiceItems(new String[]{getString(R.string.language_system), "English", "Русский", "Українська"}, Math.max(0, checked), (dialog, index) -> {
+                .setSingleChoiceItems(new String[]{getString(R.string.language_system), "English", "Русский", "Українська", "Deutsch"}, Math.max(0, checked), (dialog, index) -> {
                     dialog.dismiss();
                     androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(androidx.core.os.LocaleListCompat.forLanguageTags(tags[index]));
                 }).setNegativeButton(R.string.cancel, null));
@@ -737,7 +796,7 @@ public final class DashboardActivity extends SecureActivity {
         closeMap(); mapFrame.removeAllViews();
         boolean useGoogle=getSharedPreferences("map_settings",MODE_PRIVATE).getBoolean("google",false) && googleConfigured();
         if(useGoogle) {
-            googleMap=new GoogleTrackerMap(this,() -> { mapReady=true; mapInsets(); draw(true); },this::routePoint); mapFrame.addView(googleMap.view,new FrameLayout.LayoutParams(-1,-1));
+            googleMap=new GoogleTrackerMap(this,() -> { mapReady=true; mapInsets(); draw(true); },this::parkingPin,this::mapDevice,tools::newPlace); mapFrame.addView(googleMap.view,new FrameLayout.LayoutParams(-1,-1));
             if(started)googleMap.start(); if(resumed)googleMap.resume();
         } else { map=new WebView(this); mapFrame.addView(map,new FrameLayout.LayoutParams(-1,-1)); configureMap(); }
     }
@@ -749,8 +808,9 @@ public final class DashboardActivity extends SecureActivity {
             params.topMargin=controlsTop; mapControls.setLayoutParams(params);
         }
         float density=getResources().getDisplayMetrics().density;
-        if(googleMap!=null)googleMap.padding(left,top,bottom);
-        else if(map!=null)map.evaluateJavascript("setInsets("+(top/density)+","+(bottom/density)+","+(left/density)+")",null);
+        int right = mapControls.getWidth() + dp(16);
+        if(googleMap!=null)googleMap.padding(left,top,right,bottom);
+        else if(map!=null)map.evaluateJavascript("setInsets("+(top/density)+","+(bottom/density)+","+(left/density)+","+(right/density)+")",null);
     }
     @SuppressLint("SetJavaScriptEnabled")
     private void configureMap() {
@@ -773,12 +833,37 @@ public final class DashboardActivity extends SecureActivity {
                 return new WebResourceResponse("text/plain","UTF-8",new java.io.ByteArrayInputStream(new byte[0]));
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                android.net.Uri uri = request.getUrl();
+                if (view == map && request.isForMainFrame() && "spurenleser".equals(uri.getScheme())) {
+                    try {
+                        if ("stop".equals(uri.getHost())) parkingPin(Integer.parseInt(uri.getLastPathSegment()));
+                        if ("device".equals(uri.getHost())) mapDevice(uri.getLastPathSegment());
+                        if ("place".equals(uri.getHost())) tools.newPlace(Double.parseDouble(uri.getQueryParameter("lat")), Double.parseDouble(uri.getQueryParameter("lon")));
+                    } catch (IllegalArgumentException | NullPointerException ignored) { }
+                    return true;
+                }
                 if ("https".equals(request.getUrl().getScheme()) && "www.openstreetmap.org".equals(request.getUrl().getHost())) startActivity(new Intent(Intent.ACTION_VIEW,request.getUrl()));
                 return true;
             }
             @Override public void onPageFinished(WebView view,String url) { if (view == map) { mapReady = true; UiText.localizeMap(view); mapInsets(); draw(true); } }
         });
         map.loadUrl("https://tracker.pmat.pp.ua/app-map/index.html");
+    }
+    void updatedPlaces(JSONArray rows) {
+        places = rows;
+        draw(false);
+    }
+    void invitedDevice(String id) {
+        selectDevice(id);
+        navigation.setSelectedItemId(R.id.nav_map);
+        loadDevices(true);
+    }
+    private void mapDevice(String id) {
+        if (devices.stream().noneMatch(device -> id.equals(device.optString("id")))) return;
+        if (selected.equals(id)) { openTracker(); return; }
+        selectDevice(id);
+        showPage(currentPage);
+        focusTracker();
     }
     private void draw(boolean fit) {
         if (!mapReady) return;
@@ -799,21 +884,26 @@ public final class DashboardActivity extends SecureActivity {
         JSONArray visibleRoute=currentPage==R.id.nav_history?route:new JSONArray();
         int cursor=visibleRoute.length()>0?routeSeek.getProgress():-1;
         JSONArray visibleStops=new JSONArray();
-        if(currentPage==R.id.nav_history)for(RouteStops.Stop stop:stops) {
-            try { visibleStops.put(new JSONObject().put("lat",stop.latitude()).put("lon",stop.longitude()).put("index",stop.index()).put("label",getString(R.string.stop)+": "+stopText(stop))); } catch (JSONException ignored) { }
+        if(currentPage==R.id.nav_history)for(RouteStops.Spot spot:stops) {
+            RouteStops.Stop stop = spot.first();
+            try { visibleStops.put(new JSONObject().put("lat",stop.latitude()).put("lon",stop.longitude()).put("index",stop.index()).put("label",spotText(spot))); } catch (JSONException ignored) { }
         }
-        if (googleMap!=null) { googleMap.render(markers,selected,visibleRoute,visibleStops,fit,cursor); return; }
-        map.evaluateJavascript("render("+markers+","+JSONObject.quote(selected)+","+visibleRoute+","+fit+","+cursor+","+visibleStops+")",null);
+        if (googleMap!=null) { googleMap.render(markers,selected,visibleRoute,visibleStops,places,fit,cursor); return; }
+        map.evaluateJavascript("render("+markers+","+JSONObject.quote(selected)+","+visibleRoute+","+fit+","+cursor+","+visibleStops+","+places+")",null);
     }
     private String name(JSONObject device) { return device.optString("name", "").isBlank() ? device.optString("id") : device.optString("name"); }
-    private interface Work { Runnable execute(String session) throws Exception; }
-    private void run(Work work) {
+    interface Work { Runnable execute(String session) throws Exception; }
+    void run(Work work) {
         run(work,error -> setStatus(error instanceof BackendClient.Failure failure && failure.code.equals("claim_unavailable")
                 ? getString(R.string.check_the_code_tracker_not_found_or_already_belongs)
                 : getString(R.string.could_not_load_data_check_your_internet_connection_and)));
     }
-    private void run(Work work, Consumer<Exception> onError) {
-        if (loading || token.isEmpty()) return;
+    void run(Work work, Consumer<Exception> onError) {
+        if (token.isEmpty()) return;
+        if (loading) {
+            Toast.makeText(this, R.string.request_busy, Toast.LENGTH_SHORT).show();
+            return;
+        }
         loading = true; int requestGeneration = generation; String session = token;
         worker.execute(() -> {
             try {
@@ -841,6 +931,13 @@ public final class DashboardActivity extends SecureActivity {
                 for (int i=0;i<rows.length();i++) fetched.add(rows.getJSONObject(i));
                 after = page.optString("next_cursor", "");
             } while (!after.isEmpty() && !closed && !Thread.currentThread().isInterrupted());
+            JSONArray savedPlaces = null;
+            if (fit) {
+                try { savedPlaces = api.request("GET","/v1/places",session,null).getJSONArray("places"); }
+                catch (BackendClient.Failure failure) { if (failure.status == 401) throw failure; }
+                catch (java.io.IOException ignored) { }
+            }
+            JSONArray loadedPlaces = savedPlaces;
             for (JSONObject device : fetched) {
                 if (closed || Thread.currentThread().isInterrupted()) return () -> { };
                 try { points.put(device.getString("id"),api.request("GET","/v1/devices/"+device.getString("id")+"/position",session,null)); }
@@ -849,6 +946,7 @@ public final class DashboardActivity extends SecureActivity {
                 catch (BackendClient.Failure failure) { if (failure.status != 404) throw failure; }
             }
             return () -> {
+                if (loadedPlaces != null) places = loadedPlaces;
                 trails.keySet().retainAll(points.keySet());
                 points.replaceAll((id, event) -> trails.computeIfAbsent(id, key -> new PositionTrail()).update(event));
                 devices.clear(); devices.addAll(fetched); positions.clear(); positions.putAll(points); batteries.clear(); batteries.putAll(power);
@@ -857,7 +955,7 @@ public final class DashboardActivity extends SecureActivity {
                 setStatus(syncSummary);
                 selection(); if (currentPage==R.id.nav_history && !routeSummary.isEmpty()) setStatus(routeSummary); if(currentPage==R.id.nav_devices)renderDevices(); draw(fit);
                 if(restoreTracker && !selected.isEmpty()) {restoreTracker=false;openTracker();}
-                if(restoreRoute && !selected.isEmpty()) {restoreRoute=false;loadRoute();}
+                if(restoreRoute && !selected.isEmpty()) loadRoute(restoredEvent);
             };
         });
     }
@@ -866,9 +964,13 @@ public final class DashboardActivity extends SecureActivity {
         selected=id;
         clearRoute();
         restoreRoute=false;
+        restoredEvent="";
     }
     private void clearRoute() {
+        routeVersion++;
+        pauseRoute();
         route=new JSONArray();
+        routeIds=List.of();
         stops=new ArrayList<>();
         routeSummary="";
         if(routeTools!=null)routeTools.setVisibility(View.GONE);
@@ -880,24 +982,27 @@ public final class DashboardActivity extends SecureActivity {
         select.setText(device == null ? getString(R.string.no_trackers) : name(device)+" ›");
         emptyAdd.setVisibility(device==null?View.VISIBLE:View.GONE); deviceActions.setVisibility(device==null?View.GONE:View.VISIBLE);
         JSONObject point = positions.get(selected), battery=batteries.get(selected);
-        detail.setText(device==null?getString(R.string.add_a_device_to_see_it_on_the_map):point==null?getString(R.string.no_coordinates_yet):positionText(point));
-        detail.setVisibility(View.VISIBLE);
-        powerStatus.setText(powerText(battery));
+        detail.setText(device==null?getString(R.string.add_a_device_to_see_it_on_the_map):"viewer".equals(device.optString("access")) ? getString(R.string.viewer_access) : device.optString("protocol", device.optString("sim_phone","")));
+        detail.setVisibility(detail.getText().length()==0 ? View.GONE : View.VISIBLE);
+        nativeActions.setVisibility(device != null && device.has("protocol") ? View.GONE : View.VISIBLE);
+        ownerActions.setVisibility(device==null || "viewer".equals(device.optString("access")) ? View.GONE : View.VISIBLE);
+        powerIcon(compactPower,battery);
         JSONObject data=battery==null?null:battery.optJSONObject("data");
         String mode=data==null?"":data.optString("tracking_mode");
         String connectivity=device==null?"":device.optString("connectivity");
         if(!"online".equals(connectivity))mode="";
-        motionStatus.setText(switch(mode) {case "moving" -> getString(R.string.moving);case "stationary" -> getString(R.string.stationary);case "energy_save" -> getString(R.string.power_saving);default -> connectivity.equals("offline")?getString(R.string.offline):connectivity.equals("never_seen")?getString(R.string.never_connected):getString(R.string.unknown_mode);});
-        boolean external=data!=null && (data.optString("power_source").equals("external") || data.optBoolean("external_power",false));
-        int percent=data==null?-1:data.optInt("battery_percent",-1);
-        badge(compactPower,external?R.drawable.ic_power_plug:R.drawable.ic_battery,percent<0?"—":"≈"+percent+"%",powerText(battery));
-        badge(compactMotion,mode.equals("moving")?R.drawable.ic_motion:mode.equals("stationary")?R.drawable.ic_stationary:mode.equals("energy_save")?R.drawable.ic_energy_save:R.drawable.ic_mode_unknown,"",motionStatus.getText().toString());
-        compactMotion.setVisibility(connectivity.equals("offline") || mode.equals("moving") || mode.equals("stationary") || mode.equals("energy_save")?View.VISIBLE:View.GONE);
-        String age=point==null?getString(R.string.no_point):positionAge(point);
-        badge(compactAge,R.drawable.ic_point_time,age.replace(getString(R.string.ago), ""),point==null?getString(R.string.no_coordinates_yet):getString(R.string.last_coordinate)+age);
+        boolean moving = "moving".equals(mode);
+        boolean stationary = "stationary".equals(mode);
+        compactMotion.setVisibility(moving || stationary ? View.VISIBLE : View.GONE);
+        if (moving || stationary) {
+            badge(compactMotion, moving ? R.drawable.ic_motion : R.drawable.ic_stationary, "",
+                    getString(moving ? R.string.moving : R.string.stationary));
+        }
+
         String received=device==null?"":device.optString("last_seen_at", "");
         if(received.isEmpty())received=latestReceived(point,battery);
         String receivedAge=received.isEmpty()?"—":timestampAge(received);
+        badge(compactContact,R.drawable.ic_refresh,receivedAge,getString(R.string.last_contact)+receivedAge);
         badge(telemetry,R.drawable.ic_refresh,(connectivity.equals("offline")?getString(R.string.offline):connectivity.equals("online")?getString(R.string.online):getString(R.string.unknown_connectivity))+" · "+receivedAge,getString(R.string.last_contact)+receivedAge);
     }
     private void badge(TextView view,int icon,String text,String description) {
@@ -905,9 +1010,6 @@ public final class DashboardActivity extends SecureActivity {
         drawable.setTint(tone(com.google.android.material.R.attr.colorOnSurfaceVariant)); drawable.setBounds(0,0,dp(20),dp(20));
         view.setCompoundDrawablesRelative(drawable,null,null,null); view.setCompoundDrawablePadding(dp(6));
         view.setText(text); view.setContentDescription(description); view.setTooltipText(description);
-    }
-    private String positionText(JSONObject event) {
-        return getString(R.string.coordinate)+positionAge(event);
     }
     private String positionAge(JSONObject event) { return timestampAge(event.optString("recorded_at")); }
     private String timestampAge(String timestamp) {
@@ -920,22 +1022,63 @@ public final class DashboardActivity extends SecureActivity {
         String a=first==null?"":first.optString("received_at"),b=second==null?"":second.optString("received_at");
         try { return a.isEmpty()?b:b.isEmpty()?a:Instant.parse(a).isAfter(Instant.parse(b))?a:b; }catch(Exception ignored){return "";}
     }
-    private String powerText(JSONObject event) {
-        JSONObject data=event==null?null:event.optJSONObject("data");
-        if(data==null)return getString(R.string.unknown_power_source);
-        int percent=data.optInt("battery_percent",-1);
-        boolean external=data.optString("power_source").equals("external") || data.optBoolean("external_power",false);
-        if(external)return getString(R.string.external_power)+(percent<0?getString(R.string.battery_level_unknown):" · ≈"+percent+"%");
-        return percent<0?getString(R.string.battery_level_unknown_detail):getString(R.string.battery_detail)+percent+"%";
+    void powerIcon(TextView view, JSONObject event) {
+        JSONObject data = event == null ? null : event.optJSONObject("data");
+        boolean external = data != null && ("external".equals(data.optString("power_source")) || data.optBoolean("external_power"));
+        int level = data == null ? -1 : data.optInt("battery_percent", -1);
+        boolean known = level >= 0 && level <= 100;
+        int icon = external ? R.drawable.ic_power_plug : known ? R.drawable.ic_battery : R.drawable.ic_mode_unknown;
+        int description = external ? R.string.external_power : !known ? R.string.battery_level_unknown_detail
+                : level <= 20 ? R.string.charge_low : level < 70 ? R.string.charge_medium : R.string.charge_high;
+        android.graphics.drawable.Drawable drawable = androidx.appcompat.content.res.AppCompatResources.getDrawable(this,icon).mutate();
+        if (icon == R.drawable.ic_battery) drawable.setLevel(level * 100);
+        drawable.setTint(tone(icon == R.drawable.ic_battery && level <= 20
+                ? androidx.appcompat.R.attr.colorError : com.google.android.material.R.attr.colorOnSurfaceVariant));
+        drawable.setBounds(0,0,dp(24),dp(24));
+        view.setCompoundDrawablesRelative(drawable,null,null,null);
+        view.setContentDescription(getString(description));
+        view.setTooltipText(getString(description));
     }
     private String stopText(RouteStops.Stop stop) {
         Duration duration=stop.duration();
         return (stop.from().isEmpty()?getString(R.string.before_period):shortTime(stop.from()))+" – "+shortTime(stop.to())
                 +(duration==null?"":" ("+RouteStops.duration(duration,getString(R.string.hours_short),getString(R.string.minutes_short))+")");
     }
+    private void toggleRoute() {
+        if (playing) { pauseRoute(); return; }
+        if (route.length() < 2) return;
+        if (routeSeek.getProgress() == routeSeek.getMax()) routePoint(0);
+        playing = true;
+        playButton.setText(R.string.pause_route);
+        timer.postDelayed(advance, 800);
+    }
+    private void pauseRoute() {
+        playing = false;
+        timer.removeCallbacks(advance);
+        if (playButton != null) playButton.setText(R.string.play_route);
+    }
+    private String spotText(RouteStops.Spot spot) {
+        if (spot.visits().size() == 1) return stopText(spot.first());
+        String total = spot.total() == null ? "" : " · " + RouteStops.duration(spot.total(),getString(R.string.hours_short),getString(R.string.minutes_short));
+        return shortTime(spot.first().to()) + " · " + getString(R.string.visit_count, spot.visits().size()) + total;
+    }
     private void chooseStop() {
-        String[] items=stops.stream().map(this::stopText).toArray(String[]::new);
-        showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.stops)).setItems(items,(dialog,index) -> routePoint(stops.get(index).index())).setNegativeButton(getString(R.string.close),null));
+        pauseRoute();
+        String[] items = stops.stream().map(this::spotText).toArray(String[]::new);
+        showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(R.string.stops).setItems(items,
+                (dialog,index) -> parkingPin(stops.get(index).first().index())).setNegativeButton(R.string.close,null));
+    }
+    private void parkingPin(int index) {
+        if (currentPage != R.id.nav_history) return;
+        pauseRoute();
+        for (RouteStops.Spot spot : stops) {
+            if (spot.first().index() != index) continue;
+            if (spot.visits().size() == 1) routePoint(index);
+            else showProtectedDialog(new MaterialAlertDialogBuilder(this).setTitle(spotText(spot))
+                    .setItems(spot.visits().stream().map(this::stopText).toArray(String[]::new),
+                            (dialog,which) -> routePoint(spot.visits().get(which).index())).setNegativeButton(R.string.close,null));
+            return;
+        }
     }
     private void routePoint(int index) {
         routeSeek.setProgress(index);
@@ -967,11 +1110,11 @@ public final class DashboardActivity extends SecureActivity {
         AlertDialog dialog = new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.choose_a_tracker)).setView(layout).setNegativeButton(getString(R.string.close),null).create();
         list.setOnItemClickListener((parent,view,index,id) -> { selectDevice(visible.get(index).optString("id")); showPage(currentPage); if (mapReady) { if(googleMap!=null)googleMap.focus(selected); else map.evaluateJavascript("focusDevice("+JSONObject.quote(selected)+")",null); } dialog.dismiss(); }); showProtectedDialog(dialog);
     }
-    private EditText field(LinearLayout parent,String text,boolean secret) {
+    EditText field(LinearLayout parent,String text,boolean secret) {
         TextView caption = label(parent,text,14); EditText view = new EditText(this); view.setId(View.generateViewId()); caption.setLabelFor(view.getId()); view.setSingleLine(true); view.setSaveEnabled(false); view.setMinHeight(dp(48));
         view.setInputType(InputType.TYPE_CLASS_TEXT | (secret ? InputType.TYPE_TEXT_VARIATION_PASSWORD : 0)); parent.addView(view); return view;
     }
-    private ScrollView scroll(View content) { ScrollView scroll = new ScrollView(this); scroll.addView(content); return scroll; }
+    ScrollView scroll(View content) { ScrollView scroll = new ScrollView(this); scroll.addView(content); return scroll; }
     private void claim() { startActivityForResult(new Intent(this,AddDeviceActivity.class),42); }
     @Override protected void onActivityResult(int request,int result,Intent data) {
         super.onActivityResult(request,result,data);
@@ -1020,29 +1163,68 @@ public final class DashboardActivity extends SecureActivity {
         showProtectedDialog(new DatePickerDialog(this,(view,y,m,d) -> showProtectedDialog(new TimePickerDialog(this,(clock,h,min) -> result.accept(LocalDateTime.of(y,m+1,d,h,min).atZone(ZoneId.systemDefault()).toInstant()),date.getHour(),date.getMinute(),true)),date.getYear(),date.getMonthValue()-1,date.getDayOfMonth()));
     }
     private void loadRoute() {
+        loadRoute("");
+    }
+    private void loadRoute(String resumeEvent) {
+        if (loading) {
+            Toast.makeText(this, R.string.request_busy, Toast.LENGTH_SHORT).show();
+            return;
+        }
         String device = selected; Instant rangeStart = from, rangeEnd = to;
-        clearRoute(); setStatus(getString(R.string.loading_route)); draw(false);
+        restoredEvent = resumeEvent;
+        restoreRoute = false;
+        clearRoute(); int version = routeVersion; setStatus(getString(R.string.loading_route)); draw(false);
         run(session -> {
-            JSONArray points = new JSONArray(), raw = new JSONArray(); String cursor = "";
+            JSONArray points = new JSONArray(), legacy = new JSONArray(), parking = null;
+            List<String> ids = new ArrayList<>();
+            Map<String,Integer> indices = new HashMap<>();
+            String cursor = "";
+            String path = "/v1/devices/"+device+"/history?from="+encode(rangeStart.toString())+"&to="+encode(rangeEnd.toString())+"&limit=100";
             do {
-                JSONObject page = api.request("GET","/v1/devices/"+device+"/history?from="+encode(rangeStart.toString())+"&to="+encode(rangeEnd.toString())+"&limit=100&cursor="+encode(cursor),session,null);
+                JSONObject page = api.request("GET",path+(cursor.isEmpty() ? "&parking=1" : "&cursor="+encode(cursor)),session,null);
+                if (cursor.isEmpty()) parking = page.optJSONArray("parking");
                 JSONArray events = page.getJSONArray("events");
-                for (int i=0;i<events.length();i++) { JSONObject event=events.getJSONObject(i), data=event.getJSONObject("data"); points.put(new JSONArray().put(data.getDouble("latitude")).put(data.getDouble("longitude")).put(event.getString("recorded_at"))); raw.put(event); }
+                for (int i=0;i<events.length();i++) {
+                    JSONObject event=events.getJSONObject(i), data=event.getJSONObject("data");
+                    ids.add(event.getString("event_id"));
+                    if (parking == null) legacy.put(event);
+                    else indices.put(event.getString("event_id"), points.length());
+                    points.put(new JSONArray().put(data.getDouble("latitude")).put(data.getDouble("longitude")).put(event.getString("recorded_at")));
+                }
                 cursor = page.optString("next_cursor","");
-            } while (!cursor.isEmpty() && points.length()<10000 && !closed && !Thread.currentThread().isInterrupted());
+            } while (!cursor.isEmpty() && points.length()<10000 && routeVersion==version && !closed && !Thread.currentThread().isInterrupted());
             boolean truncated = !cursor.isEmpty();
-            List<RouteStops.Stop> found = RouteStops.find(raw);
+            List<RouteStops.Spot> found = RouteStops.resolve(parking,indices,legacy);
+            int point = resumeEvent.isEmpty() ? 0 : Math.max(0, ids.indexOf(resumeEvent));
             return () -> {
-                if (!selected.equals(device)) return;
-                route = points; stops = found; stopsButton.setText(getString(R.string.stops)+" ("+found.size()+")"); stopsButton.setVisibility(found.isEmpty()?View.GONE:View.VISIBLE); routeTools.setVisibility(points.length()>0 ? View.VISIBLE : View.GONE); routeSeek.setMax(Math.max(0,points.length()-1)); routeSeek.setProgress(0);
-                if (points.length()>0) badge(routeTime,R.drawable.ic_point_time,shortTime(points.optJSONArray(0).optString(2)),getString(R.string.route_point_time_and_number));
-                draw(true);
-                routeSummary = time(rangeStart.toString())+" — "+time(rangeEnd.toString())+"\n"+(points.length()==0 ? getString(R.string.no_points_in_the_selected_period) : getString(R.string.stops)+": "+found.size()+(truncated ? getString(R.string.showing_the_first_10_000_shorten_the_period) : ""));
-                if(currentPage==R.id.nav_history)setStatus(routeSummary);
-                selection();
+                if (!selected.equals(device) || routeVersion != version) return;
+                showRoute(points, ids, found, point, truncated);
             };
         });
     }
+
+    private void showRoute(JSONArray points, List<String> ids, List<RouteStops.Spot> found, int point, boolean truncated) {
+        int version = routeVersion;
+        restoredEvent = "";
+        routeIds = ids;
+        route = points;
+        stops = found;
+        playButton.setEnabled(points.length()>1);
+        stopsButton.setText(getString(R.string.stops)+" ("+found.size()+")");
+        stopsButton.setVisibility(found.isEmpty()?View.GONE:View.VISIBLE);
+        routeSeek.setMax(Math.max(0,points.length()-1));
+        routeSeek.setProgress(point);
+        if (points.length()>0) badge(routeTime,R.drawable.ic_point_time,shortTime(points.optJSONArray(point).optString(2)),getString(R.string.route_point_time_and_number));
+        routeSummary = time(from.toString())+" — "+time(to.toString())+"\n"+(points.length()==0 ? getString(R.string.no_points_in_the_selected_period) : getString(R.string.stops)+": "+found.size()+(truncated ? getString(R.string.showing_the_first_10_000_shorten_the_period) : ""));
+        if(currentPage==R.id.nav_history)setStatus(routeSummary);
+        selection();
+        androidx.core.view.OneShotPreDrawListener.add(compactHeader, () -> {
+            if (version != routeVersion || closed) return;
+            mapInsets();
+            draw(true);
+        });
+    }
+
     private void profile() {
         timer.removeCallbacks(refresh);
         ScrollView scroll = new ScrollView(this); LinearLayout form = column(); form.setPadding(dp(16),0,dp(16),dp(16)); scroll.addView(form);
@@ -1053,7 +1235,9 @@ public final class DashboardActivity extends SecureActivity {
     @Override protected void onSaveInstanceState(Bundle state) {
         state.putInt("destination",currentPage); state.putString("selected_device",selected);
         state.putLong("history_from",from.toEpochMilli()); state.putLong("history_to",to.toEpochMilli());
-        state.putBoolean("restore_route",route.length()>0);
+        int point = routeSeek == null ? 0 : routeSeek.getProgress();
+        state.putString("history_event", point < routeIds.size() ? routeIds.get(point) : restoredEvent);
+        state.putBoolean("restore_route",restoreRoute || !restoredEvent.isEmpty() || route.length()>0);
         state.putBoolean("tracker_open",trackerOverlay!=null);
         super.onSaveInstanceState(state);
     }
@@ -1062,6 +1246,6 @@ public final class DashboardActivity extends SecureActivity {
     @Override protected void onStop() { if(googleMap!=null)googleMap.stop(); started=false; super.onStop(); }
     @Override public void onLowMemory() { super.onLowMemory(); if(googleMap!=null)googleMap.lowMemory(); }
     @Override protected void onResume() { super.onResume(); resumed=true; startRealtime(); if (!token.isEmpty()) { if (!hasSession(this)) login(); else { timer.removeCallbacks(refresh); timer.postDelayed(refresh,30000); } } if(map!=null)map.onResume(); if(googleMap!=null)googleMap.resume(); }
-    @Override protected void onPause() { stopRealtime(); if(googleMap!=null)googleMap.pause(); resumed=false; timer.removeCallbacks(refresh); if(map!=null)map.onPause(); super.onPause(); }
+    @Override protected void onPause() { pauseRoute(); stopRealtime(); if(googleMap!=null)googleMap.pause(); resumed=false; timer.removeCallbacks(refresh); if(map!=null)map.onPause(); super.onPause(); }
     @Override protected void onDestroy() { stopRealtime(); closed=true; closeTracker(); generation++; timer.removeCallbacks(refresh); if(account!=null)account.close(); if(profilePanel!=null)profilePanel.close(); closeMap(); worker.shutdownNow(); super.onDestroy(); }
 }

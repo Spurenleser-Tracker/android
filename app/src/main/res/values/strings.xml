@@ -206,8 +206,6 @@
     <string name="choose_period" formatted="false">"Choose period"</string>
     <string name="choose_a_day_or_route_period" formatted="false">"Choose a day or route period"</string>
     <string name="waiting_for_coordinates" formatted="false">"Waiting for coordinates"</string>
-    <string name="unknown_mode" formatted="false">"Unknown mode"</string>
-    <string name="unknown_power_source" formatted="false">"Unknown power source"</string>
     <string name="choose_a_period_to_view_the_route" formatted="false">"Choose a period to view the route"</string>
     <string name="choose_a_route_point_by_time" formatted="false">"Choose a route point by time"</string>
     <string name="the_line_connects_gps_points_gaps_mean_missing_data" formatted="false">"The line connects GPS points; gaps mean missing data."</string>
@@ -310,20 +308,18 @@
     <string name="add_a_device_to_see_it_on_the_map" formatted="false">"Add a device to see it on the map"</string>
     <string name="moving" formatted="false">"Moving"</string>
     <string name="stationary" formatted="false">"Stationary"</string>
-    <string name="power_saving" formatted="false">"Power saving"</string>
-    <string name="ago" formatted="false">" ago"</string>
     <string name="last_contact" formatted="false">"Last contact: "</string>
-    <string name="coordinate" formatted="false">"Coordinate · "</string>
     <string name="check_the_time" formatted="false">"Check the time"</string>
     <string name="time_1_min_ago" formatted="false">"&lt; 1 min ago"</string>
     <string name="min_ago_detail" formatted="false">" min ago"</string>
     <string name="h_ago" formatted="false">" h ago"</string>
     <string name="d_ago" formatted="false">" d ago"</string>
     <string name="unknown_time" formatted="false">"Unknown time"</string>
-    <string name="external_power" formatted="false">"Charging"</string>
-    <string name="battery_level_unknown" formatted="false">" · battery level unknown"</string>
+    <string name="external_power">External power</string>
+    <string name="charge_low">Low battery</string>
+    <string name="charge_medium">Medium battery level</string>
+    <string name="charge_high">High battery level</string>
     <string name="battery_level_unknown_detail" formatted="false">"Battery level unknown"</string>
-    <string name="battery_detail" formatted="false">"Battery ≈"</string>
     <string name="unknown_time_detail" formatted="false">"unknown time"</string>
     <string name="find_by_name_or_id" formatted="false">"Find by name or ID"</string>
     <string name="no_coordinates" formatted="false">"no coordinates"</string>
@@ -421,7 +417,6 @@
     <string name="board_registration_conflict">This device ID is already registered with different keys or has been retired. Check the firmware and server; saved settings were kept.</string>
     <string name="board_registration_timeout">The tracker has not reached the server yet. Check the SIM, APN, mobile data and antennas, then retry. Your settings are saved.</string>
     <string name="stops" formatted="false">"Stops"</string>
-    <string name="stop" formatted="false">"Stop"</string>
     <string name="hours_short" formatted="false">"h"</string>
     <string name="minutes_short" formatted="false">"min"</string>
     <string name="before_period" formatted="false">"before the period"</string>
@@ -452,4 +447,72 @@
     <string name="location_unavailable" formatted="false">"Your location is unavailable. Turn on location and try again."</string>
     <string name="location_permission_needed" formatted="false">"Allow location access to show where you are."</string>
     <string name="no_maps_app" formatted="false">"No app can open the route."</string>
+    <string name="play_route">Play</string>
+    <string name="pause_route">Pause</string>
+    <string name="visit_count">Visits · %1$d</string>
+    <string name="viewer_access">View only</string>
+    <string name="sharing">Tracker access</string>
+    <string name="send_invitation">Send invitation by email</string>
+    <string name="invite_viewer">Invite to view</string>
+    <string name="invite_link">Invitation link</string>
+    <string name="copy_link">Copy link</string>
+    <string name="share_expired">Expired</string>
+    <string name="share_pending">Pending</string>
+    <string name="revoke_share">Revoke access or invitation?</string>
+    <string name="accept_invite">Accept invitation</string>
+    <string name="places">My places</string>
+    <string name="add_place">Add place</string>
+    <string name="place_name">Place name</string>
+    <string name="place_address">Address</string>
+    <string name="place_latitude">Latitude</string>
+    <string name="place_longitude">Longitude</string>
+    <string name="find_address">Find by address</string>
+    <string name="reverse_address">Get address from coordinates</string>
+    <string name="no_address">Address not found</string>
+    <string name="remove_place">Remove place?</string>
+    <string name="share_conflict">Already invited or sharing limit reached</string>
+    <string name="share_mail_failed">Could not send the invitation</string>
+    <string name="invite_unavailable">Check the invitation and account email</string>
+    <string name="invalid_recipient">Check the recipient email</string>
+    <string name="request_busy">Please retry after the current request finishes</string>
+    <string name="external_tracker">External GPS tracker</string>
+    <string name="external_setup">External tracker setup</string>
+    <string name="choose_tracker_model">Choose your tracker model.</string>
+    <string name="model_unavailable">This model is currently unavailable.</string>
+    <string name="external_imei_instructions">Read the 15-digit IMEI from the label or the tracker response.</string>
+    <string name="external_query_instructions">Send the identification SMS to the tracker SIM. Wait for its reply. For Teltonika, the two leading spaces indicate empty login and password. If configured, replace them with the login and password on your phone.</string>
+    <string name="external_open_sms">Open SMS composer</string>
+    <string name="external_imei">15-digit IMEI</string>
+    <string name="external_sim_number">Tracker SIM phone number</string>
+    <string name="external_enter_sim">Enter the tracker SIM phone number first.</string>
+    <string name="external_backup">Before changing the server, save the current server and connection settings so you can restore them.</string>
+    <string name="external_apn">Check that the tracker has the correct mobile operator APN and mobile data is enabled.</string>
+    <string name="external_server">Server</string>
+    <string name="external_setup_sms_instructions">Send these SMS in order to the tracker SIM. Wait for each reply and verify it before sending the next message.</string>
+    <string name="external_configurator">Configure the server and port in the manufacturer’s device configurator. Save the settings and verify the response.</string>
+    <string name="external_first_data">Wait for the first tracker data to appear on the map. This may take several minutes outdoors with mobile coverage.</string>
+    <string name="external_manual">Open manufacturer manual</string>
+    <string name="external_no_sms_app">No SMS app is available.</string>
+    <string name="external_no_browser">No browser is available.</string>
+    <string name="invalid_external_device">Check the model, 15-digit IMEI and tracker name.</string>
+    <string name="external_request_failed">Could not contact the server. Please retry.</string>
+    <string name="external_retry">Retry</string>
+    <string name="external_loading">Loading…</string>
+    <string name="external_back">Back</string>
+    <string name="external_tat_awake">TAT240 may receive SMS only during its awake windows. Check its sleep schedule and wait for the next window.</string>
+    <string name="external_fmb_2g">FMB models require 2G coverage for mobile data. Check local network availability.</string>
+    <string name="external_authorized_utc">Use the tracker’s authorized phone number and set its time zone to UTC.</string>
+    <string name="external_apn_optional">Optional APN change. Leave the existing APN unchanged if it already works. Send this before the server SMS and wait for confirmation.</string>
+    <string name="external_apn_label">New APN</string>
+    <string name="external_apn_sms">Prepare APN SMS</string>
+    <string name="external_invalid_apn">Use 1–63 letters, digits, dots, underscores or hyphens.</string>
+    <string name="external_teltonika_password">Teltonika SMS begins with two spaces when login and password are empty. If configured, replace these spaces with the login and password on your phone.</string>
+    <string name="external_read">Save the current settings from the reply.</string>
+    <string name="external_apply">Change the server and wait for confirmation.</string>
+    <string name="external_verify">Compare the reply with the address and port above. Check that the protocol is TCP.</string>
+    <string name="external_check">Check for GPS data</string>
+    <string name="external_received">Last GPS upload (UTC)</string>
+    <string name="external_waiting">No position yet. Check mobile data, the server address and satellite reception.</string>
+    <string name="external_eco_center">Use Ruptela Device Center for a domain name. For an IPv4 address you can also use the SMS below.</string>
+    <string name="external_ruptela_password">Ruptela commands start with one space. If set, type the password before that space on your phone.</string>
 </resources>
